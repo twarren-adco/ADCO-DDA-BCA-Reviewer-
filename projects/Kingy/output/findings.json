@@ -32,8 +32,25 @@
    "drawing_shows": "The FER classifies the common basement car park as Class 7b. Car parks are normally Class 7a, and the classification sets which accessible car parking provisions apply.",
    "basis": "Document text",
    "status": "Unable to verify",
-   "action": "RFI: Please confirm the classification of the common basement car park (FER Table 7 states Class 7b). If Class 7a, confirm the number and location of accessible car parking spaces.",
+   "action": "Please confirm the classification of the common basement car park (FER Table 7 states Class 7b). If Class 7a, confirm the number and location of accessible car parking spaces.",
    "rfi_to": "Certifier"
+  },
+  {
+   "id": "EXAMPLE-RMP-001",
+   "building": "Building C",
+   "level": "Ground",
+   "category": "Ramps",
+   "item": "Example of a ramp with no construction tolerance",
+   "sheet": "PLA-AR-C-1000 Rev C5",
+   "location": "Entry ramp",
+   "source": "AS 1428.1",
+   "clause": "[from library]",
+   "requirement": "[Quoted word for word from AS 1428.1 once the standards connection is live]",
+   "drawing_shows": "Shows how this status reads: ramp gradient noted 1:14, which is the limit. Compliant on paper, but no allowance for site variation in slab levels or finishes.",
+   "basis": "Printed dimension",
+   "status": "No construction tolerance",
+   "action": "Ask the architect to design the ramp at 1:15 or flatter (or lengthen it) so the built ramp stays within 1:14 allowing for construction tolerance.",
+   "rfi_to": "Architect"
   },
   {
    "id": "GEN-002",
@@ -49,7 +66,7 @@
    "drawing_shows": "The FER was prepared from the 50% set Rev B2 (23/01/2026). The current set is the tender issue Rev C5 (24/07/2026).",
    "basis": "Document text",
    "status": "Unable to verify",
-   "action": "RFI: Please confirm the FER Rev 02 assessment remains valid for the tender drawings Rev C5, or issue an updated FER.",
+   "action": "Please confirm the FER Rev 02 assessment remains valid for the tender drawings Rev C5, or issue an updated FER.",
    "rfi_to": "Fire engineer"
   },
   {
@@ -83,7 +100,7 @@
    "drawing_shows": "Table 5 says '14 m in lieu of 12 m'; Section 3.1.1 says '14 m in lieu of 6 m'.",
    "basis": "Document text",
    "status": "Performance Solution required",
-   "action": "RFI: FER Table 5 and Section 3.1.1 give different DTS distances for Building B (12 m and 6 m). Please confirm which applies and correct the FER.",
+   "action": "FER Table 5 and Section 3.1.1 give different DTS distances for Building B (12 m and 6 m). Please confirm which applies and correct the FER.",
    "rfi_to": "Fire engineer",
    "ps_ref": 1
   },
@@ -118,7 +135,7 @@
    "drawing_shows": "Labels read '1 : 50 @A3' on A1 sheets. Level heads and matching to the 1:100 GA plans confirm the views are 1:50 at A1, so measuring is unaffected.",
    "basis": "Calibrated from levels 1:50",
    "status": "Not shown on drawings",
-   "action": "RFI: Viewport titles on C-4101 to C-4107 read '@A3' on A1 sheets. Please correct to '@A1'.",
+   "action": "Viewport titles on C-4101 to C-4107 read '@A3' on A1 sheets. Please correct to '@A1'.",
    "rfi_to": "Architect",
    "evidence": {
     "file": "drawings/Architectural Combined [p265-275].pdf",
@@ -149,7 +166,7 @@
    "drawing_shows": "Ensuite plan shows the pan and shower but no setout dimensions to the pan centreline or front of pan.",
    "basis": "Visual",
    "status": "Not shown on drawings",
-   "action": "RFI: Please provide a dimensioned 1:20 plan and elevations of ensuite type T01 showing pan centreline to the side wall, front of pan, grabrails and basin setout.",
+   "action": "Please provide a dimensioned 1:20 plan and elevations of ensuite type T01 showing pan centreline to the side wall, front of pan, grabrails and basin setout.",
    "rfi_to": "Architect",
    "evidence": {
     "file": "drawings/Architectural Combined [p430-440].pdf",
@@ -196,7 +213,7 @@
    "drawing_shows": "Shows how a failed check reads: the measured or printed value, where it is, and what the requirement asks for.",
    "basis": "Calibrated geometry 1:100",
    "status": "Non-compliant",
-   "action": "RFI: Example wording. Please amend the layout to provide the required clear width and reissue.",
+   "action": "Example wording. Please amend the layout to provide the required clear width and reissue.",
    "rfi_to": "Architect"
   }
  ]

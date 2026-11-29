@@ -177,6 +177,7 @@ check out are not recorded; there is no Compliant status.
 | Status | Use when |
 |---|---|
 | Non-compliant | Drawing clearly shows the requirement not met |
+| No construction tolerance | Meets the requirement on paper but is at, or within ADCO's site margin of, the limit (e.g. a ramp drawn at 1:14). Margins are in `docs/tolerances.md` |
 | Not shown on drawings | The element or information should be shown but is absent |
 | Unable to verify | Can't be judged from drawings (wrong info type, visual only, unreliable scale, source not in library) |
 | Performance Solution required | Departs from DTS and appears to rely on, or need, a Performance Solution |
@@ -191,6 +192,7 @@ projects/<job>/reports/    consultant reports, restored from the drop zone (git-
 projects/<job>/output/     everything you produce, incl. progress.json and source_manifest.json
 web/dropzone.html          source of the Drawing Drop Zone page
 docs/checklist.md          the review checklist
+docs/tolerances.md         ADCO site tolerance margins (No construction tolerance status)
 tools/                     scripts (see below)
 ```
 
@@ -262,6 +264,8 @@ When the user says something like "run the review on <job>" or "sheets X to Y":
    - find the evidence on the drawings (printed dimension first);
    - record a finding with a verbatim quote, what the drawing shows, the basis,
      the status and a suggested action or RFI wording.
+   Check every compliant dimension against `docs/tolerances.md`: if it is
+   within the margin of the limit, record it as `No construction tolerance`.
    Record only items that need action. Compliant items are not recorded;
    which checklist sections were covered goes in `review-summary.md` and the
    progress file instead.

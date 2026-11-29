@@ -5,8 +5,8 @@ register.py - build the ADCO compliance pre-check register (.xlsx) from findings
   python3 tools/register.py projects/<job>/output/findings.json \
           projects/<job>/output/<job>-compliance-register.xlsx [--job <job>]
 
-With --job, the workbook also gets the Performance Solutions list from
-project.md and a Drawings & scale appendix from calibration.jsonl.
+With --job, evidence images are cut from the job's drawings and the workbook
+gets the Performance Solutions list from project.md.
 
 findings.json:
 {
@@ -22,7 +22,7 @@ findings.json:
      "evidence": {"file": "drawings/x.pdf", "page": 4, "region": [x0, y0, x1, y1], "mark": [x, y]}}
   ]
 }
-An "action" that starts with "RFI:" goes to the RFI sheet, addressed to rfi_to.
+"action" is written so it can be pasted into an RFI; "rfi_to" names who answers it.
 "evidence" (PDF points, top-left origin) puts a cropped image of the drawing in the
 register, with a ring at "mark".
 """
@@ -38,10 +38,13 @@ from openpyxl.worksheet.datavalidation import DataValidation
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Owner's direction 30/11/26: the register lists issues only. Items found compliant
 # are not recorded (a "Compliant" row in findings.json is left out of the workbook).
-STATUSES = ["Non-compliant", "Not shown on drawings",
+STATUSES = ["Non-compliant", "No construction tolerance", "Not shown on drawings",
             "Unable to verify", "Performance Solution required"]
+# "No construction tolerance" (owner's direction 30/11/26): meets the requirement on paper but
+# sits within ADCO's site tolerance of the limit (docs/tolerances.md), e.g. a ramp drawn at
+# exactly 1:14. Normal construction variation could make it non-compliant.
 # status colours: fill, text
-STATUS_STYLE = {"Non-compliant": ("FBDADA", "A1161F"),
+STATUS_STYLE = {"Non-compliant": ("FBDADA", "A1161F"), "No construction tolerance": ("EEE6F7", "5B2C8F"),
                 "Not shown on drawings": ("FFEDC7", "8A5300"), "Unable to verify": ("E7EAF0", "434B57"),
                 "Performance Solution required": ("DCE6F7", "0047BB")}
 BLUE, BLUE80, BLUE10, CHAR, GREY = "0047BB", "346CC9", "E6EDF8", "58595B", "B2B2B2"
@@ -194,6 +197,7 @@ def main():
     row += 1
     c.cell(row, 2, "Status key").font = F(bold=True, color=BLUE, size=11); row += 1
     keys = {"Non-compliant": "Drawing clearly shows the requirement not met",
+            "No construction tolerance": "Meets the requirement on paper but is at or within ADCO's site tolerance of the limit, so normal construction variation could make it non-compliant",
             "Not shown on drawings": "The element or information should be shown but is absent",
             "Unable to verify": "Can't be judged from drawings (wrong information type, visual only, unreliable scale, source not in library)",
             "Performance Solution required": "Departs from DTS and appears to rely on, or need, a Performance Solution"}
@@ -214,7 +218,7 @@ def main():
     header_row(ws, HR, [h for h, _, _ in COLS], [w for _, _, w in COLS])
     sc_idx = [h for h, _, _ in COLS].index("Status") + 1
     ev_idx = len(COLS)
-    order = {s: i for i, s in enumerate(["Non-compliant", "Performance Solution required", "Not shown on drawings", "Unable to verify"])}
+    order = {s: i for i, s in enumerate(["Non-compliant", "No construction tolerance", "Performance Solution required", "Not shown on drawings", "Unable to verify"])}
     rows = sorted(findings, key=lambda f: (order[f["status"]], f.get("building", ""), f["id"]))
     for i, f in enumerate(rows, HR + 1):
         h = 60
@@ -302,7 +306,7 @@ def main():
     # top issues
     tr2 = cr + 15
     sm.cell(tr2, 2, "Top issues").font = F(bold=True, color=BLUE, size=11)
-    top = [f for f in rows if f["status"] in ("Non-compliant", "Performance Solution required", "Not shown on drawings")][:10]
+    top = [f for f in rows if f["status"] in ("Non-compliant", "No construction tolerance", "Performance Solution required", "Not shown on drawings")][:10]
     # columns: B id | C building | D-E item | F status | G-(last) action
     lastc = 3 + len(buildings)
     spans = [(2, 2, "ID"), (3, 3, "Building"), (4, 5, "Item"), (6, 6, "Status"), (7, max(7, lastc), "Action")]
@@ -324,25 +328,6 @@ def main():
         sm.row_dimensions[i].height = max(30, 14 * (len(f.get("action", "")) // max(10, int(aw * 0.95)) + 1),
                                           14 * (len(f["item"]) // 24 + 1), 14 * (len(f["status"]) // 12 + 1))
 
-    # ---------------- RFIs ----------------
-    rf = wb.create_sheet("RFIs"); rf.sheet_view.showGridLines = False
-    band(rf, "Draft RFIs", "Ready to paste into the RFI register. Check and edit before issue.", 6)
-    header_row(rf, 5, ["RFI", "To", "Question", "Reference", "From item", "Status"], [9, 16, 70, 26, 12, 17])
-    n = 0
-    for f in rows:
-        act = f.get("action", "")
-        if not act.startswith("RFI:"):
-            continue
-        n += 1
-        vals = [f"RFI-{n:03d}", f.get("rfi_to", "Architect"), act[4:].strip(), f.get("sheet", ""), f["id"], f["status"]]
-        for j, v in enumerate(vals, 1):
-            cc = rf.cell(5 + n, j, v); cc.font = F(size=10); cc.alignment = WRAP; cc.border = BORDER
-        rf.cell(5 + n, 1).font = F(size=10, bold=True, color=BLUE)
-        bg, fg = STATUS_STYLE[f["status"]]
-        rf.cell(5 + n, 6).fill = fill(bg); rf.cell(5 + n, 6).font = F(size=9.5, bold=True, color=fg)
-        rf.row_dimensions[5 + n].height = max(30, 14 * (len(act) // 80 + 1))
-    rf.freeze_panes = "A6"
-
     # ---------------- Performance Solutions ----------------
     ps = perf_solutions(job) if job else []
     if ps:
@@ -356,32 +341,6 @@ def main():
             pw.cell(i, 1).font = F(size=10, bold=True, color=BLUE)
             pw.row_dimensions[i].height = max(22, 14 * (len(desc) // 95 + 1))
 
-    # ---------------- Drawings & scale ----------------
-    if job:
-        base = ROOT / "projects" / job / "output"
-        si, cj = base / "sheet-index.json", base / "calibration.jsonl"
-        if si.exists() and cj.exists():
-            idx = json.loads(si.read_text())
-            cal = {json.loads(l)["sheet"]: json.loads(l) for l in cj.read_text().splitlines() if l.strip()}
-            dw = wb.create_sheet("Drawings & scale"); dw.sheet_view.showGridLines = False
-            band(dw, "Drawings and scale basis", "Every sheet in the pack, and how its scale was confirmed before anything was measured.", 7)
-            header_row(dw, 5, ["Sheet", "Drawing", "Title", "Rev", "Printed scale", "Scale basis", "Scale used"], [7, 20, 56, 6, 14, 30, 11])
-            BASIS = [("CALIBRATED FROM GRIDS", "Grid spacings"), ("CALIBRATED FROM LEVELS", "Level heads"),
-                     ("CALIBRATED FROM MATCHING", "Matched to calibrated sheets"), ("CALIBRATED BY VIEWPORT", "Printed dimensions, per viewport"),
-                     ("CALIBRATED", "Printed dimensions"), ("PRINTED SCALE BY VIEWPORT", "Printed viewport scale (per viewport)"),
-                     ("PRINTED SCALE", "Printed viewport scale"), ("SCHEDULE", "Schedule, read as text"),
-                     ("NOTHING TO MEASURE", "Nothing to measure"), ("SCAN", "Image only, not measured")]
-            for i, r in enumerate(sorted(idx, key=lambda x: x["sheet"]), 6):
-                v = (cal.get(r["sheet"]) or {}).get("verdict", "")
-                basis = next((b for k, b in BASIS if v.startswith(k)), v.split(" - ")[0].capitalize())
-                scv = (cal.get(r["sheet"]) or {}).get("calibrated_scale")
-                vals = [r["sheet"], r.get("drawing", ""), r.get("title", ""), r.get("rev", ""), r.get("scale", ""), basis, f"1:{int(scv)}" if scv else ""]
-                for j, val in enumerate(vals, 1):
-                    cc = dw.cell(i, j, val); cc.font = F(size=9); cc.border = BORDER
-                if not scv and not v.startswith(("SCHEDULE", "NOTHING")):
-                    dw.cell(i, 6).font = F(size=9, color="8A5300")
-            dw.freeze_panes = "C6"; dw.auto_filter.ref = f"A5:G{5 + len(idx)}"
-
     for s in wb.worksheets:
         s.sheet_properties.tabColor = BLUE if s.title in ("Cover", "Summary", "Register") else BLUE80
         s.page_setup.fitToWidth = 1; s.page_setup.fitToHeight = 0; s.sheet_properties.pageSetUpPr.fitToPage = True
@@ -393,7 +352,7 @@ def main():
         s.oddFooter.right.text = "Page &P of &N"
         s.oddFooter.left.size = s.oddFooter.right.size = 8
     wb.save(a.dst)
-    print(f"wrote {a.dst}  ({len(findings)} findings, {n} RFIs)")
+    print(f"wrote {a.dst}  ({len(findings)} issues)")
 
 
 if __name__ == "__main__":
