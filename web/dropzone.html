@@ -333,7 +333,12 @@ async function loadJobs(select) {
   const first = document.createElement("option"); first.value = ""; first.textContent = jobs.length ? "Select a job" : "No jobs yet"; sel.appendChild(first);
   for (const j of jobs) { const o = document.createElement("option"); o.value = j; o.textContent = j; sel.appendChild(o); }
   if (select) sel.value = select;
+  return jobs;
 }
+/* open on the last job used here, or the only job, so stored files show straight away */
+const LAST = "dz-last-job";
+function rememberJob(j) { try { j ? localStorage.setItem(LAST, j) : localStorage.removeItem(LAST); } catch {} }
+function lastJob() { try { return localStorage.getItem(LAST) || ""; } catch { return ""; } }
 async function loadIndex() {
   if (!state.job) { state.index = { files: [] }; paintFiles(); paintControls(); return; }
   const snap = await state.db.doc(`jobs/${state.job}/files/_index`).get();
@@ -597,7 +602,7 @@ async function cleanOrphans() {
 /* ---------- wiring ---------- */
 $("classified").onchange = paintControls;
 $("jobSelect").onchange = async (e) => {
-  state.job = e.target.value; state.staged = []; paintStage();
+  state.job = e.target.value; rememberJob(state.job); state.staged = []; paintStage();
   setStatus(state.job ? "Ready. Drop the sheets." : "Choose or create a job to start."); setBar(0);
   await loadIndex().catch((err) => setStatus(explain(err), "err"));
 };
@@ -608,7 +613,7 @@ $("createJob").onclick = async () => {
     const ref = state.db.doc(`jobs/${code}`);
     const snap = await ref.get();
     if (!snap.exists) await ref.set({ created_at: new Date().toISOString() });
-    $("newJob").value = ""; state.job = code;
+    $("newJob").value = ""; state.job = code; rememberJob(code);
     await loadJobs(code); await loadIndex();
     setStatus(snap.exists ? `Job ${code} already existed and is now selected.` : `Created job ${code}.`, "ok");
   } catch (e) { setStatus(explain(e), "err"); }
@@ -634,7 +639,13 @@ paintControls();
   clearTimeout(timer);
   if (!db) { $("jobSelect").innerHTML = '<option value="">Unavailable</option>'; setStatus("Storage isn't available in this view. Open the page signed in to claude.ai.", "err"); return; }
   state.db = db; state.assets = assets;
-  try { await loadJobs(""); setStatus(assets ? "Choose or create a job to start." : "You can view stored files, but adding files needs Editor access to this page.", assets ? "" : "err"); }
+  try {
+    const jobs = await loadJobs("");
+    const pick = jobs.includes(lastJob()) ? lastJob() : (jobs.length === 1 ? jobs[0] : "");
+    if (pick) { state.job = pick; $("jobSelect").value = pick; await loadIndex(); }
+    if (!assets) setStatus("You can view stored files, but adding files needs Editor access to this page.", "err");
+    else setStatus(pick ? `Showing job ${pick}. Pick another job above, or drop sheets to add them.` : "Choose or create a job to start.");
+  }
   catch (e) { setStatus(explain(e), "err"); }
   await refreshUsage();
   paintControls();
