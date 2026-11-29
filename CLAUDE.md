@@ -63,6 +63,22 @@ assessment, access audit or certification. Never describe it as one.
    values, personal staff data, credentials, unreleased financials), flag it
    once to the user and suggest redaction before continuing.
 
+## The Compliance Pre-check page (project facts and progress)
+
+**https://claude.ai/artifact/DWR4LwhRxrChP1FRoxbWE9** (source `web/hub.html`)
+
+The front page for every job. People enter the project facts there (building
+classes, NCC edition, EFSG, scope ...) under the same job code as the Drop Zone.
+- Read them at intake: ArtifactData `get`, `collection: projects`,
+  `doc_id: <job>`, `out_dir: .tmp/hub`, then
+  `python3 tools/projectfacts.py .tmp/hub/projects/<job>.json` writes
+  `projects/<job>/project.md` and lists anything missing. Ask the user to
+  complete missing facts on the page, not in chat.
+- Keep the progress strip current: ArtifactData `update` on
+  `collection: progress`, `doc_id: <job>` with
+  `{drawings|standards|scale|review|register: {state: "done"|"active"|"", note: "..."}}`
+  (pin `if_version`). Update it at each checkpoint.
+
 ## Where documents come from
 
 ### 1. SharePoint / OneDrive (Microsoft 365 connector): find and read
