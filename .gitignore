@@ -10,3 +10,8 @@ projects/*/reports/*
 !projects/*/drawings/.gitkeep
 !projects/*/reports/.gitkeep
 .tmp/
+
+# take-off mark-ups (images and PDFs live on the hub, not in git)
+projects/*/output/takeoffs/*/sheets/
+projects/*/output/takeoffs/*/*.pdf
+projects/*/output/takeoffs/*/hub.json
