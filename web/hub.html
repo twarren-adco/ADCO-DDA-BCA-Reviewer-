@@ -241,9 +241,7 @@ input.pages { width: 100%; max-width: 22ch; font: 14px var(--sans); padding: 7px
 
 .work.no-bar { padding-bottom: 48px }
 .tip { margin: 0; font-size: 13px }
-.linkbox { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px }
-.linkbox input { flex: 1 1 320px; min-width: 0; font: 14px var(--sans); padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--field); color: var(--ink) }
-td.linkcell { overflow-wrap: anywhere; font-size: 13px }
+
 .actions { display: flex; gap: 10px; flex-wrap: wrap }
 .runbox { border: 1.5px solid var(--adco); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 12px; background: var(--adco-10) }
 .runbox h3 { margin: 0; font: 700 17px/1.2 var(--narrow) }
@@ -435,14 +433,6 @@ td.linkcell { overflow-wrap: anywhere; font-size: 13px }
             <span id="stageNote" class="muted"></span></div>
         </div>
         <p class="muted tip">Tip: your SharePoint folder synced to your computer? Press <b>Choose files</b>, paste the folder path (e.g. <span class="mono">C:\Users\you\ADCO CONSTRUCTIONS PTY LTD\…\Kingscliff Docs</span>) into the File name box and press Enter to jump straight to it.</p>
-        <div class="linkbox">
-          <label class="lab" for="linkIn">Or link a file or folder on SharePoint / OneDrive</label>
-          <div class="row">
-            <input type="text" id="linkIn" placeholder="Paste a SharePoint link, or a synced path like C:\Users\…\Kingscliff Docs\A-1000.pdf" autocomplete="off">
-            <button class="btn btn-line" id="linkAdd" type="button">Add link</button>
-          </div>
-          <p class="muted" style="margin:0">Claude reads linked files' <b>text</b> (schedules, notes, reports) through the Microsoft connector. It can't measure a linked drawing, so upload the sheets that need scaling.</p>
-        </div>
         <div class="progress" aria-hidden="true"><div id="barFill"></div></div>
         <div class="dz-status" id="status" role="status" aria-live="polite">Save the project facts first; drawings are stored under its job code.</div>
       </div>
@@ -456,12 +446,6 @@ td.linkcell { overflow-wrap: anywhere; font-size: 13px }
           <thead><tr><th>Folder</th><th>File</th><th>Sheets</th><th class="num">Size</th><th>Stored</th><th></th></tr></thead>
           <tbody id="fileRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div>
         <p class="muted" id="totals" style="margin:0"></p>
-        <div id="linksWrap" hidden>
-          <h3 style="margin-top:6px">Linked on SharePoint / OneDrive</h3>
-          <div class="tablewrap"><table class="t">
-            <thead><tr><th>Link</th><th>Used for</th><th>Added</th><th></th></tr></thead>
-            <tbody id="linkRows"></tbody></table></div>
-        </div>
       </div>
       <div class="block">
         <h3>Storage</h3>
@@ -1032,7 +1016,6 @@ function projectChanged() {
   setStatus(state.job ? "Ready. Tick the check, then drop the sheets." : "Save the project facts first; drawings are stored under its job code.");
   if (state.db) loadIndex().catch((err) => setStatus(explain(err), "err")); else { paintFiles(); paintControls(); }
   watchIssues();
-  watchLinks();
 }
 function open(id) {
   const changed = current !== id;
@@ -1345,48 +1328,6 @@ $("xlsx-btn").addEventListener("click", async () => {
   } finally { btn.disabled = !current || !iss.items.length; }
 });
 
-/* ---------- SharePoint / OneDrive links ---------- */
-let links = [], linksUnsub = null;
-function looksLikeLink(t) {
-  return /^https:\/\/[a-z0-9.-]+\.(sharepoint\.com|sharepoint-df\.com|onedrive\.live\.com|1drv\.ms)\//i.test(t) || /^[a-z]:\\/i.test(t) || /^\\\\/.test(t);
-}
-function linkKind(t) { return /\.pdf$/i.test(t.split("?")[0]) ? "File" : "Folder or page"; }
-function paintLinks() {
-  const body = $("linkRows"); body.textContent = "";
-  $("linksWrap").hidden = !links.length;
-  for (const l of links) {
-    const tr = document.createElement("tr");
-    const td1 = el("td", "linkcell"); td1.append(el("span", "tag", linkKind(l.url)), document.createTextNode(" " + l.url));
-    const td2 = el("td", "muted", "Text only (schedules, notes, reports)");
-    const td3 = el("td", null, l.added ? new Date(l.added).toLocaleDateString("en-AU") : "");
-    const td4 = el("td"); const rm = el("button", "btn btn-line btn-sm", "Remove"); rm.type = "button";
-    rm.onclick = () => saveLinks(links.filter((x) => x !== l));
-    td4.append(rm); tr.append(td1, td2, td3, td4); body.append(tr);
-  }
-}
-async function saveLinks(next) {
-  if (!db || !current) return;
-  try { await db.doc(`jobs/${current}/files/_links`).set({ links: next, updated_at: new Date().toISOString() }); }
-  catch (e) { setStatus(e && e.code === "invalid_argument" ? "You have view-only access, so links can't be added." : "Couldn't save the link. Try again.", "err"); }
-}
-function watchLinks() {
-  if (linksUnsub) { try { linksUnsub(); } catch {} linksUnsub = null; }
-  links = []; paintLinks();
-  if (!db || !current) return;
-  linksUnsub = db.doc(`jobs/${current}/files/_links`).onSnapshot((d) => { links = (d.exists && Array.isArray(d.data().links)) ? d.data().links : []; paintLinks(); }, () => {});
-}
-$("linkAdd").addEventListener("click", async () => {
-  const t = $("linkIn").value.trim().replace(/^"|"$/g, "");
-  if (!current) { setStatus("Save the project facts first.", "err"); return; }
-  if (!t) { setStatus("Paste a SharePoint link or a synced folder path first.", "err"); return; }
-  if (!looksLikeLink(t)) { setStatus("That doesn't look like a SharePoint or OneDrive link, or a path like C:\\Users\\…", "err"); return; }
-  if (links.some((l) => l.url === t)) { setStatus("That link is already listed."); return; }
-  await saveLinks([...links, { url: t, added: new Date().toISOString() }]);
-  const jref = db.doc(`jobs/${current}`); try { if (!(await jref.get()).exists) await jref.set({ created_at: new Date().toISOString() }); } catch {}
-  $("linkIn").value = ""; setStatus("Link added. Claude will read it during the review.", "ok");
-});
-$("linkIn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("linkAdd").click(); } });
-
 /* ---------- run the review (starts a Claude Code session) ---------- */
 const REVIEW = {
   server: "Claude Code Remote",
@@ -1394,14 +1335,14 @@ const REVIEW = {
   branch: "main",
   environment: "env_01XNKYs47LqDvDbCDYKkjmVe",        // ADCO DDA & BCA Document Checker
 };
-const reviewPrompt = (job) => `Run the review on ${job}. Follow CLAUDE.md: restore the drawings from the Compliance Pre-check hub (and read any SharePoint links listed in jobs/${job}/files/_links through the Microsoft 365 connector), read the project facts with tools/projectfacts.py, run the scale check if it has not been done, review against docs/checklist.md, publish the issues to the hub with tools/hubsync.py and keep the hub's progress strip current. If the standards library or NCC connection is not available, finish intake and the scale check, then stop and say so on the progress strip.`;
+const reviewPrompt = (job) => `Run the review on ${job}. Follow CLAUDE.md: restore the drawings from the Compliance Pre-check hub, read the project facts with tools/projectfacts.py, run the scale check if it has not been done, review against docs/checklist.md, publish the issues to the hub with tools/hubsync.py and keep the hub's progress strip current. If the standards library or NCC connection is not available, finish intake and the scale check, then stop and say so on the progress strip.`;
 function runChecks() {
   const p = projects[current] || {}, miss = missing(p);
   const files = (state.index && state.index.files) || [];
   const drawings = files.filter((f) => f.path.startsWith("drawings/")).length;
   return [
     [!miss.length, miss.length ? "Project facts still need: " + miss.map((k) => LABEL[k]).join(", ") : "Project facts complete"],
-    [drawings > 0, drawings ? `${drawings} drawing file(s) stored` + (links.length ? `, ${links.length} SharePoint link(s)` : "") : "No drawings stored yet. Upload the sheets that need measuring on the Drawings tab."],
+    [drawings > 0, drawings ? `${drawings} drawing file(s) stored` : "No drawings stored yet. Upload the sheets that need measuring on the Drawings tab."],
     [true, files.some((f) => f.path.startsWith("reports/")) ? "Consultant reports stored (used for comparison)" : "No consultant reports (optional)"],
   ];
 }
