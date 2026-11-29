@@ -1329,7 +1329,7 @@ $("xlsx-btn").addEventListener("click", async () => {
 const REVIEW = {
   server: "Claude Code Remote",
   repo: "https://github.com/twarren-adco/ADCO-DDA-BCA-Reviewer-",
-  branch: "claude/pensive-carson-q6f3pn",            // change to "main" once merged
+  branch: "main",
   environment: "env_01XNKYs47LqDvDbCDYKkjmVe",        // ADCO DDA & BCA Document Checker
 };
 const reviewPrompt = (job) => `Run the review on ${job}. Follow CLAUDE.md: restore the drawings from the Compliance Pre-check hub, read the project facts with tools/projectfacts.py, run the scale check if it has not been done, review against docs/checklist.md, publish the issues to the hub with tools/hubsync.py and keep the hub's progress strip current. If the standards library or NCC connection is not available, finish intake and the scale check, then stop and say so on the progress strip.`;
