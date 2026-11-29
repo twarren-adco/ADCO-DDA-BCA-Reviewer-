@@ -34,11 +34,11 @@ assessment, access audit or certification. Never describe it as one.
       names a different paper size from the page (e.g. "@A3" on an A1 sheet),
       or the sheet's own dimensions disagree (`UNRELIABLE`). Record the value
       as indicative only (`Unable to verify`) and raise a query;
-   4. a visual estimate, which can never support `Compliant`. Record it as
+   4. a visual estimate, which can never support `Non-compliant`. Record it as
       `Unable to verify` with the estimate in "Drawing shows".
-   No scale bar is needed. Record the basis used in the "Measurement basis"
-   column for every dimensional finding (e.g. "Calibrated geometry 1:100",
-   "Printed viewport scale 1:50 @A1").
+   No scale bar is needed. Record the basis in the finding's `basis` field for
+   every dimensional finding (e.g. "Calibrated geometry 1:100", "Printed
+   viewport scale 1:50 @A1"); the register prints it at the end of "Drawing shows".
 4. **Calibrate before measuring.** Each sheet/viewport gets calibrated before any
    geometry measurement. For a whole job: `sheetindex.py`, `calibrate_all.py`,
    (which also tries level heads and skips schedule tables), then `grids.py learn`
@@ -171,9 +171,11 @@ push. A checkpoint commits `output/` only (never drawings, reports or renders).
 
 ## Status categories (use exactly these)
 
+The register lists **issues only** (owner's direction 30/11/26). Items that
+check out are not recorded; there is no Compliant status.
+
 | Status | Use when |
 |---|---|
-| Compliant | Drawing clearly shows the requirement met, by printed dimension or calibrated geometry |
 | Non-compliant | Drawing clearly shows the requirement not met |
 | Not shown on drawings | The element or information should be shown but is absent |
 | Unable to verify | Can't be judged from drawings (wrong info type, visual only, unreliable scale, source not in library) |
@@ -260,8 +262,9 @@ When the user says something like "run the review on <job>" or "sheets X to Y":
    - find the evidence on the drawings (printed dimension first);
    - record a finding with a verbatim quote, what the drawing shows, the basis,
      the status and a suggested action or RFI wording.
-   Record compliant items as well. The register should show what was checked,
-   not just failures.
+   Record only items that need action. Compliant items are not recorded;
+   which checklist sections were covered goes in `review-summary.md` and the
+   progress file instead.
 5. **Register.** Write `output/findings.json` (format in `tools/register.py`)
    and build the `.xlsx`. ID prefixes: `EGR` egress, `DOR` doors, `ACC`
    access/paths of travel, `SAN` sanitary, `RMP` ramps, `STR` stairs and

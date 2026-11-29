@@ -18,7 +18,7 @@ findings.json:
      "item": "Ensuite, bedroom type T01", "sheet": "PLA-AR-RAC-4001 Rev C6", "location": "Plan 1",
      "source": "AS 1428.1-2021", "clause": "15.2.3", "requirement": "<verbatim quote>",
      "drawing_shows": "...", "basis": "Printed dimension | Calibrated geometry 1:20 | Visual",
-     "status": "Non-compliant", "action": "...", "rfi_to": "Architect", "confidence": "High",
+     "status": "Non-compliant", "action": "...", "rfi_to": "Architect",
      "evidence": {"file": "drawings/x.pdf", "page": 4, "region": [x0, y0, x1, y1], "mark": [x, y]}}
   ]
 }
@@ -36,10 +36,12 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-STATUSES = ["Compliant", "Non-compliant", "Not shown on drawings",
+# Owner's direction 30/11/26: the register lists issues only. Items found compliant
+# are not recorded (a "Compliant" row in findings.json is left out of the workbook).
+STATUSES = ["Non-compliant", "Not shown on drawings",
             "Unable to verify", "Performance Solution required"]
 # status colours: fill, text
-STATUS_STYLE = {"Compliant": ("DDF1E4", "1E6B43"), "Non-compliant": ("FBDADA", "A1161F"),
+STATUS_STYLE = {"Non-compliant": ("FBDADA", "A1161F"),
                 "Not shown on drawings": ("FFEDC7", "8A5300"), "Unable to verify": ("E7EAF0", "434B57"),
                 "Performance Solution required": ("DCE6F7", "0047BB")}
 BLUE, BLUE80, BLUE10, CHAR, GREY = "0047BB", "346CC9", "E6EDF8", "58595B", "B2B2B2"
@@ -48,8 +50,7 @@ COLS = [("ID", "id", 10), ("Building", "building", 12), ("Level", "level", 10),
         ("Category", "category", 18), ("Item", "item", 28), ("Sheet / Rev", "sheet", 18),
         ("Location", "location", 14), ("Source", "source", 16), ("Clause", "clause", 9),
         ("Requirement (verbatim)", "requirement", 48), ("Drawing shows", "drawing_shows", 44),
-        ("Measurement basis", "basis", 18), ("Status", "status", 17), ("Action / RFI", "action", 40),
-        ("Confidence", "confidence", 11), ("Evidence", None, 34)]
+        ("Status", "status", 17), ("Action / RFI", "action", 44), ("Evidence", None, 34)]
 DISCLAIMER = ("Pre-check only. Prepared with AI assistance from the drawings listed, to identify potential "
               "issues early and sharpen RFIs. It is not a BCA/NCC compliance assessment, access audit or "
               "certification, and it does not replace the registered certifier, BCA consultant, access "
@@ -140,6 +141,12 @@ def main():
     a = ap.parse_args()
     data = json.loads(open(a.src).read())
     proj, findings = data.get("project", {}), data.get("findings", [])
+    findings = [f for f in findings if f.get("status") != "Compliant"]
+    for f in findings:
+        # the measurement basis is kept for the audit trail, stated at the end of "Drawing shows"
+        b = (f.get("basis") or "").strip()
+        if b and b not in ("-", "Document text") and b.lower() not in (f.get("drawing_shows") or "").lower():
+            f["drawing_shows"] = (f.get("drawing_shows") or "").rstrip() + f" ({b[:1].lower() + b[1:]})"
     bad = [f.get("id") for f in findings if f.get("status") not in STATUSES]
     if bad:
         sys.exit(f"Invalid status on: {bad}. Allowed: {STATUSES}")
@@ -186,8 +193,7 @@ def main():
         row += 1
     row += 1
     c.cell(row, 2, "Status key").font = F(bold=True, color=BLUE, size=11); row += 1
-    keys = {"Compliant": "Drawing clearly shows the requirement met, by printed dimension or calibrated geometry",
-            "Non-compliant": "Drawing clearly shows the requirement not met",
+    keys = {"Non-compliant": "Drawing clearly shows the requirement not met",
             "Not shown on drawings": "The element or information should be shown but is absent",
             "Unable to verify": "Can't be judged from drawings (wrong information type, visual only, unreliable scale, source not in library)",
             "Performance Solution required": "Departs from DTS and appears to rely on, or need, a Performance Solution"}
@@ -208,7 +214,7 @@ def main():
     header_row(ws, HR, [h for h, _, _ in COLS], [w for _, _, w in COLS])
     sc_idx = [h for h, _, _ in COLS].index("Status") + 1
     ev_idx = len(COLS)
-    order = {s: i for i, s in enumerate(["Non-compliant", "Performance Solution required", "Not shown on drawings", "Unable to verify", "Compliant"])}
+    order = {s: i for i, s in enumerate(["Non-compliant", "Performance Solution required", "Not shown on drawings", "Unable to verify"])}
     rows = sorted(findings, key=lambda f: (order[f["status"]], f.get("building", ""), f["id"]))
     for i, f in enumerate(rows, HR + 1):
         h = 60
@@ -250,7 +256,7 @@ def main():
     sm = wb.create_sheet("Summary", 1); sm.sheet_view.showGridLines = False
     buildings = proj.get("buildings") or sorted({f.get("building", "") for f in findings if f.get("building")})
     ncol = max(8, len(buildings) + 3)
-    band(sm, "Summary", f"{len(findings)} items checked  ·  {proj.get('name', '')}", ncol)
+    band(sm, "Summary", f"{len(findings)} issue{'s' if len(findings) != 1 else ''} identified  ·  {proj.get('name', '')}", ncol)
     sm.column_dimensions["A"].width = 3; sm.column_dimensions["B"].width = 32
     r0 = 5
     header_row(sm, r0, ["", "Status"] + buildings + ["Total"])
