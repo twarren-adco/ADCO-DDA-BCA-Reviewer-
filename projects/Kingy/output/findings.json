@@ -46,10 +46,10 @@
    "source": "AS 1428.1",
    "clause": "[from library]",
    "requirement": "[Quoted word for word from AS 1428.1 once the standards connection is live]",
-   "drawing_shows": "Shows how this status reads: ramp gradient noted 1:14, which is the limit. Compliant on paper, but no allowance for site variation in slab levels or finishes.",
+   "drawing_shows": "Shows how this status reads: ramp gradient noted 1:14, which is the limit. ADCO's margin flags anything from 1:14 to 1:16.1. Compliant on paper, but no allowance for site variation in slab levels or finishes.",
    "basis": "Printed dimension",
    "status": "No construction tolerance",
-   "action": "Ask the architect to design the ramp at 1:15 or flatter (or lengthen it) so the built ramp stays within 1:14 allowing for construction tolerance.",
+   "action": "Ask the architect to design the ramp at 1:16.5 or flatter (or lengthen it) so the built ramp stays within 1:14 allowing for construction tolerance.",
    "rfi_to": "Architect"
   },
   {
