@@ -1,4 +1,17 @@
-# ADCO BCA / DDA Drawing Review: instructions for Claude
+# ADCO Drawing Tools: instructions for Claude
+
+This repository holds two tools that share one drawing store, one scale engine
+(`tools/drawing.py`, calibration, grids, levels, sheet matching) and one hub page:
+
+1. **Compliance pre-check** (BCA / DDA), described in the rest of this file.
+2. **Mark-up and measure** (take-offs such as blockwork, site plan mark-up),
+   described in `docs/takeoff.md`. Read it when a request starts with "Do a
+   take-off" or asks to measure or mark up drawings.
+
+The rules on data handling, calibration before measuring and saving progress
+apply to both.
+
+## Compliance pre-check
 
 You are doing a **pre-check** of architectural drawing packs for compliance with
 the BCA (NCC Volume One) and the DDA Premises Standards (Access Code), plus the
@@ -63,11 +76,12 @@ assessment, access audit or certification. Never describe it as one.
    values, personal staff data, credentials, unreleased financials), flag it
    once to the user and suggest redaction before continuing.
 
-## The Compliance Pre-check page (one hub per company, one entry per project)
+## The hub page (ADCO Drawing Tools: one entry per project)
 
 **https://claude.ai/artifact/DWR4LwhRxrChP1FRoxbWE9** (source `web/hub.html`)
 
-Three tabs per project, keyed by the job code:
+Tabs per project, keyed by the job code (Project facts, Drawings, Compliance,
+Mark-up & measure; the last is covered in `docs/takeoff.md`):
 - **Project facts.** Read them at intake: ArtifactData `get`, `collection: projects`,
   `doc_id: <job>`, `out_dir: .tmp/hub`, then
   `python3 tools/projectfacts.py .tmp/hub/projects/<job>.json` writes
@@ -75,7 +89,7 @@ Three tabs per project, keyed by the job code:
   complete missing facts on the page, not in chat.
 - **Drawings.** People upload drawings and reports here (see "Where documents
   come from" below for restoring them).
-- **Issues.** The register on screen, with a Download Excel button that builds
+- **Compliance.** The issues register on screen, with a Download Excel button that builds
   the ADCO workbook in the browser. Publish issues after each checkpoint:
   1. `python3 tools/hubsync.py evidence <job>` renders the drawing crops; upload
      them with Artifact (`url` = hub, `asset: true`, `file_paths`) and put each
@@ -201,10 +215,11 @@ projects/<job>/project.md  project facts: class, NCC edition, EFSG yes/no, scope
 projects/<job>/drawings/   the drawing pack, restored from the hub (git-ignored)
 projects/<job>/reports/    consultant reports, restored from the hub (git-ignored)
 projects/<job>/output/     everything you produce, incl. progress.json and source_manifest.json
-web/hub.html               source of the Compliance Pre-check page (facts, drawings, issues)
+web/hub.html               source of the hub page (facts, drawings, compliance, mark-up & measure)
 web/dropzone.html          source of the retired Drawing Drop Zone page
 docs/checklist.md          the review checklist
 docs/tolerances.md         ADCO site tolerance margins (No construction tolerance status)
+docs/takeoff.md            the mark-up and measure tool (take-offs)
 tools/                     scripts (see below)
 ```
 
@@ -232,6 +247,7 @@ python3 tools/grids.py learn <job>                        # grid spacings from c
 python3 tools/grids.py check <job>                        # calibrate dimension-less sheets from the shared grid
 python3 tools/sheetmatch.py <job>                         # match linework against calibrated sheets (site plans, fitout plans)
 python3 tools/printedscale.py --job <job>                 # viewport-title scales ("SCALE 1 : 5 @A1") for what's left
+python3 tools/takeoff.py run|publish <job> --key <key> ... # take-offs: measure, mark up, publish (docs/takeoff.md)
 ```
 
 Grid carry-over: the structural grid is the same on every plan, so a grid
