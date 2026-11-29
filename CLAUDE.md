@@ -147,6 +147,15 @@ To restore a job's files into this container:
    that PDF is sheet 7 of the original. `source_manifest.json` holds the
    mapping. Always cite the original sheet/page, not the chunk page.
 
+**SharePoint links.** People can also paste SharePoint/OneDrive links or synced
+paths on the Drawings tab. They are listed in `jobs/<job>/files/_links`
+(ArtifactData `get`, same `url`). Find each one with the Microsoft 365 connector
+(`sharepoint_search` / `sharepoint_folder_search` on the file or folder name in
+the path, since a synced `C:\Users\...` path is not a URL) and read it with
+`read_resource`. Linked files give text only (schedules, notes, reports), as in
+section 1. Never measure from them; if a linked sheet needs scaling, ask the user
+to upload it on the Drawings tab.
+
 Older jobs may still hold files in the database's old base64-part format;
 `dropzone.py restore` handles those too (fetch the parts with ArtifactData).
 
