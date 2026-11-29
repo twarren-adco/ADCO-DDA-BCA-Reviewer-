@@ -41,8 +41,10 @@ def legend_colour(page, legend):
     best = None
     for d in page.get_drawings():
         f, r = d.get("fill"), d["rect"]
-        if not f or r.x1 > w[0] + 2 or r.x0 < w[0] - 70 or abs((r.y0 + r.y1) / 2 - cy) > 6 or r.width > 60:
+        if not f or r.x1 > w[0] + 2 or r.x0 < w[0] - 70 or abs((r.y0 + r.y1) / 2 - cy) > 6:
             continue
+        if not (4 <= r.width <= 40 and 2 <= r.height <= 14) or min(f) > 0.92:
+            continue        # a legend swatch is a small coloured box, not a background panel or a white fill
         if best is None or r.x1 > best[1].x1:
             best = (f, r)
     return (best[0], best[1]) if best else (None, None)
@@ -108,6 +110,8 @@ def detect(pdf, page_no, legend, scale):
             seen.add(key)
             cx = sum(x for x, _ in pts) / len(pts); cy = sum(y for _, y in pts) / len(pts)
             t_mm, L_mm = t * PT_MM * scale, L * PT_MM * scale
+            if not (40 <= t_mm <= 400) or L_mm > 60000:
+                continue    # not a wall: a room fill or a legend block in the same colour
             near = [tg for tg in tags if tg[0].startswith(prefix)] if prefix else tags
             near = sorted(near, key=lambda tg: math.hypot(tg[1] - cx, tg[2] - cy))
             tag = near[0][0] if near and math.hypot(near[0][1] - cx, near[0][2] - cy) < 60 else None
@@ -167,6 +171,8 @@ def cmd_run(a):
         if not det["walls"]:
             result["skipped"].append({"sheet": s, "drawing": row.get("drawing"), "why": "no %s shown" % a.legend.lower()}); continue
         bld, lvl = where(row)
+        if bld == "Unknown building" and result["sheets"]:
+            bld = result["sheets"][-1]["building"]      # drawing number misread: same building as the sheet before
         tot = sum(w["length_mm"] for w in det["walls"])
         for w in det["walls"]:
             g = groups[(bld, lvl, w["type"])]; g["length_mm"] += w["length_mm"]; g["count"] += 1

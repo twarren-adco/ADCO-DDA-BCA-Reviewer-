@@ -1,0 +1,498 @@
+{
+ "key": "BW1",
+ "name": "Blockwork walls",
+ "legend": "BLOCKWORK",
+ "colour": "#E8730C",
+ "sheets": [
+  {
+   "sheet": 82,
+   "drawing": "PLA-AR-A-1400",
+   "title": "WALL SETOUT PLANS - GROUND",
+   "building": "Building A",
+   "level": "Ground",
+   "scale": 100,
+   "walls": 17,
+   "length_m": 26.8,
+   "untagged": 5,
+   "types": {
+    "BW-119": 6,
+    "BW-140": 4,
+    "BW-114": 6,
+    "BW-110": 1
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/82.png",
+   "image_asset": "bff631c0dd6db39b997a1faf8265ad3a"
+  },
+  {
+   "sheet": 143,
+   "drawing": "PLA-AR-B-1400",
+   "title": "WALL SETOUT PLANS - GROUND",
+   "building": "Building B",
+   "level": "Ground",
+   "scale": 100,
+   "walls": 16,
+   "length_m": 24.6,
+   "untagged": 5,
+   "types": {
+    "BW-150": 11,
+    "BW-090": 1,
+    "BW-140": 4
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/143.png",
+   "image_asset": "0cdc8225abf72e2173dd334bfb8f1865"
+  },
+  {
+   "sheet": 144,
+   "drawing": "PLA-AR-B-1400B",
+   "title": "WALL SETOUT PLANS - BASEMENT",
+   "building": "Building B",
+   "level": "Basement",
+   "scale": 100,
+   "walls": 20,
+   "length_m": 28.2,
+   "untagged": 8,
+   "types": {
+    "BW-190": 20
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/144.png",
+   "image_asset": "0b7032350e762328c83d5df1c3e411da"
+  },
+  {
+   "sheet": 226,
+   "drawing": "PLA-AR-C-1400",
+   "title": "WALL SETOUT PLANS - GROUND",
+   "building": "Building C",
+   "level": "Ground",
+   "scale": 100,
+   "walls": 18,
+   "length_m": 26.5,
+   "untagged": 6,
+   "types": {
+    "BW-190": 15,
+    "BW-110": 1,
+    "BW-090": 2
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/226.png",
+   "image_asset": "24fcd0acc9d631528549d23953f46f46"
+  },
+  {
+   "sheet": 378,
+   "drawing": "PLA-AR-RAC-1450",
+   "title": "WALL SETOUT PLAN - GROUND LEVEL - ZONE A",
+   "building": "RAC",
+   "level": "Ground Zone A",
+   "scale": 100,
+   "walls": 15,
+   "length_m": 37.2,
+   "untagged": 6,
+   "types": {
+    "BW-090": 11,
+    "BW-140": 4
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/378.png",
+   "image_asset": "9f3b53b1cd022b32818d5f54fd2dff70"
+  },
+  {
+   "sheet": 379,
+   "drawing": "BW-190",
+   "title": "WALL SETOUT PLAN - BASEMENT - ZONE A",
+   "building": "RAC",
+   "level": "Basement Zone A",
+   "scale": 100,
+   "walls": 13,
+   "length_m": 38.3,
+   "untagged": 6,
+   "types": {
+    "BW-190": 12,
+    "BW-150": 1
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/379.png",
+   "image_asset": "2372b79d2faeabc7f9118823d2849b65"
+  },
+  {
+   "sheet": 380,
+   "drawing": "A-1200",
+   "title": "WALL SETOUT PLAN - BASEMENT - ZONE B",
+   "building": "RAC",
+   "level": "Basement Zone B",
+   "scale": 100,
+   "walls": 21,
+   "length_m": 64.2,
+   "untagged": 12,
+   "types": {
+    "BW-190": 18,
+    "BW-150": 2,
+    "BW-090": 1
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/380.png",
+   "image_asset": "9dcd9dcad9abb5d1818a50a4d5a946d9"
+  },
+  {
+   "sheet": 381,
+   "drawing": "PLA-AR-RAC-1451",
+   "title": "WALL SETOUT PLAN - GROUND LEVEL - ZONE B",
+   "building": "RAC",
+   "level": "Ground Zone B",
+   "scale": 100,
+   "walls": 29,
+   "length_m": 65.1,
+   "untagged": 13,
+   "types": {
+    "BW-090": 15,
+    "BW-151": 2,
+    "BW-190": 6,
+    "BW-140": 6
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/381.png",
+   "image_asset": "450c9a78dc939456715b1ee272f5ab44"
+  },
+  {
+   "sheet": 382,
+   "drawing": "PLA-AR-RAC-1452",
+   "title": "WALL SETOUT PLAN - LEVEL 01 - ZONE A",
+   "building": "RAC",
+   "level": "Level 1 Zone A",
+   "scale": 100,
+   "walls": 11,
+   "length_m": 19.6,
+   "untagged": 0,
+   "types": {
+    "BW-090": 11
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/382.png",
+   "image_asset": "fbafeede4ee91621ec6293be3ca75b63"
+  },
+  {
+   "sheet": 383,
+   "drawing": "PLA-AR-RAC-1453",
+   "title": "WALL SETOUT PLAN - LEVEL 01 - ZONE B",
+   "building": "RAC",
+   "level": "Level 1 Zone B",
+   "scale": 100,
+   "walls": 6,
+   "length_m": 4.7,
+   "untagged": 4,
+   "types": {
+    "BW-090": 2,
+    "BW-140": 4
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/383.png",
+   "image_asset": "680dc9dbe8d79631f20a0d1f056368f1"
+  },
+  {
+   "sheet": 384,
+   "drawing": "PLA-AR-RAC-1454",
+   "title": "WALL SETOUT PLAN - LEVEL 02 - ZONE A",
+   "building": "RAC",
+   "level": "Level 2 Zone A",
+   "scale": 100,
+   "walls": 11,
+   "length_m": 19.7,
+   "untagged": 0,
+   "types": {
+    "BW-090": 11
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/384.png",
+   "image_asset": "82fe9010092e5fd138845f2e2a112bd2"
+  },
+  {
+   "sheet": 385,
+   "drawing": "PLA-AR-RAC-1455",
+   "title": "WALL SETOUT PLAN - LEVEL 02 - ZONE B",
+   "building": "RAC",
+   "level": "Level 2 Zone B",
+   "scale": 100,
+   "walls": 6,
+   "length_m": 4.8,
+   "untagged": 4,
+   "types": {
+    "BW-090": 2,
+    "BW-140": 4
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/385.png",
+   "image_asset": "e595340ed3c897fc108ab3e6c182e586"
+  },
+  {
+   "sheet": 386,
+   "drawing": "PLA-AR-RAC-1456",
+   "title": "WALL SETOUT PLAN - LEVEL 03 - ZONE A",
+   "building": "RAC",
+   "level": "Level 3 Zone A",
+   "scale": 100,
+   "walls": 11,
+   "length_m": 19.7,
+   "untagged": 0,
+   "types": {
+    "BW-090": 11
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/386.png",
+   "image_asset": "877c2605cd0a272e9133209a8f2cdbd4"
+  },
+  {
+   "sheet": 387,
+   "drawing": "PLA-AR-RAC-1457",
+   "title": "WALL SETOUT PLAN - LEVEL 03 - ZONE B",
+   "building": "RAC",
+   "level": "Level 3 Zone B",
+   "scale": 100,
+   "walls": 6,
+   "length_m": 4.7,
+   "untagged": 4,
+   "types": {
+    "BW-090": 2,
+    "BW-140": 4
+   },
+   "png": "projects/Kingy/output/takeoffs/BW1/sheets/387.png",
+   "image_asset": "8adfffd67134cf0610c86a2f3ec61d4d"
+  }
+ ],
+ "skipped": [
+  {
+   "sheet": 83,
+   "drawing": "PLA-AR-A-1401",
+   "why": "no blockwork shown"
+  },
+  {
+   "sheet": 84,
+   "drawing": "PLA-AR-A-1402",
+   "why": "no blockwork shown"
+  },
+  {
+   "sheet": 145,
+   "drawing": "PLA-AR-B-1401",
+   "why": "no blockwork shown"
+  },
+  {
+   "sheet": 146,
+   "drawing": "PLA-AR-B-1402",
+   "why": "no blockwork shown"
+  },
+  {
+   "sheet": 147,
+   "drawing": "PLA-AR-B-1403",
+   "why": "no blockwork shown"
+  },
+  {
+   "sheet": 148,
+   "drawing": "PLA-AR-B-1404",
+   "why": "no blockwork shown"
+  },
+  {
+   "sheet": 227,
+   "drawing": "PLA-AR-C-1401",
+   "why": "no blockwork shown"
+  },
+  {
+   "sheet": 228,
+   "drawing": "PLA-AR-C-1402",
+   "why": "no blockwork shown"
+  },
+  {
+   "sheet": 229,
+   "drawing": "PLA-AR-C-1404",
+   "why": "no blockwork shown"
+  },
+  {
+   "sheet": 388,
+   "drawing": "PLA-AR-RAC-1458",
+   "why": "no blockwork shown"
+  },
+  {
+   "sheet": 389,
+   "drawing": "PLA-AR-RAC-1459",
+   "why": "no blockwork shown"
+  }
+ ],
+ "groups": [
+  {
+   "group": "Building A \u00b7 Ground",
+   "type": "BW-110",
+   "length_m": 0.1,
+   "count": 1
+  },
+  {
+   "group": "Building A \u00b7 Ground",
+   "type": "BW-114",
+   "length_m": 17.4,
+   "count": 6
+  },
+  {
+   "group": "Building A \u00b7 Ground",
+   "type": "BW-119",
+   "length_m": 4.5,
+   "count": 6
+  },
+  {
+   "group": "Building A \u00b7 Ground",
+   "type": "BW-140",
+   "length_m": 4.8,
+   "count": 4
+  },
+  {
+   "group": "Building B \u00b7 Basement",
+   "type": "BW-190",
+   "length_m": 28.2,
+   "count": 20
+  },
+  {
+   "group": "Building B \u00b7 Ground",
+   "type": "BW-090",
+   "length_m": 0.1,
+   "count": 1
+  },
+  {
+   "group": "Building B \u00b7 Ground",
+   "type": "BW-140",
+   "length_m": 7.7,
+   "count": 4
+  },
+  {
+   "group": "Building B \u00b7 Ground",
+   "type": "BW-150",
+   "length_m": 16.7,
+   "count": 11
+  },
+  {
+   "group": "Building C \u00b7 Ground",
+   "type": "BW-090",
+   "length_m": 0.4,
+   "count": 2
+  },
+  {
+   "group": "Building C \u00b7 Ground",
+   "type": "BW-110",
+   "length_m": 0.2,
+   "count": 1
+  },
+  {
+   "group": "Building C \u00b7 Ground",
+   "type": "BW-190",
+   "length_m": 25.9,
+   "count": 15
+  },
+  {
+   "group": "RAC \u00b7 Basement Zone A",
+   "type": "BW-150",
+   "length_m": 0.2,
+   "count": 1
+  },
+  {
+   "group": "RAC \u00b7 Basement Zone A",
+   "type": "BW-190",
+   "length_m": 38.1,
+   "count": 12
+  },
+  {
+   "group": "RAC \u00b7 Basement Zone B",
+   "type": "BW-090",
+   "length_m": 0.5,
+   "count": 1
+  },
+  {
+   "group": "RAC \u00b7 Basement Zone B",
+   "type": "BW-150",
+   "length_m": 5.4,
+   "count": 2
+  },
+  {
+   "group": "RAC \u00b7 Basement Zone B",
+   "type": "BW-190",
+   "length_m": 58.4,
+   "count": 18
+  },
+  {
+   "group": "RAC \u00b7 Ground Zone A",
+   "type": "BW-090",
+   "length_m": 31.5,
+   "count": 11
+  },
+  {
+   "group": "RAC \u00b7 Ground Zone A",
+   "type": "BW-140",
+   "length_m": 5.8,
+   "count": 4
+  },
+  {
+   "group": "RAC \u00b7 Ground Zone B",
+   "type": "BW-090",
+   "length_m": 36.5,
+   "count": 15
+  },
+  {
+   "group": "RAC \u00b7 Ground Zone B",
+   "type": "BW-140",
+   "length_m": 6.0,
+   "count": 6
+  },
+  {
+   "group": "RAC \u00b7 Ground Zone B",
+   "type": "BW-151",
+   "length_m": 9.7,
+   "count": 2
+  },
+  {
+   "group": "RAC \u00b7 Ground Zone B",
+   "type": "BW-190",
+   "length_m": 12.8,
+   "count": 6
+  },
+  {
+   "group": "RAC \u00b7 Level 1 Zone A",
+   "type": "BW-090",
+   "length_m": 19.6,
+   "count": 11
+  },
+  {
+   "group": "RAC \u00b7 Level 1 Zone B",
+   "type": "BW-090",
+   "length_m": 3.6,
+   "count": 2
+  },
+  {
+   "group": "RAC \u00b7 Level 1 Zone B",
+   "type": "BW-140",
+   "length_m": 1.2,
+   "count": 4
+  },
+  {
+   "group": "RAC \u00b7 Level 2 Zone A",
+   "type": "BW-090",
+   "length_m": 19.7,
+   "count": 11
+  },
+  {
+   "group": "RAC \u00b7 Level 2 Zone B",
+   "type": "BW-090",
+   "length_m": 3.6,
+   "count": 2
+  },
+  {
+   "group": "RAC \u00b7 Level 2 Zone B",
+   "type": "BW-140",
+   "length_m": 1.2,
+   "count": 4
+  },
+  {
+   "group": "RAC \u00b7 Level 3 Zone A",
+   "type": "BW-090",
+   "length_m": 19.7,
+   "count": 11
+  },
+  {
+   "group": "RAC \u00b7 Level 3 Zone B",
+   "type": "BW-090",
+   "length_m": 3.6,
+   "count": 2
+  },
+  {
+   "group": "RAC \u00b7 Level 3 Zone B",
+   "type": "BW-140",
+   "length_m": 1.2,
+   "count": 4
+  }
+ ],
+ "total_length_m": 384.2,
+ "notes": "14 sheets measured; 11 skipped. Walls found by the legend colour for 'BLOCKWORK' and measured along their centreline on calibrated sheets. Wall heights not applied, so no m\u00b2: confirm heights from the sections.",
+ "pdf": "projects/Kingy/output/takeoffs/BW1/Kingy-BW1-marked-up.pdf",
+ "pdf_asset": "53af52f62673b067655301e26ddcf043"
+}
