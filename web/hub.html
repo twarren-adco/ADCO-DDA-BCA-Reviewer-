@@ -240,6 +240,15 @@ input.pages { width: 100%; max-width: 22ch; font: 14px var(--sans); padding: 7px
 .ex-flag { font: 700 10px/1 var(--sans); letter-spacing: .08em; color: #A1161F; background: #FBDADA; padding: 3px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px }
 
 .work.no-bar { padding-bottom: 48px }
+.actions { display: flex; gap: 10px; flex-wrap: wrap }
+.runbox { border: 1.5px solid var(--adco); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 12px; background: var(--adco-10) }
+.runbox h3 { margin: 0; font: 700 17px/1.2 var(--narrow) }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px }
+.checks li::before { content: "✓"; display: inline-block; width: 1.4em; font-weight: 700; color: var(--ok) }
+.checks li.no::before { content: "!"; color: var(--warn) }
+.runbox a { color: var(--adco); font-weight: 700 }
+:root[data-theme="dark"] .runbox a { color: var(--adco-40) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .runbox a { color: var(--adco-40) } }
 </style>
 
 <header class="mast">
@@ -281,6 +290,24 @@ input.pages { width: 100%; max-width: 22ch; font: 14px var(--sans); padding: 7px
         <span id="ready-pill" class="pill idle">Facts incomplete</span>
       </div>
       <ol class="pipe" id="pipe" aria-label="Review progress"></ol>
+      <div class="actions">
+        <button class="btn btn-line" id="goto-drawings" type="button">Upload drawings</button>
+        <button class="btn btn-primary" id="run-btn" type="button">Run compliance review</button>
+      </div>
+      <div class="runbox" id="runbox" hidden>
+        <h3>Run the compliance review</h3>
+        <p class="lede">This starts a Claude Code session for <b id="run-job"></b>. It restores the drawings stored here, reads the project facts, checks the scale of every sheet, reviews the drawings against the checklist, and publishes the issues to the Issues tab, where you can download the Excel register. A full pack takes a while; you can close this page and come back.</p>
+        <ul class="checks" id="run-checks"></ul>
+        <div class="row">
+          <button class="btn btn-primary" id="run-go" type="button">Start review</button>
+          <button class="btn btn-line" id="run-cancel" type="button">Cancel</button>
+        </div>
+        <div class="dz-status" id="run-status" role="status" aria-live="polite"></div>
+        <div id="run-fallback" hidden>
+          <p class="lede">Or start it yourself: open a Claude Code session on the reviewer repository and send this request.</p>
+          <div class="row"><span class="prompt" id="run-prompt"></span><button class="btn btn-line btn-sm" id="run-copy" type="button">Copy</button></div>
+        </div>
+      </div>
       <div class="tabs" role="tablist" aria-label="Project sections">
         <button class="tab" role="tab" id="t-facts" aria-controls="tab-facts" aria-selected="true" type="button">Project facts</button>
         <button class="tab" role="tab" id="t-drawings" aria-controls="tab-drawings" aria-selected="false" type="button" tabindex="-1">Drawings</button>
@@ -608,6 +635,8 @@ function canUpload() { return !!(state.db && state.assets && state.job && $("cla
 function paintControls() {
   const ok = canUpload();
   $("drop").setAttribute("aria-disabled", ok ? "false" : "true");
+  const hint = $("drop").querySelector(".muted");
+  if (hint) hint.textContent = !state.job ? "Save the project facts first." : !$("classified").checked ? "Tick the information check above to turn on uploads." : "You choose which sheets to keep before anything is stored.";
   $("pick").disabled = !ok;
   $("clearAll").hidden = !(state.job && state.index.files.length) || state.busy;
   $("storeBtn").disabled = state.busy || !state.staged.length;
@@ -1294,6 +1323,76 @@ $("xlsx-btn").addEventListener("click", async () => {
     st.textContent = e && (e.code === "dismissed" || e.code === "denied" || e.code === "not_granted") ? "Download cancelled." : "Couldn't build the register: " + ((e && e.message) || "unknown error");
     st.className = "dz-status err";
   } finally { btn.disabled = !current || !iss.items.length; }
+});
+
+/* ---------- run the review (starts a Claude Code session) ---------- */
+const REVIEW = {
+  server: "Claude Code Remote",
+  repo: "https://github.com/twarren-adco/ADCO-DDA-BCA-Reviewer-",
+  branch: "claude/pensive-carson-q6f3pn",            // change to "main" once merged
+  environment: "env_01XNKYs47LqDvDbCDYKkjmVe",        // ADCO DDA & BCA Document Checker
+};
+const reviewPrompt = (job) => `Run the review on ${job}. Follow CLAUDE.md: restore the drawings from the Compliance Pre-check hub, read the project facts with tools/projectfacts.py, run the scale check if it has not been done, review against docs/checklist.md, publish the issues to the hub with tools/hubsync.py and keep the hub's progress strip current. If the standards library or NCC connection is not available, finish intake and the scale check, then stop and say so on the progress strip.`;
+function runChecks() {
+  const p = projects[current] || {}, miss = missing(p);
+  const files = (state.index && state.index.files) || [];
+  const drawings = files.filter((f) => f.path.startsWith("drawings/")).length;
+  return [
+    [!miss.length, miss.length ? "Project facts still need: " + miss.map((k) => LABEL[k]).join(", ") : "Project facts complete"],
+    [drawings > 0, drawings ? `${drawings} drawing file(s) stored` : "No drawings stored yet. Upload them on the Drawings tab."],
+    [true, files.some((f) => f.path.startsWith("reports/")) ? "Consultant reports stored (used for comparison)" : "No consultant reports (optional)"],
+  ];
+}
+$("goto-drawings").addEventListener("click", () => { showTab("drawings", true); $("tab-drawings").scrollIntoView({ behavior: "smooth", block: "start" }); });
+$("run-btn").addEventListener("click", () => {
+  if (!current) { showTab("facts", true); $("save-status").textContent = "Save the project facts first."; return; }
+  const box = $("runbox"); box.hidden = false;
+  $("run-job").textContent = current; $("run-status").textContent = ""; $("run-status").className = "dz-status";
+  $("run-fallback").hidden = true; $("run-prompt").textContent = reviewPrompt(current);
+  const ul = $("run-checks"); ul.textContent = "";
+  const checks = runChecks();
+  for (const [ok, t] of checks) { const li = el("li", ok ? "" : "no", t); ul.append(li); }
+  $("run-go").disabled = !checks[0][0] || !checks[1][0];
+  $("run-go").textContent = "Start review";
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+$("run-cancel").addEventListener("click", () => { $("runbox").hidden = true; });
+$("run-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("run-prompt").textContent); $("run-copy").textContent = "Copied"; setTimeout(() => $("run-copy").textContent = "Copy", 1600); }
+  catch { const r = document.createRange(); r.selectNodeContents($("run-prompt")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+$("run-go").addEventListener("click", async () => {
+  const st = $("run-status"), go = $("run-go"), job = current;
+  const fail = (msg) => { st.textContent = msg; st.className = "dz-status err"; $("run-fallback").hidden = false; go.disabled = false; };
+  go.disabled = true; st.className = "dz-status"; st.textContent = "Connecting to Claude Code…";
+  const mcp = window.claude?.use ? await window.claude.use("mcp") : null;
+  if (!mcp) return fail("Starting a review from this page isn't available here (it needs the Claude Code connector, in claude.ai, signed in).");
+  try {
+    const list = await mcp.listTools(REVIEW.server);
+    const srv = (list.servers || []).find((x) => x.server === REVIEW.server);
+    if (srv && !srv.tools.some((t) => t.name === "create_session")) return fail("Your Claude Code connector doesn't allow starting sessions from a page.");
+    st.textContent = "Starting the review session…";
+    const res = await mcp.callTool(REVIEW.server, "create_session", {
+      title: `Compliance review: ${job}`, prompt: reviewPrompt(job),
+      source_url: REVIEW.repo, source_revision: REVIEW.branch, environment_id: REVIEW.environment,
+      tags: ["adco-precheck", "job:" + job],
+    });
+    const pl = res.payload || {}; const txt = (res.content || []).map((c) => c.text || "").join(" ");
+    const id = pl.session_id || pl.id || pl.session?.id || (txt.match(/session_[A-Za-z0-9]+/) || [])[0];
+    st.className = "dz-status ok"; st.textContent = "";
+    st.append(document.createTextNode(`Review started for ${job}. Issues will appear on the Issues tab as they are found. `));
+    if (id && /^session_[A-Za-z0-9]+$/.test(id)) {
+      const a = el("a", null, "Watch the session"); a.href = "https://claude.ai/code/" + id; a.target = "_blank"; a.rel = "noopener"; st.append(a);
+    }
+    go.textContent = "Started";
+    if (db) db.doc("progress/" + job).get().then((d) => d.exists ? db.doc("progress/" + job).update({ review: { state: "active", note: "Review running" } }) : null).catch(() => {});
+  } catch (e) {
+    const c = e && e.code;
+    if (c === "not_granted" || c === "consent_required") return fail("You declined the Claude Code connection, so the review wasn't started.");
+    if (c === "server_not_connected" || c === "server_not_found") return fail("The Claude Code connector isn't connected to your account.");
+    if (c === "blocked_by_policy") return fail("Your organisation doesn't allow starting sessions from a page.");
+    fail("The review couldn't be started" + (e && e.message ? ": " + e.message : "."));
+  }
 });
 
 /* ---------- tabs ---------- */
