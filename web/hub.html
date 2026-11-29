@@ -38,6 +38,7 @@
   --focus: #7FA6EA; color-scheme: dark }
 
 * { box-sizing: border-box }
+[hidden] { display: none !important }
 body { background: var(--ground); color: var(--ink); font: 15px/1.5 var(--sans); }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
@@ -155,6 +156,90 @@ input::placeholder, textarea::placeholder { color: var(--grey) }
 
 .hidden-msg { padding: 60px 26px; text-align: center; color: var(--ink-2) }
 @media (prefers-reduced-motion: no-preference) { .proj, .btn, .chip span { transition: background .15s, border-color .15s, color .15s } }
+/* tabs */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 6px -26px -18px; padding: 0 22px; overflow-x: auto; }
+.tab { font: 700 13.5px/1 var(--sans); letter-spacing: .02em; color: var(--ink-2); background: none; border: 0; border-bottom: 3px solid transparent;
+  padding: 14px 12px 12px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
+.tab:hover { color: var(--ink) }
+.tab[aria-selected="true"] { color: var(--adco); border-bottom-color: var(--adco) }
+:root[data-theme="dark"] .tab[aria-selected="true"] { color: var(--adco-40); border-bottom-color: var(--adco-40) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab[aria-selected="true"] { color: var(--adco-40); border-bottom-color: var(--adco-40) } }
+.tab .count { font: 700 11px/1 var(--sans); background: var(--adco-10); color: var(--ink); padding: 4px 7px; border-radius: 999px; }
+.tab:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px }
+.panel { padding: 22px 26px 26px; display: grid; gap: 18px; min-width: 0 }
+.panel h3 { margin: 0; font: 700 17px/1.2 var(--narrow) }
+.panel .lede { margin: 0; color: var(--ink-2); font-size: 13.5px; max-width: 75ch }
+.block { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 12px; min-width: 0 }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.muted { color: var(--ink-2) } .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em }
+.warn { color: var(--warn) }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px }
+.check input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: var(--adco) }
+.drop { border: 2px dashed var(--line); border-radius: var(--radius); padding: 26px 16px; text-align: center; display: grid; gap: 8px; justify-items: center; background: var(--ground) }
+.drop.over { border-color: var(--adco); background: var(--adco-10) }
+.drop[aria-disabled=true] { opacity: .55 }
+.drop:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+.progress { height: 6px; background: var(--ground); border: 1px solid var(--line); border-radius: 999px; overflow: hidden }
+.progress > div { height: 100%; width: 0; background: var(--adco); transition: width .2s }
+.meter > div { background: var(--adco) }
+.dz-status { font-size: 13.5px } .dz-status.ok { color: var(--ok) } .dz-status.err { color: #C0262D }
+.tablewrap { overflow-x: auto; min-width: 0 }
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums }
+table.t th, table.t td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+table.t th { font: 700 11px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2) }
+table.t td.num, table.t th.num { text-align: right; white-space: nowrap }
+table.t .empty { color: var(--ink-2); padding: 20px 10px }
+.tag { display: inline-block; font: 700 10.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border-radius: 5px; background: var(--adco-10); color: var(--ink) }
+input.pages { width: 100%; max-width: 22ch; font: 14px var(--sans); padding: 7px 9px; border: 1.5px solid var(--line); border-radius: 7px; background: var(--field); color: var(--ink) }
+.btn-sm { padding: 7px 12px; font-size: 12px }
+.btn-danger { background: transparent; color: #C0262D; border-color: #C0262D }
+/* issues */
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.stat { text-align: left; border: 1.5px solid var(--line); background: var(--paper); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; display: grid; gap: 6px; color: var(--ink); font: inherit }
+.stat b { font: 700 28px/1 var(--narrow) }
+.stat span { font: 700 11.5px/1.25 var(--sans); letter-spacing: .02em }
+.stat[aria-pressed="true"] { border-color: currentColor; box-shadow: inset 0 0 0 1.5px currentColor }
+.stat:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+.s-nc { --sc: #A1161F; --sb: #FBDADA } .s-tol { --sc: #5B2C8F; --sb: #EEE6F7 } .s-ps { --sc: #0047BB; --sb: #DCE6F7 }
+.s-ns { --sc: #8A5300; --sb: #FFEDC7 } .s-uv { --sc: #434B57; --sb: #E7EAF0 }
+:root[data-theme="dark"] .s-nc, :root[data-theme="dark"] .s-tol, :root[data-theme="dark"] .s-ps, :root[data-theme="dark"] .s-ns, :root[data-theme="dark"] .s-uv { --sb: #1C2639 }
+:root[data-theme="dark"] .s-nc { --sc: #FF8A8F } :root[data-theme="dark"] .s-tol { --sc: #C9A6F2 } :root[data-theme="dark"] .s-ps { --sc: #8FB2F0 } :root[data-theme="dark"] .s-ns { --sc: #F2C063 } :root[data-theme="dark"] .s-uv { --sc: #B6BFCD }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .s-nc, :root:not([data-theme="light"]) .s-tol, :root:not([data-theme="light"]) .s-ps, :root:not([data-theme="light"]) .s-ns, :root:not([data-theme="light"]) .s-uv { --sb: #1C2639 }
+  :root:not([data-theme="light"]) .s-nc { --sc: #FF8A8F } :root:not([data-theme="light"]) .s-tol { --sc: #C9A6F2 } :root:not([data-theme="light"]) .s-ps { --sc: #8FB2F0 } :root:not([data-theme="light"]) .s-ns { --sc: #F2C063 } :root:not([data-theme="light"]) .s-uv { --sc: #B6BFCD } }
+.stat.s-nc, .stat.s-tol, .stat.s-ps, .stat.s-ns, .stat.s-uv { color: var(--sc) }
+.stat b { color: var(--sc) } .stat span { color: var(--ink) }
+.spill { display: inline-block; font: 700 11px/1.2 var(--sans); padding: 5px 8px; border-radius: 6px; color: var(--sc); background: var(--sb); white-space: nowrap }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.toolbar select { flex: 0 1 220px; min-width: 0 }
+.toolbar select, .toolbar input[type=search] { font: 14px var(--sans); padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--field); color: var(--ink) }
+.toolbar input[type=search] { flex: 1 1 200px; min-width: 0 }
+.issue { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper) }
+.issue summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 190px 130px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px }
+.issue summary::-webkit-details-marker { display: none }
+@media (max-width: 760px) { .issue summary { grid-template-columns: minmax(0, 1fr) auto; } .issue summary .bld, .issue summary .iid { grid-column: 1 } }
+.issue summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px }
+.issue .iid { font: 700 13px/1.2 var(--sans); color: var(--adco); white-space: nowrap }
+:root[data-theme="dark"] .issue .iid { color: var(--adco-40) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .issue .iid { color: var(--adco-40) } }
+.issue .bld { font-size: 13px; color: var(--ink-2) }
+.issue .itm { font-weight: 700; min-width: 0 }
+.issue .itm small { display: block; font-weight: 400; color: var(--ink-2); margin-top: 2px }
+.issue[open] summary { border-bottom: 1px solid var(--line); background: var(--ground) }
+.idetail { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 18px; padding: 16px 14px }
+@media (max-width: 760px) { .idetail { grid-template-columns: minmax(0, 1fr) } }
+.idetail dl { margin: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; font-size: 13.5px }
+@media (max-width: 520px) { .idetail dl { grid-template-columns: minmax(0, 1fr) } }
+.idetail dt { font: 700 11px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2) }
+.idetail dd { margin: 0; min-width: 0; overflow-wrap: anywhere }
+.idetail .quote { font-style: italic; color: var(--ink-2); border-left: 3px solid var(--adco-40); padding-left: 10px }
+.idetail figure { margin: 0; display: grid; gap: 6px }
+.idetail figure img { width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff }
+.idetail figcaption { font-size: 12px; color: var(--ink-2) }
+.ilist { display: grid; gap: 8px }
+.ex-flag { font: 700 10px/1 var(--sans); letter-spacing: .08em; color: #A1161F; background: #FBDADA; padding: 3px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px }
+
+.work.no-bar { padding-bottom: 48px }
 </style>
 
 <header class="mast">
@@ -167,11 +252,8 @@ input::placeholder, textarea::placeholder { color: var(--grey) }
     <span class="divider" aria-hidden="true"></span>
     <div style="min-width:0">
       <h1>Compliance Pre-check</h1>
-      <p>BCA (NCC Volume One) and DDA Premises Standards drawing review. Set up a project here, drop its drawings, then ask Claude to run the review.</p>
+      <p>BCA (NCC Volume One) and DDA Premises Standards drawing review. Set up each project, store its drawings, and download the issues register, all in one place.</p>
     </div>
-    <nav class="links">
-      <a class="btn-ghost" href="https://claude.ai/artifact/Eqb8s89wfE8o8u39d9MAs8" target="_blank" rel="noopener">Drawing Drop Zone ↗</a>
-    </nav>
   </div>
 </header>
 
@@ -180,7 +262,7 @@ input::placeholder, textarea::placeholder { color: var(--grey) }
   <span><b>A pre-check, not a certification.</b> It flags issues early and sharpens RFIs. Internal and public information only: use a job code instead of a client name if the name is sensitive, and never enter contract values, commercial terms or personal staff data.</span>
 </div></div>
 
-<main class="wrap work">
+<main class="wrap work" id="work">
   <aside class="reg" aria-label="Projects">
     <div class="reg-head">
       <span class="eyebrow">Projects</span>
@@ -192,15 +274,21 @@ input::placeholder, textarea::placeholder { color: var(--grey) }
 
   <section class="sheet" aria-labelledby="sheet-h">
     <div class="sheet-head">
-      <span class="eyebrow">Project facts</span>
+      <span class="eyebrow">Project</span>
       <div class="sheet-title">
         <h2 id="sheet-h">New project</h2>
         <span class="sub" id="sheet-sub">Fill in the facts Claude needs before reviewing</span>
         <span id="ready-pill" class="pill idle">Facts incomplete</span>
       </div>
       <ol class="pipe" id="pipe" aria-label="Review progress"></ol>
+      <div class="tabs" role="tablist" aria-label="Project sections">
+        <button class="tab" role="tab" id="t-facts" aria-controls="tab-facts" aria-selected="true" type="button">Project facts</button>
+        <button class="tab" role="tab" id="t-drawings" aria-controls="tab-drawings" aria-selected="false" type="button" tabindex="-1">Drawings</button>
+        <button class="tab" role="tab" id="t-issues" aria-controls="tab-issues" aria-selected="false" type="button" tabindex="-1">Issues <span class="count" id="t-issues-count" hidden>0</span></button>
+      </div>
     </div>
 
+    <div id="tab-facts" role="tabpanel" aria-labelledby="t-facts">
     <form id="facts" autocomplete="off" novalidate>
       <fieldset>
         <legend><div class="sec-label"><h3>Project</h3><p>Who and where. The job code is the key Claude and the Drop Zone use.</p></div></legend>
@@ -288,16 +376,89 @@ input::placeholder, textarea::placeholder { color: var(--grey) }
         </div>
       </fieldset>
     </form>
+    </div>
+    <div class="panel" id="tab-drawings" role="tabpanel" aria-labelledby="t-drawings" hidden>
+      <div><h3>Drawings and reports</h3>
+        <p class="lede">Store the sheets that need measuring: GA plans, wet areas, sections, stair and ramp details. Reports (BCA, access, fire engineering) go under Consultant reports. Big PDFs are split automatically, and every Claude session for this job restores them from here.</p></div>
+      <div class="block">
+        <div class="check"><input type="checkbox" id="classified"><label for="classified">I've checked these files are <strong>Public or Internal</strong> information under the ICT Information Security Policy, with client commercial details removed if needed.</label></div>
+        <div class="row"><span class="muted">Put files in</span>
+          <div class="seg" role="radiogroup" aria-label="Destination folder">
+            <label class="chip"><input type="radio" name="dest" id="destDrawings" value="drawings" checked><span>Drawings</span></label>
+            <label class="chip"><input type="radio" name="dest" id="destReports" value="reports"><span>Consultant reports</span></label>
+          </div></div>
+        <div class="drop" id="drop" tabindex="0" aria-disabled="true">
+          <strong>Drag PDFs or a folder here</strong>
+          <span class="muted">You choose which sheets to keep before anything is stored.</span>
+          <button class="btn btn-line btn-sm" id="pick" type="button">Choose files</button>
+          <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden>
+        </div>
+        <div id="staging" hidden>
+          <div class="tablewrap"><table class="t">
+            <thead><tr><th>File</th><th class="num">Size</th><th class="num">Sheets</th><th>Sheets to store</th><th class="num">Est. size</th><th></th></tr></thead>
+            <tbody id="stageRows"></tbody></table></div>
+          <p class="muted" style="margin:8px 0 0">Type page numbers and ranges, e.g. <span class="mono">3, 7-12, 40</span>, or <span class="mono">all</span>.</p>
+          <div class="row" style="margin-top:10px">
+            <button class="btn btn-primary" id="storeBtn" type="button">Store selected sheets</button>
+            <button class="btn btn-line" id="cancelStage" type="button">Cancel</button>
+            <span id="stageNote" class="muted"></span></div>
+        </div>
+        <div class="progress" aria-hidden="true"><div id="barFill"></div></div>
+        <div class="dz-status" id="status" role="status" aria-live="polite">Save the project facts first; drawings are stored under its job code.</div>
+      </div>
+      <div class="block">
+        <div class="row" style="justify-content:space-between"><h3>Stored for this job</h3>
+          <button class="btn btn-danger btn-sm" id="clearAll" type="button" hidden>Remove all files</button></div>
+        <div id="confirmBox" class="row" hidden><span id="confirmText"></span>
+          <button class="btn btn-danger btn-sm" id="confirmYes" type="button">Remove</button>
+          <button class="btn btn-line btn-sm" id="confirmNo" type="button">Cancel</button></div>
+        <div class="tablewrap"><table class="t">
+          <thead><tr><th>Folder</th><th>File</th><th>Sheets</th><th class="num">Size</th><th>Stored</th><th></th></tr></thead>
+          <tbody id="fileRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div>
+        <p class="muted" id="totals" style="margin:0"></p>
+      </div>
+      <div class="block">
+        <h3>Storage</h3>
+        <div id="spaceText" class="muted">Checking storage…</div>
+        <div class="progress meter" aria-hidden="true"><div id="spaceFill"></div></div>
+        <div class="row"><button class="btn btn-line btn-sm" id="cleanBtn" type="button" disabled>Free space from interrupted uploads</button>
+          <span class="muted">Remove a finished job's files to make room for the next one.</span></div>
+      </div>
+    </div>
+
+    <div class="panel" id="tab-issues" role="tabpanel" aria-labelledby="t-issues" hidden>
+      <div class="row" style="justify-content:space-between; align-items:flex-end">
+        <div><h3>Issues register</h3>
+          <p class="lede" id="iss-lede">Issues Claude found in the drawings. Only items that need action are listed.</p></div>
+        <button class="btn btn-primary" id="xlsx-btn" type="button" disabled>Download Excel</button>
+      </div>
+      <div class="dz-status" id="xlsx-status" role="status" aria-live="polite" hidden></div>
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <label class="lab" for="f-bld" style="position:absolute;left:-9999px">Building</label>
+        <select id="f-bld"><option value="">All buildings</option></select>
+        <label class="lab" for="f-cat" style="position:absolute;left:-9999px">Category</label>
+        <select id="f-cat"><option value="">All categories</option></select>
+        <label class="lab" for="f-q" style="position:absolute;left:-9999px">Search issues</label>
+        <input type="search" id="f-q" placeholder="Search item, sheet or action">
+      </div>
+      <div class="ilist" id="ilist"></div>
+      <div class="empty" id="iempty">Loading issues…</div>
+    </div>
+
   </section>
 </main>
 
-<div class="bar"><div class="wrap">
+<div class="bar" id="bar"><div class="wrap">
   <div class="status"><span id="save-status">Not saved yet</span><span class="prompt" id="prompt" hidden></span></div>
   <button class="btn btn-line" type="button" id="copy-btn" hidden>Copy request</button>
   <button class="btn btn-primary" type="button" id="save-btn">Save project facts</button>
 </div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
+
 const CLASSES = [["1a",""],["1b",""],["2",""],["3",""],["4",""],["5",""],["6",""],["7a",""],["7b",""],["8",""],["9a",""],["9b",""],["9c",""],["10a",""],["10b",""],["10c",""]];
 const REPORTS = ["BCA report", "Access report", "Fire engineering report", "Fire safety strategy", "Acoustic report", "Section J report", "Geotechnical report"];
 const AREAS = ["Egress and exits", "Doors", "Accessways and paths of travel", "Accessible sanitary facilities", "Unit wet areas", "Ramps", "Stairs and balustrades", "Car parking", "Lifts", "Hearing augmentation", "Signage", "Fire services"];
@@ -334,6 +495,441 @@ function fillForm(f) {
 }
 function missing(f) { return REQUIRED.filter(k => Array.isArray(f[k]) ? !f[k].length : !f[k]); }
 const LABEL = { jobCode: "job code", classes: "building class", ncc: "NCC edition", efsg: "EFSG", scope: "scope" };
+
+
+/* Storage model
+   - Files live in the artifact's asset store (1 GiB, 20 MiB per file). A PDF over the
+     per-file limit, or with only some sheets chosen, is split into page-range PDFs.
+   - jobs/<job>/files/_index (db) lists every file and its chunks: asset id, pages,
+     size, SHA-256. It is written LAST, so a session never sees half-stored files.
+   - Older entries stored as base64 parts in the db ("legacy") are still listed and removable. */
+const CHUNK_LIMIT = 18 * 1024 * 1024;   // under the 20 MiB asset cap with headroom
+const RAW_PART = 14 * 1024 * 1024;      // an over-size sheet is stored as base64 text parts: 14 MB -> ~18.7 MB of text
+const LEGACY_POOL = 4;
+const state = { db: null, assets: null, job: "", index: { files: [] }, busy: false, staged: [], usage: null };
+
+const human = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + " GB" : n >= 1e6 ? (n / 1e6).toFixed(1) + " MB" : n >= 1e3 ? Math.round(n / 1e3) + " KB" : n + " B";
+const hex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+const sha256 = async (buf) => hex(await crypto.subtle.digest("SHA-256", buf));
+const fileIdFor = async (path) => "f" + (await sha256(new TextEncoder().encode(path))).slice(0, 16);
+const legacyPartId = (fid, n) => `${fid}_${String(n).padStart(4, "0")}`;
+const cleanJob = (s) => String(s || "").trim().replace(/\s+/g, "-").replace(/[^A-Za-z0-9_\-.]/g, "").replace(/^\.+/, "").slice(0, 40);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function toBase64(bytes) {
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 32766) out += btoa(String.fromCharCode.apply(null, bytes.subarray(i, i + 32766)));
+  return out;
+}
+/* Store bytes in the asset store. Up to CHUNK_LIMIT: one PDF asset. Bigger (a single
+   sheet with heavy images, or a PDF the page can't open): several text/plain assets
+   holding base64 of consecutive byte ranges. The text types are stored byte-for-byte
+   and never inspected, so the session can rebuild the exact file and check its hash. */
+async function storeBytes(bytes, label) {
+  if (bytes.length <= CHUNK_LIMIT) {
+    const r = await withRetry(() => state.assets.upload(new Blob([bytes], { type: "application/pdf" }), { type: "application/pdf" }));
+    return { asset_id: r.id };
+  }
+  const parts = [];
+  const n = Math.ceil(bytes.length / RAW_PART);
+  for (let i = 0; i < n; i++) {
+    setStatus(`${label}: large sheet, part ${i + 1} of ${n}`);
+    const text = toBase64(bytes.subarray(i * RAW_PART, (i + 1) * RAW_PART));
+    const r = await withRetry(() => state.assets.upload(new Blob([text], { type: "text/plain" }), { type: "text/plain" }));
+    parts.push(r.id);
+  }
+  return { parts, encoding: "base64" };
+}
+
+function setStatus(text, kind) { const s = $("status"); s.textContent = text; s.className = "dz-status" + (kind ? " " + kind : ""); }
+function setBar(pct) { $("barFill").style.width = Math.max(0, Math.min(100, pct)) + "%"; }
+
+async function withRetry(fn) {
+  for (let attempt = 0; ; attempt++) {
+    try { return await fn(); }
+    catch (e) {
+      const code = e && e.code;
+      if ((code === "unavailable" || code === "resource_exhausted" || code === "store_unavailable" || code === "rate_limited") && attempt < 5) {
+        await sleep(500 * 2 ** attempt + Math.random() * 300); continue;
+      }
+      throw e;
+    }
+  }
+}
+
+function explain(e) {
+  const code = e && e.code, msg = e && e.message ? e.message : "";
+  if (code === "quota_or_state" || code === "quota_exceeded") return "The drop zone is full" + (msg ? ` (${msg})` : "") + ". Remove a finished job's files, then try again.";
+  if (code === "too_large") return "A part was over the 20 MB per-file limit. Please tell the reviewer team; this shouldn't happen.";
+  if (code === "not_granted" || code === "invalid_argument") return "You don't have permission to add files here. Ask the page owner to give you Editor access." + (msg ? ` (${msg})` : "");
+  if (code === "revoked") return "Access to the drop zone was withdrawn. Reload the page.";
+  return msg || "Something went wrong. Try again.";
+}
+
+/* ---------- page ranges ---------- */
+function parseRanges(text, max) {
+  const t = String(text || "").trim().toLowerCase();
+  if (!t || t === "all") return Array.from({ length: max }, (_, i) => i);
+  const out = new Set();
+  for (const part of t.split(/[,;\s]+/).filter(Boolean)) {
+    const m = part.match(/^(\d+)(?:-(\d+))?$/);
+    if (!m) throw new Error(`"${part}" isn't a page number or range`);
+    const a = +m[1], b = m[2] ? +m[2] : a;
+    if (a < 1 || b > max || a > b) throw new Error(`pages ${part} are outside 1-${max}`);
+    for (let i = a; i <= b; i++) out.add(i - 1);
+  }
+  return [...out].sort((x, y) => x - y);
+}
+function rangesLabel(idxs) {
+  const out = []; let s = null, p = null;
+  for (const i of idxs) { if (s === null) { s = p = i; } else if (i === p + 1) { p = i; } else { out.push(s === p ? `${s + 1}` : `${s + 1}-${p + 1}`); s = p = i; } }
+  if (s !== null) out.push(s === p ? `${s + 1}` : `${s + 1}-${p + 1}`);
+  return out.join(", ");
+}
+
+/* ---------- storage meter ---------- */
+async function refreshUsage() {
+  if (!state.assets) { $("spaceText").textContent = "File storage isn't available to you on this page. Ask the page owner for Editor access."; return; }
+  try {
+    const r = await state.assets.list();
+    state.usage = r.usage || null;
+    if (state.usage) {
+      const u = state.usage;
+      $("spaceText").textContent = `${human(u.bytes)} of ${human(u.maxBytes)} used · ${human(Math.max(0, u.maxBytes - u.bytes))} free`;
+      $("spaceFill").style.width = Math.min(100, u.bytes / u.maxBytes * 100) + "%";
+    }
+    state.allAssets = r.assets || [];
+    $("cleanBtn").disabled = state.busy;
+  } catch (e) { $("spaceText").textContent = "Couldn't read storage: " + explain(e); }
+}
+const freeBytes = () => state.usage ? Math.max(0, state.usage.maxBytes - state.usage.bytes) : Infinity;
+
+/* ---------- controls ---------- */
+function canUpload() { return !!(state.db && state.assets && state.job && $("classified").checked && !state.busy); }
+function paintControls() {
+  const ok = canUpload();
+  $("drop").setAttribute("aria-disabled", ok ? "false" : "true");
+  $("pick").disabled = !ok;
+  $("clearAll").hidden = !(state.job && state.index.files.length) || state.busy;
+  $("storeBtn").disabled = state.busy || !state.staged.length;
+  $("cancelStage").disabled = state.busy;
+  $("cleanBtn").disabled = state.busy || !state.assets;
+}
+
+function paintFiles() {
+  const body = $("fileRows");
+  body.textContent = "";
+  const files = [...state.index.files].sort((a, b) => a.path.localeCompare(b.path));
+  if (!state.job) { body.innerHTML = '<tr><td colspan="6" class="empty">Save the project facts first; drawings are stored under its job code.</td></tr>'; $("totals").textContent = ""; return; }
+  if (!files.length) { body.innerHTML = '<tr><td colspan="6" class="empty">Nothing stored yet. Drop the sheets above.</td></tr>'; $("totals").textContent = ""; return; }
+  let total = 0;
+  for (const f of files) {
+    const tr = document.createElement("tr");
+    const [folder, ...rest] = f.path.split("/");
+    const stored = f.chunks ? f.chunks.reduce((t, c) => t + c.size, 0) : (f.size || 0);
+    total += stored;
+    const sheets = !f.chunks ? "all (older upload)" : f.pages_label === "whole file" ? "whole file" :
+      (f.pages_total && f.pages_selected === f.pages_total ? `all ${f.pages_total}` : `${f.pages_label || ""} of ${f.pages_total || "?"}`);
+    const cells = [folder === "reports" ? "Report" : "Drawing", rest.join("/"), sheets, human(stored),
+      f.uploaded_at ? new Date(f.uploaded_at).toLocaleString() : ""];
+    cells.forEach((v, i) => {
+      const td = document.createElement("td");
+      if (i === 0) { const t = document.createElement("span"); t.className = "tag"; t.textContent = v; td.appendChild(t); }
+      else td.textContent = v;
+      if (i === 3) td.className = "num";
+      tr.appendChild(td);
+    });
+    const td = document.createElement("td");
+    const b = document.createElement("button"); b.className = "btn btn-line btn-sm"; b.type = "button"; b.textContent = "Remove";
+    b.disabled = state.busy;
+    b.onclick = () => askConfirm(`Remove ${rest.join("/")}?`, () => removeFiles([f]));
+    td.appendChild(b); tr.appendChild(td); body.appendChild(tr);
+  }
+  $("totals").textContent = `${files.length} file(s), ${human(total)} stored for this job` +
+    (state.index.updated_at ? ` · last change ${new Date(state.index.updated_at).toLocaleString()}` : "");
+}
+
+let pendingConfirm = null;
+function askConfirm(text, fn) { pendingConfirm = fn; $("confirmText").textContent = text; $("confirmBox").hidden = false; $("confirmYes").focus(); }
+$("confirmNo").onclick = () => { pendingConfirm = null; $("confirmBox").hidden = true; };
+$("confirmYes").onclick = () => { const fn = pendingConfirm; pendingConfirm = null; $("confirmBox").hidden = true; if (fn) fn(); };
+
+/* ---------- db: jobs and index ---------- */
+async function loadIndex() {
+  if (!state.job) { state.index = { files: [] }; paintFiles(); paintControls(); return; }
+  const snap = await state.db.doc(`jobs/${state.job}/files/_index`).get();
+  const data = snap.exists ? snap.data() : null;
+  state.index = data && Array.isArray(data.files) ? { files: data.files.map((f) => JSON.parse(JSON.stringify(f))), updated_at: data.updated_at } : { files: [] };
+  paintFiles(); paintControls();
+}
+async function writeIndex(files) {
+  const body = { files, updated_at: new Date().toISOString(), format: 2 };
+  await withRetry(() => state.db.doc(`jobs/${state.job}/files/_index`).set(body));
+  state.index = { files, updated_at: body.updated_at };
+}
+
+/* ---------- staging: choose sheets ---------- */
+async function filesFromDrop(dt) {
+  const items = [...(dt.items || [])].map((it) => it.webkitGetAsEntry && it.webkitGetAsEntry()).filter(Boolean);
+  if (!items.length) return [...dt.files].map((f) => ({ file: f, rel: f.name }));
+  const out = [];
+  const walk = async (entry, prefix) => {
+    if (entry.isFile) { const f = await new Promise((res, rej) => entry.file(res, rej)); out.push({ file: f, rel: prefix + f.name }); }
+    else if (entry.isDirectory) {
+      const reader = entry.createReader(); let batch;
+      do { batch = await new Promise((res, rej) => reader.readEntries(res, rej)); for (const e of batch) await walk(e, prefix + entry.name + "/"); } while (batch.length);
+    }
+  };
+  for (const e of items) await walk(e, "");
+  return out;
+}
+
+async function stage(list) {
+  if (!canUpload()) { setStatus(!$("classified").checked ? "Tick the classification check first." : "Choose a job first.", "err"); return; }
+  if (!window.PDFLib) { setStatus("The PDF tools didn't load. Check your connection and reload the page.", "err"); return; }
+  const pdfs = list.filter((x) => /\.pdf$/i.test(x.file.name));
+  if (!pdfs.length) { setStatus("Only PDF files can be stored. Export drawings to PDF first.", "err"); return; }
+  state.busy = true; paintControls();
+  const dest = document.querySelector('input[name="dest"]:checked').value;
+  try {
+    for (let i = 0; i < pdfs.length; i++) {
+      const { file, rel } = pdfs[i];
+      setStatus(`Opening ${i + 1} of ${pdfs.length}: ${file.name} (${human(file.size)})…`);
+      const buf = await file.arrayBuffer();
+      let pages = null, err = "";
+      try {
+        const doc = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true, updateMetadata: false });
+        pages = doc.getPageCount();
+      } catch (e) { err = ""; }
+      // A PDF the page can't open (damaged, unusual encryption) is still stored, whole.
+      state.staged.push({ file, rel, dest, pages, err, whole: pages === null, sel: "all" });
+    }
+    setStatus(`Choose which sheets to store, then press Store selected sheets.`);
+  } catch (e) { setStatus(explain(e), "err"); }
+  finally { state.busy = false; paintStage(); paintControls(); }
+}
+
+function estimate(s) {
+  if (s.whole) return s.file.size > CHUNK_LIMIT ? s.file.size * 4 / 3 : s.file.size;
+  if (!s.pages) return 0;
+  try { return s.file.size * parseRanges(s.sel, s.pages).length / s.pages; } catch { return 0; }
+}
+function paintStage() {
+  $("staging").hidden = !state.staged.length;
+  const body = $("stageRows"); body.textContent = "";
+  let total = 0, bad = false;
+  state.staged.forEach((s, k) => {
+    const tr = document.createElement("tr");
+    const td1 = document.createElement("td"); td1.textContent = s.rel; tr.appendChild(td1);
+    const td2 = document.createElement("td"); td2.className = "num"; td2.textContent = human(s.file.size); tr.appendChild(td2);
+    const td3 = document.createElement("td"); td3.className = "num"; td3.textContent = s.pages ?? "–"; tr.appendChild(td3);
+    const td4 = document.createElement("td");
+    if (s.whole) { td4.className = "warn"; td4.textContent = "Sheets can't be read here, so the whole file will be stored."; }
+    else {
+      const inp = document.createElement("input"); inp.type = "text"; inp.className = "pages"; inp.id = "sel" + k;
+      inp.value = s.sel; inp.setAttribute("aria-label", `Sheets to store from ${s.rel}`);
+      inp.oninput = () => { s.sel = inp.value; paintEstimate(); };
+      td4.appendChild(inp);
+    }
+    tr.appendChild(td4);
+    const td5 = document.createElement("td"); td5.className = "num"; td5.id = "est" + k; tr.appendChild(td5);
+    const td6 = document.createElement("td");
+    const rm = document.createElement("button"); rm.className = "btn btn-line btn-sm"; rm.type = "button"; rm.textContent = "Skip";
+    rm.onclick = () => { state.staged.splice(k, 1); paintStage(); paintControls(); };
+    td6.appendChild(rm); tr.appendChild(td6);
+    body.appendChild(tr);
+  });
+  paintEstimate();
+}
+function paintEstimate() {
+  let total = 0, problems = [];
+  state.staged.forEach((s, k) => {
+    const cell = $("est" + k); if (!cell) return;
+    if (s.whole) { const e = estimate(s); total += e; cell.textContent = "≈ " + human(e); return; }
+    try { parseRanges(s.sel, s.pages); const e = estimate(s); total += e; cell.textContent = "≈ " + human(e); cell.className = "num"; }
+    catch (e) { cell.textContent = e.message; cell.className = "num warn"; problems.push(s.rel); }
+  });
+  const free = freeBytes();
+  let note = `About ${human(total)} to store`;
+  if (isFinite(free)) note += ` · ${human(free)} free`;
+  if (total > free) note += ". Not enough room: choose fewer sheets or remove a finished job.";
+  $("stageNote").textContent = note;
+  $("stageNote").className = total > free || problems.length ? "warn" : "muted";
+  $("storeBtn").disabled = state.busy || !state.staged.length || problems.length > 0 || total > free;
+}
+
+/* ---------- split and upload ---------- */
+async function buildChunk(src, idxs) {
+  const d = await PDFLib.PDFDocument.create();
+  const pages = await d.copyPages(src, idxs);
+  pages.forEach((p) => d.addPage(p));
+  return d.save({ useObjectStreams: true });
+}
+// Group pages by the file's average page size, then halve any group that saves too big.
+async function* chunks(src, idxs, avgPageBytes) {
+  const per = Math.max(1, Math.floor(CHUNK_LIMIT * 0.8 / Math.max(1, avgPageBytes)));
+  const queue = [];
+  for (let i = 0; i < idxs.length; i += per) queue.push(idxs.slice(i, i + per));
+  while (queue.length) {
+    const g = queue.shift();
+    const bytes = await buildChunk(src, g);
+    if (bytes.length <= CHUNK_LIMIT) { yield { idxs: g, bytes }; continue; }
+    if (g.length === 1) { yield { idxs: g, bytes, oversize: true }; continue; }
+    const mid = Math.ceil(g.length / 2);
+    queue.unshift(g.slice(0, mid), g.slice(mid));
+  }
+}
+
+async function storeStaged() {
+  if (!canUpload()) return;
+  state.busy = true; paintControls();
+  const job = state.job;
+  const byId = Object.fromEntries(state.index.files.map((f) => [f.file_id, f]));
+  const replaced = [];
+  let done = 0, stored = 0;
+  const work = state.staged.slice();
+  const totalEst = work.reduce((t, s) => t + estimate(s), 0) || 1;
+  let sent = 0;
+  try {
+    for (const s of work) {
+      const path = `${s.dest}/${s.rel.replace(/\\/g, "/")}`;
+      const fid = await fileIdFor(path);
+      setStatus(`Preparing ${s.rel}…`);
+      const buf = await s.file.arrayBuffer();
+      const fileSha = await sha256(buf);
+      const idxs = s.whole ? [] : parseRanges(s.sel, s.pages);
+      const prior = byId[fid];
+      if (prior && prior.sha256 === fileSha && prior.pages_label === rangesLabel(idxs) && prior.chunks) {
+        done++; continue;   // identical file and selection already stored
+      }
+      const chunkRows = [];
+      if (s.whole) {
+        const r = await storeBytes(new Uint8Array(buf), s.rel);
+        chunkRows.push({ ...r, pages: null, size: buf.byteLength, sha256: fileSha, original: true });
+        sent += buf.byteLength; setBar(Math.min(99, sent / totalEst * 100));
+      } else if (idxs.length === s.pages && buf.byteLength <= CHUNK_LIMIT) {
+        // whole file fits: store the original bytes untouched
+        const r = await withRetry(() => state.assets.upload(new Blob([buf], { type: "application/pdf" }), { type: "application/pdf" }));
+        chunkRows.push({ asset_id: r.id, pages: Array.from({ length: s.pages }, (_, i) => i + 1), size: buf.byteLength, sha256: fileSha, original: true });
+        sent += buf.byteLength; setBar(sent / totalEst * 100);
+      } else {
+        const src = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true, updateMetadata: false });
+        const avg = buf.byteLength / s.pages;
+        let n = 0;
+        for await (const c of chunks(src, idxs, avg)) {
+          n++;
+          setStatus(`Storing ${s.rel}: part ${n}, sheets ${rangesLabel(c.idxs)} (${human(c.bytes.length)})`);
+          const sha = await sha256(c.bytes);
+          const r = await storeBytes(c.bytes, `Storing ${s.rel}, sheet ${c.idxs[0] + 1}`);
+          chunkRows.push({ ...r, pages: c.idxs.map((i) => i + 1), size: c.bytes.length, sha256: sha });
+          sent += c.bytes.length; setBar(Math.min(99, sent / totalEst * 100));
+        }
+      }
+      if (prior) replaced.push(prior);
+      byId[fid] = { file_id: fid, path, size: s.file.size, sha256: fileSha, pages_total: s.pages,
+                    pages_selected: s.whole ? null : idxs.length, pages_label: s.whole ? "whole file" : rangesLabel(idxs), chunks: chunkRows,
+                    storage: "assets", uploaded_at: new Date().toISOString() };
+      stored++; done++;
+    }
+    // Index last: until it is written, a session never sees half-stored files.
+    const jref = state.db.doc(`jobs/${job}`);
+    if (!(await jref.get()).exists) await jref.set({ created_at: new Date().toISOString() });
+    await writeIndex(Object.values(byId));
+    for (const old of replaced) await deleteStorage(old).catch(() => {});
+    state.staged = [];
+    setBar(100);
+    setStatus(`Stored ${stored} file(s)` + (done > stored ? `, ${done - stored} unchanged` : "") + ".", "ok");
+  } catch (e) {
+    setStatus(explain(e) + " Nothing from the failed file was added to the job; use Free space if storage looks higher than it should.", "err");
+  } finally {
+    state.busy = false;
+    paintStage();
+    await loadIndex().catch(() => {});
+    await refreshUsage();
+    paintControls();
+  }
+}
+
+/* ---------- removal and cleanup ---------- */
+async function deleteStorage(f) {
+  if (f.chunks) {
+    for (const c of f.chunks) for (const id of (c.parts || [c.asset_id])) await withRetry(() => state.assets.delete(id)).catch((e) => { if (e && e.code !== "not_found") throw e; });
+  } else {
+    const tasks = [];
+    for (let n = 0; n < (f.parts || 1); n++) tasks.push(() => state.db.doc(`jobs/${state.job}/files/${legacyPartId(f.file_id, n)}`).delete());
+    let next = 0;
+    const worker = async () => { while (next < tasks.length) { const t = tasks[next++]; await withRetry(t); } };
+    await Promise.all(Array.from({ length: Math.min(LEGACY_POOL, tasks.length) }, worker));
+  }
+}
+async function removeFiles(files) {
+  state.busy = true; paintControls(); paintFiles();
+  try {
+    const ids = new Set(files.map((f) => f.file_id));
+    // Index first: an interruption leaves unclaimed storage, never an index pointing at missing files.
+    await writeIndex(state.index.files.filter((f) => !ids.has(f.file_id)));
+    let k = 0;
+    for (const f of files) { k++; setStatus(`Removing ${k} of ${files.length}…`); await deleteStorage(f); }
+    setStatus(`Removed ${files.length} file(s).`, "ok");
+  } catch (e) { setStatus(explain(e), "err"); }
+  finally { state.busy = false; await loadIndex().catch(() => {}); await refreshUsage(); paintControls(); }
+}
+async function cleanOrphans() {
+  state.busy = true; paintControls();
+  try {
+    setStatus("Checking every job for files no job lists…");
+    const jobs = (await state.db.collection("jobs").get()).docs.map((d) => d.id);
+    const keep = new Set();
+    for (const j of jobs) {
+      const s = await state.db.doc(`jobs/${j}/files/_index`).get();
+      const files = s.exists && Array.isArray(s.data().files) ? s.data().files : [];
+      for (const f of files) for (const c of (f.chunks || [])) for (const id of (c.parts || [c.asset_id])) keep.add(id);
+    }
+    const r = await state.assets.list();
+    const orphans = (r.assets || []).filter((a) => !keep.has(a.id));
+    let n = 0;
+    for (const a of orphans) { await withRetry(() => state.assets.delete(a.id)).catch(() => {}); n++; setBar(n / orphans.length * 100); }
+    // Old-format pieces left in the database by files that have moved to the file store.
+    let legacy = 0;
+    for (const j of jobs) {
+      const ref = state.db.doc(`jobs/${j}/files/_index`);
+      const s = await ref.get();
+      if (!s.exists) continue;
+      const data = s.data(); const files = Array.isArray(data.files) ? data.files : [];
+      const todo = files.filter((f) => f.legacy_parts && f.chunks);
+      if (!todo.length) continue;
+      for (const f of todo) {
+        const tasks = [];
+        for (let k = 0; k < f.legacy_parts; k++) tasks.push(() => state.db.doc(`jobs/${j}/files/${legacyPartId(f.file_id, k)}`).delete());
+        let next = 0, doneK = 0;
+        const worker = async () => { while (next < tasks.length) { const t = tasks[next++]; await withRetry(t); doneK++; if (doneK % 20 === 0) setStatus(`Removing old-format copies: ${doneK} of ${tasks.length}…`); } };
+        await Promise.all(Array.from({ length: Math.min(LEGACY_POOL, tasks.length) }, worker));
+        legacy += tasks.length;
+        delete f.legacy_parts;
+      }
+      await withRetry(() => ref.set({ ...data, files, updated_at: new Date().toISOString() }));
+    }
+    const msg = [];
+    if (orphans.length) msg.push(`freed ${human(orphans.reduce((t, a) => t + (a.sizeBytes || 0), 0))} from ${orphans.length} unlisted file(s)`);
+    if (legacy) msg.push(`removed ${legacy} old-format piece(s) from the database`);
+    setStatus(msg.length ? msg.join("; ").replace(/^./, (c) => c.toUpperCase()) + "." : "Nothing to clean up.", "ok");
+  } catch (e) { setStatus(explain(e), "err"); }
+  finally { state.busy = false; await refreshUsage(); paintControls(); }
+}
+
+
+/* ---------- drawings wiring ---------- */
+$("classified").onchange = paintControls;
+$("clearAll").onclick = () => askConfirm(`Remove all ${state.index.files.length} file(s) from job ${state.job}? Review outputs are not affected.`, () => removeFiles([...state.index.files]));
+$("pick").onclick = () => $("fileInput").click();
+$("fileInput").onchange = (e) => { const fs = [...e.target.files].map((f) => ({ file: f, rel: f.name })); e.target.value = ""; stage(fs); };
+$("storeBtn").onclick = storeStaged;
+$("cancelStage").onclick = () => { state.staged = []; paintStage(); paintControls(); setStatus("Cancelled."); };
+$("cleanBtn").onclick = cleanOrphans;
+const drop = $("drop");
+drop.addEventListener("dragover", (e) => { e.preventDefault(); if (canUpload()) drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", async (e) => { e.preventDefault(); drop.classList.remove("over"); if (!canUpload()) { stage([]); return; } stage(await filesFromDrop(e.dataTransfer)); });
+drop.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && canUpload()) { e.preventDefault(); $("fileInput").click(); } });
 
 let db = null, projects = {}, progress = {}, current = null, dirty = false;
 
@@ -383,15 +979,23 @@ function renderPrompt() {
   if (current) { pr.textContent = `Run the review on ${current}`; pr.hidden = false; cb.hidden = false; }
   else { pr.hidden = true; cb.hidden = true; }
 }
+function projectChanged() {
+  state.job = current || ""; state.staged = []; paintStage(); setBar(0);
+  setStatus(state.job ? "Ready. Tick the check, then drop the sheets." : "Save the project facts first; drawings are stored under its job code.");
+  if (state.db) loadIndex().catch((err) => setStatus(explain(err), "err")); else { paintFiles(); paintControls(); }
+  watchIssues();
+}
 function open(id) {
+  const changed = current !== id;
   current = id; fillForm(projects[id]); dirty = false;
+  if (changed) projectChanged();
   $("save-status").textContent = projects[id]?.updatedAt ? "Saved " + new Date(projects[id].updatedAt).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" }) : "Not saved yet";
   renderAll();
 }
 function renderAll() { renderReady(); renderPipe(); renderList(); renderPrompt(); }
 
 form.addEventListener("input", () => { dirty = true; $("save-status").textContent = "Unsaved changes"; renderReady(); renderPipe(); });
-$("new-btn").addEventListener("click", () => { current = null; fillForm({}); dirty = false; $("save-status").textContent = "Not saved yet"; renderAll(); $("jobCode").focus(); });
+$("new-btn").addEventListener("click", () => { current = null; fillForm({}); dirty = false; $("save-status").textContent = "Not saved yet"; projectChanged(); renderAll(); showTab("facts", true); $("jobCode").focus(); });
 $("copy-btn").addEventListener("click", async () => {
   const t = $("prompt").textContent;
   try { await navigator.clipboard.writeText(t); $("copy-btn").textContent = "Copied"; setTimeout(() => $("copy-btn").textContent = "Copy request", 1600); }
@@ -407,7 +1011,9 @@ $("save-btn").addEventListener("click", async () => {
   try {
     await db.doc("projects/" + f.jobCode).set(f);
     if (current && current !== f.jobCode) { /* renamed: keep the old record; it stays in the list */ }
+    const was = current;
     projects[f.jobCode] = f; current = f.jobCode; dirty = false;
+    if (was !== current) projectChanged();
     $("save-status").textContent = "Saved " + new Date(f.updatedAt).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" });
     renderAll();
   } catch (e) {
@@ -415,18 +1021,328 @@ $("save-btn").addEventListener("click", async () => {
   } finally { btn.disabled = false; }
 });
 
-renderAll();
+
+/* ---------- issues register ---------- */
+const ST = [
+  { k: "Non-compliant", c: "s-nc", fill: "FBDADA", fg: "A1161F", d: "Drawing clearly shows the requirement not met" },
+  { k: "No construction tolerance", c: "s-tol", fill: "EEE6F7", fg: "5B2C8F", d: "Meets the requirement on paper but is at or within ADCO's site tolerance of the limit, so normal construction variation could make it non-compliant" },
+  { k: "Performance Solution required", c: "s-ps", fill: "DCE6F7", fg: "0047BB", d: "Departs from DTS and appears to rely on, or need, a Performance Solution" },
+  { k: "Not shown on drawings", c: "s-ns", fill: "FFEDC7", fg: "8A5300", d: "The element or information should be shown but is absent" },
+  { k: "Unable to verify", c: "s-uv", fill: "E7EAF0", fg: "434B57", d: "Can't be judged from drawings (wrong information type, visual only, unreliable scale, source not in library)" },
+];
+const SBY = Object.fromEntries(ST.map((s, i) => [s.k, { ...s, i }]));
+const iss = { meta: null, items: [], filter: { status: "", bld: "", cat: "", q: "" }, unsub: [] };
+let downloads = null;
+
+function shown(f) {
+  const q = iss.filter.q.toLowerCase();
+  return (!iss.filter.status || f.status === iss.filter.status) && (!iss.filter.bld || f.building === iss.filter.bld) &&
+    (!iss.filter.cat || f.category === iss.filter.cat) &&
+    (!q || [f.id, f.item, f.sheet, f.action, f.location, f.drawing_shows].join(" ").toLowerCase().includes(q));
+}
+function sorted(items) {
+  return [...items].sort((a, b) => ((SBY[a.status]?.i ?? 9) - (SBY[b.status]?.i ?? 9)) || String(a.building).localeCompare(String(b.building)) || String(a.id).localeCompare(String(b.id)));
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function shownText(f) {
+  let t = f.drawing_shows || "";
+  const b = (f.basis || "").trim();
+  if (b && b !== "-" && b !== "Document text" && !t.toLowerCase().includes(b.toLowerCase())) t += ` (${b[0].toLowerCase()}${b.slice(1)})`;
+  return t;
+}
+function fillSelect(id, values, label) {
+  const s = $(id), keep = s.value; s.textContent = "";
+  s.append(new Option(label, ""));
+  for (const v of values) s.append(new Option(v, v));
+  s.value = values.includes(keep) ? keep : "";
+}
+function renderIssues() {
+  const items = iss.items, n = items.length;
+  $("t-issues-count").textContent = n; $("t-issues-count").hidden = !n;
+  $("xlsx-btn").disabled = !current || !n;
+  $("iss-lede").textContent = n
+    ? `${n} issue${n === 1 ? "" : "s"} found in the drawings${iss.meta?.updatedAt ? ", updated " + new Date(iss.meta.updatedAt).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" }) : ""}. Only items that need action are listed.`
+    : "Issues Claude found in the drawings. Only items that need action are listed.";
+  const stats = $("stats"); stats.textContent = "";
+  for (const s of ST) {
+    const b = el("button", "stat " + s.c); b.type = "button";
+    b.setAttribute("aria-pressed", iss.filter.status === s.k ? "true" : "false");
+    b.append(el("b", null, String(items.filter((f) => f.status === s.k).length)), el("span", null, s.k));
+    b.onclick = () => { iss.filter.status = iss.filter.status === s.k ? "" : s.k; renderIssues(); };
+    stats.append(b);
+  }
+  fillSelect("f-bld", [...new Set(items.map((f) => f.building).filter(Boolean))].sort(), "All buildings");
+  fillSelect("f-cat", [...new Set(items.map((f) => f.category).filter(Boolean))].sort(), "All categories");
+  const list = $("ilist"); list.textContent = "";
+  const vis = sorted(items.filter(shown));
+  $("iempty").hidden = vis.length > 0;
+  $("iempty").textContent = !current ? "Choose or save a project to see its issues."
+    : !n ? `No issues yet. When the review has run, they appear here. Ask Claude: "Run the review on ${current}".`
+    : "No issues match these filters.";
+  for (const f of vis) {
+    const d = el("details", "issue " + (SBY[f.status]?.c || ""));
+    const s = el("summary");
+    const id = el("span", "iid", f.id);
+    if (String(f.id).startsWith("EXAMPLE")) { id.textContent = f.id.replace(/^EXAMPLE-/, ""); id.append(el("span", "ex-flag", "EXAMPLE")); }
+    const it = el("span", "itm", f.item); it.append(el("small", null, [f.category, f.sheet, f.location].filter(Boolean).join(" · ")));
+    s.append(id, el("span", "bld", [f.building, f.level].filter(Boolean).join(" · ")), it, el("span", "spill", f.status));
+    const body = el("div", "idetail"), dl = el("dl");
+    const row = (k, v, cls) => { if (!v) return; dl.append(el("dt", null, k)); const dd = el("dd", cls, v); dl.append(dd); };
+    row("Requirement", f.requirement, "quote");
+    row("Source", [f.source, f.clause].filter((x) => x && x !== "-").join(", "));
+    row("Drawing shows", shownText(f));
+    row("Action / RFI", f.action);
+    row("Addressed to", f.rfi_to);
+    body.append(dl);
+    if (f.evidence_asset) {
+      const fig = el("figure"), img = el("img"); img.alt = "Drawing extract for " + f.id; img.loading = "lazy";
+      img.src = "/_blob/" + encodeURIComponent(f.evidence_asset);
+      fig.append(img, el("figcaption", null, [f.sheet, f.location].filter(Boolean).join(", ")));
+      body.append(fig);
+    }
+    d.append(s, body); list.append(d);
+  }
+}
+["f-bld", "f-cat"].forEach((id) => $(id).addEventListener("change", (e) => { iss.filter[id === "f-bld" ? "bld" : "cat"] = e.target.value; renderIssues(); }));
+$("f-q").addEventListener("input", (e) => { iss.filter.q = e.target.value; renderIssues(); });
+
+function watchIssues() {
+  iss.unsub.forEach((u) => { try { u(); } catch {} }); iss.unsub = [];
+  iss.items = []; iss.meta = null; iss.filter = { status: "", bld: "", cat: "", q: "" }; $("f-q").value = "";
+  renderIssues();
+  if (!db || !current) return;
+  iss.unsub.push(db.collection(`registers/${current}/items`).onSnapshot((snap) => {
+    iss.items = snap.docs.map((d) => ({ id: d.id, ...d.data() })); renderIssues();
+  }, () => { $("iempty").textContent = "Issues couldn't be loaded."; }));
+  iss.unsub.push(db.doc(`registers/${current}`).onSnapshot((d) => { iss.meta = d.exists ? d.data() : null; renderIssues(); }, () => {}));
+}
+
+/* ---------- Excel export (ExcelJS) ---------- */
+const XL = { blue: "FF0047BB", blue10: "FFE6EDF8", char: "FF58595B", line: "FFD9DFEA", white: "FFFFFFFF" };
+const XF = (o = {}) => ({ name: "Arial", size: 10, ...o });
+const solid = (argb) => ({ type: "pattern", pattern: "solid", fgColor: { argb } });
+const XB = { top: { style: "thin", color: { argb: XL.line } }, left: { style: "thin", color: { argb: XL.line } }, bottom: { style: "thin", color: { argb: XL.line } }, right: { style: "thin", color: { argb: XL.line } } };
+const DISCLAIMER = "Pre-check only. Prepared with AI assistance from the drawings listed, to identify potential issues early and sharpen RFIs. It is not a BCA/NCC compliance assessment, access audit or certification, and it does not replace the registered certifier, BCA consultant, access consultant or fire engineer. Items marked 'Unable to verify' need information the drawings do not show.";
+function logoBase64() { const src = document.querySelector(".mast img")?.getAttribute("src") || ""; return src.startsWith("data:image/png;base64,") ? src.slice(22) : null; }
+function bandSheet(ws, title, sub, ncols, wb, logoId) {
+  for (let r = 1; r <= 3; r++) for (let c = 1; c <= ncols; c++) ws.getCell(r, c).fill = solid(XL.blue);
+  ws.getRow(1).height = 8; ws.getRow(2).height = 34; ws.getRow(3).height = 22;
+  Object.assign(ws.getCell(2, 2), { value: title }); ws.getCell(2, 2).font = XF({ size: 18, bold: true, color: { argb: XL.white } }); ws.getCell(2, 2).alignment = { vertical: "bottom" };
+  Object.assign(ws.getCell(3, 2), { value: sub }); ws.getCell(3, 2).font = XF({ size: 10, color: { argb: "FFE6EDF8" } }); ws.getCell(3, 2).alignment = { vertical: "top" };
+  if (logoId != null) ws.addImage(logoId, { tl: { col: ncols - 1.2, row: 0.15 }, ext: { width: 46, height: 58 } });
+}
+function headerRow(ws, r, labels) {
+  labels.forEach((h, j) => { const c = ws.getCell(r, j + 1); c.value = h; c.font = XF({ bold: true, color: { argb: XL.white } }); c.fill = solid(XL.blue); c.alignment = { wrapText: true, vertical: "middle" }; c.border = XB; });
+  ws.getRow(r).height = 28;
+}
+function perfSolutions(text) {
+  return String(text || "").split(/\n/).map((l) => l.match(/^\s*(\d{1,2})\.\s+(.*)$/)).filter(Boolean)
+    .map((m) => { const [cl, ...rest] = m[2].split(" - "); const d = (rest.join(" - ") || cl).trim(); return [Number(m[1]), rest.length ? cl.trim() : "", d[0].toUpperCase() + d.slice(1)]; });
+}
+async function buildWorkbook() {
+  const p = projects[current] || {}, items = sorted(iss.items), meta = iss.meta || {};
+  const example = items.some((f) => String(f.id).startsWith("EXAMPLE"));
+  const today = new Date().toLocaleDateString("en-AU");
+  const wb = new ExcelJS.Workbook(); wb.creator = "ADCO Compliance Pre-check"; wb.created = new Date();
+  const lb = logoBase64(); const logoId = lb ? wb.addImage({ base64: lb, extension: "png" }) : null;
+  const bOrder = (x) => /basement|site/i.test(x) ? "~" + x : x;
+  const buildings = [...new Set(items.map((f) => f.building).filter(Boolean))].sort((x, y) => bOrder(x).localeCompare(bOrder(y)));
+  const pageSetup = (land) => ({ paperSize: land ? 8 : 9, orientation: land ? "landscape" : "portrait", fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true, margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 } });
+  const footer = { oddFooter: `&L&8ADCO Compliance Pre-check · ${p.projectName || current}&R&8Page &P of &N` };
+
+  // Cover
+  const c = wb.addWorksheet("Cover", { views: [{ showGridLines: false }], pageSetup: pageSetup(false), headerFooter: footer, properties: { tabColor: { argb: XL.blue } } });
+  c.columns = [{ width: 3 }, { width: 30 }, { width: 72 }, { width: 3 }];
+  for (let r = 1; r <= 8; r++) for (let j = 1; j <= 4; j++) c.getCell(r, j).fill = solid(XL.blue);
+  [14, 22, 22, 22, 36, 20, 24, 14].forEach((h, i) => c.getRow(i + 1).height = h);
+  if (logoId != null) c.addImage(logoId, { tl: { col: 1, row: 1 }, ext: { width: 95, height: 120 } });
+  c.getCell("C5").value = "Compliance Pre-check"; c.getCell("C5").font = XF({ size: 26, bold: true, color: { argb: XL.white } });
+  c.getCell("C6").value = "BCA (NCC Volume One) and DDA Premises Standards drawing review"; c.getCell("C6").font = XF({ size: 12, color: { argb: "FFE6EDF8" } });
+  c.getCell("C7").value = p.projectName || current; c.getCell("C7").font = XF({ size: 14, bold: true, color: { argb: XL.white } });
+  let r = 10;
+  if (example) {
+    c.mergeCells(r, 2, r, 3); const e = c.getCell(r, 2);
+    e.value = "LAYOUT EXAMPLE. Issues marked EXAMPLE are illustrative only and have not been assessed against the NCC or AS 1428.1.";
+    e.font = XF({ bold: true, color: { argb: "FFA1161F" } }); e.fill = solid("FFFBDADA"); e.alignment = { wrapText: true, vertical: "middle" }; c.getRow(r).height = 30; r += 2;
+  }
+  const facts = [["Project", p.projectName], ["Job code", current], ["Drawing pack", [p.packIssue, p.packDate && new Date(p.packDate).toLocaleDateString("en-AU")].filter(Boolean).join(", ")],
+    ["NCC edition applied", p.ncc], ["Building class(es)", (p.classes || []).map((x) => "Class " + x).join(", ")], ["Location", [p.location, p.state].filter(Boolean).join(", ")],
+    ["Reports", (p.reports || []).join(", ")], ["Scope", p.scope], ["Register issued", today]];
+  for (const [k, v] of facts) {
+    const kc = c.getCell(r, 2), vc = c.getCell(r, 3); kc.value = k; vc.value = v || "";
+    kc.font = XF({ bold: true, color: { argb: XL.char } }); vc.font = XF({ size: 11 }); kc.alignment = vc.alignment = { wrapText: true, vertical: "top" };
+    kc.border = vc.border = { bottom: { style: "thin", color: { argb: XL.line } } };
+    c.getRow(r).height = Math.max(20, 15 * Math.ceil(String(v || "").length / 85)); r++;
+  }
+  r++; c.getCell(r, 2).value = "Status key"; c.getCell(r, 2).font = XF({ bold: true, size: 11, color: { argb: XL.blue } }); r++;
+  for (const s of ST) {
+    const a = c.getCell(r, 2), b = c.getCell(r, 3); a.value = s.k; b.value = s.d;
+    a.fill = solid("FF" + s.fill); a.font = XF({ bold: true, color: { argb: "FF" + s.fg } }); a.alignment = { vertical: "middle", indent: 1 };
+    b.font = XF({ color: { argb: XL.char } }); b.alignment = { wrapText: true, vertical: "middle" }; c.getRow(r).height = s.d.length > 75 ? 30 : 20; r++;
+  }
+  r++; c.getCell(r, 2).value = "Disclaimer"; c.getCell(r, 2).font = XF({ bold: true, size: 11, color: { argb: XL.blue } }); r++;
+  c.mergeCells(r, 2, r, 3); c.getCell(r, 2).value = DISCLAIMER; c.getCell(r, 2).font = XF({ size: 9, italic: true, color: { argb: XL.char } }); c.getCell(r, 2).alignment = { wrapText: true, vertical: "top" }; c.getRow(r).height = 52;
+
+  // Summary
+  const ncol = Math.max(8, buildings.length + 3);
+  const sm = wb.addWorksheet("Summary", { views: [{ showGridLines: false }], pageSetup: pageSetup(true), headerFooter: footer, properties: { tabColor: { argb: XL.blue } } });
+  sm.getColumn(1).width = 3; sm.getColumn(2).width = 32; for (let j = 3; j <= ncol; j++) sm.getColumn(j).width = 14;
+  bandSheet(sm, "Summary", `${items.length} issue${items.length === 1 ? "" : "s"} identified · ${p.projectName || current}`, ncol, wb, logoId);
+  headerRow(sm, 5, ["", "Status", ...buildings, "Total"]); sm.getCell(5, 1).fill = solid(XL.white); sm.getCell(5, 1).border = {};
+  ST.forEach((s, i) => {
+    const rr = 6 + i, a = sm.getCell(rr, 2); a.value = s.k; a.fill = solid("FF" + s.fill); a.font = XF({ bold: true, color: { argb: "FF" + s.fg } }); a.border = XB;
+    buildings.forEach((b, k) => { const cc = sm.getCell(rr, 3 + k); cc.value = items.filter((f) => f.status === s.k && f.building === b).length; cc.alignment = { horizontal: "center" }; cc.border = XB; cc.font = XF({ size: 11 }); });
+    const t = sm.getCell(rr, 3 + buildings.length); t.value = items.filter((f) => f.status === s.k).length; t.font = XF({ size: 11, bold: true }); t.alignment = { horizontal: "center" }; t.border = XB;
+    sm.getRow(rr).height = 22;
+  });
+  const tr = 6 + ST.length; sm.getCell(tr, 2).value = "Total"; sm.getCell(tr, 2).font = XF({ bold: true });
+  for (let k = 0; k <= buildings.length; k++) {
+    const cc = sm.getCell(tr, 3 + k); cc.value = k < buildings.length ? items.filter((f) => f.building === buildings[k]).length : items.length;
+    cc.font = XF({ bold: true }); cc.alignment = { horizontal: "center" }; cc.border = { top: { style: "medium", color: { argb: XL.blue } } };
+  }
+  // status bars drawn with cells, so every viewer shows them
+  let br = tr + 2; sm.getCell(br, 2).value = "Issues by status"; sm.getCell(br, 2).font = XF({ bold: true, size: 11, color: { argb: XL.blue } });
+  const maxN = Math.max(1, ...ST.map((s) => items.filter((f) => f.status === s.k).length)), span = ncol - 3;
+  ST.forEach((s, i) => {
+    const rr = br + 1 + i, n = items.filter((f) => f.status === s.k).length, w = Math.round(span * n / maxN);
+    sm.getCell(rr, 2).value = s.k; sm.getCell(rr, 2).font = XF({ color: { argb: XL.char } }); sm.getCell(rr, 2).alignment = { horizontal: "right" };
+    for (let j = 0; j < w; j++) sm.getCell(rr, 3 + j).fill = solid("FF" + s.fg);
+    const lc = sm.getCell(rr, 3 + w); lc.value = n; lc.font = XF({ bold: true, color: { argb: "FF" + s.fg } }); sm.getRow(rr).height = 18;
+  });
+  let ti = br + ST.length + 3; sm.getCell(ti, 2).value = "Top issues"; sm.getCell(ti, 2).font = XF({ bold: true, size: 11, color: { argb: XL.blue } }); ti++;
+  const lastc = Math.max(7, ncol);
+  const put = (rr, vals, head) => {
+    const spans = [[2, 2], [3, 3], [4, 5], [6, 6], [7, lastc]];
+    spans.forEach(([c0, c1], k) => {
+      for (let j = c0; j <= c1; j++) { const x = sm.getCell(rr, j); x.border = XB; if (head) x.fill = solid(XL.blue); }
+      if (c1 > c0) sm.mergeCells(rr, c0, rr, c1);
+      const x = sm.getCell(rr, c0); x.value = vals[k]; x.alignment = { wrapText: true, vertical: "top" };
+      x.font = head ? XF({ bold: true, color: { argb: XL.white } }) : XF({ size: 9.5 });
+    });
+  };
+  put(ti, ["ID", "Building", "Item", "Status", "Action"], true); sm.getRow(ti).height = 24;
+  items.filter((f) => f.status !== "Unable to verify").slice(0, 10).forEach((f, i) => {
+    const rr = ti + 1 + i; put(rr, [f.id, f.building || "", f.item, f.status, f.action || ""]);
+    const s = SBY[f.status]; sm.getCell(rr, 6).fill = solid("FF" + s.fill); sm.getCell(rr, 6).font = XF({ size: 9.5, bold: true, color: { argb: "FF" + s.fg } });
+    sm.getCell(rr, 2).font = XF({ size: 9.5, bold: true, color: { argb: XL.blue } });
+    sm.getRow(rr).height = Math.max(30, 15 * Math.ceil((f.action || "").length / 40), 15 * Math.ceil(f.item.length / 24), 15 * Math.ceil(f.status.length / 12));
+  });
+
+  // Register
+  const COLS = [["ID", "id", 10], ["Building", "building", 12], ["Level", "level", 10], ["Category", "category", 18], ["Item", "item", 28], ["Sheet / Rev", "sheet", 18],
+    ["Location", "location", 14], ["Source", "source", 16], ["Clause", "clause", 9], ["Requirement (verbatim)", "requirement", 48], ["Drawing shows", "drawing_shows", 44],
+    ["Status", "status", 17], ["Action / RFI", "action", 44], ["Evidence", null, 34]];
+  const ws = wb.addWorksheet("Register", { views: [{ state: "frozen", xSplit: 2, ySplit: 5, showGridLines: false }], pageSetup: { ...pageSetup(true), printTitlesRow: "5:5" }, headerFooter: footer, properties: { tabColor: { argb: XL.blue } } });
+  COLS.forEach(([, , w], j) => ws.getColumn(j + 1).width = w);
+  bandSheet(ws, "Compliance register", `${p.projectName || current} · ${p.packIssue || ""} · issued ${today}`, COLS.length, wb, logoId);
+  headerRow(ws, 5, COLS.map((x) => x[0]));
+  const imgs = {};
+  for (const f of items) if (f.evidence_asset && !imgs[f.evidence_asset]) {
+    try {
+      const res = await fetch("/_blob/" + encodeURIComponent(f.evidence_asset)); if (!res.ok) throw 0;
+      const buf = await res.arrayBuffer(); const bmp = await createImageBitmap(new Blob([buf]));
+      imgs[f.evidence_asset] = { id: wb.addImage({ buffer: buf, extension: "png" }), w: bmp.width, h: bmp.height };
+    } catch { imgs[f.evidence_asset] = null; }
+  }
+  items.forEach((f, i) => {
+    const rr = 6 + i; let h = 60;
+    COLS.forEach(([, key, w], j) => {
+      if (!key) { ws.getCell(rr, j + 1).border = XB; return; }
+      const v = key === "drawing_shows" ? shownText(f) : (f[key] || ""); const cell = ws.getCell(rr, j + 1);
+      cell.value = v; cell.alignment = { wrapText: true, vertical: "top" }; cell.border = XB; cell.font = XF({ size: 9.5 });
+      h = Math.max(h, 13 * Math.ceil(String(v).length / Math.max(1, w * 1.1)));
+    });
+    ws.getCell(rr, 1).font = XF({ size: 9.5, bold: true, color: { argb: String(f.id).startsWith("EXAMPLE") ? "FFA1161F" : XL.blue } });
+    ws.getCell(rr, 10).font = XF({ size: 9.5, italic: true, color: { argb: XL.char } });
+    const s = SBY[f.status]; const sc = ws.getCell(rr, 12);
+    if (s) { sc.fill = solid("FF" + s.fill); sc.font = XF({ size: 9.5, bold: true, color: { argb: "FF" + s.fg } }); }
+    const im = f.evidence_asset && imgs[f.evidence_asset];
+    if (im) { const W = 236, H = Math.round(W * im.h / im.w); ws.addImage(im.id, { tl: { col: 13.05, row: rr - 1 + 0.05 }, ext: { width: W, height: H } }); h = Math.max(h, H * 0.75 + 8); }
+    ws.getRow(rr).height = Math.min(409, h);
+  });
+  ws.autoFilter = { from: { row: 5, column: 1 }, to: { row: 5 + Math.max(1, items.length), column: COLS.length - 1 } };
+  ws.dataValidations.add(`L6:L${6 + items.length + 200}`, { type: "list", allowBlank: true, formulae: ['"' + ST.map((s) => s.k).join(",") + '"'] });
+
+  // Performance Solutions
+  const ps = perfSolutions(p.perfSolutions);
+  if (ps.length) {
+    const pw = wb.addWorksheet("Performance Solutions", { views: [{ showGridLines: false }], pageSetup: pageSetup(true), headerFooter: footer, properties: { tabColor: { argb: "FF346CC9" } } });
+    [6, 26, 90, 16].forEach((w, j) => pw.getColumn(j + 1).width = w);
+    bandSheet(pw, "Performance Solutions", "As listed in the fire engineering report. Noted, not assessed by this pre-check.", 4, wb, logoId);
+    headerRow(pw, 5, ["PS", "NCC clause(s)", "Description", "Register items"]);
+    ps.forEach(([n, cl, d], i) => {
+      const rr = 6 + i, refs = items.filter((f) => String(f.ps_ref) === String(n)).map((f) => f.id).join(", ");
+      [n, cl, d, refs].forEach((v, j) => { const x = pw.getCell(rr, j + 1); x.value = v; x.font = XF(); x.alignment = { wrapText: true, vertical: "top" }; x.border = XB; });
+      pw.getCell(rr, 1).font = XF({ bold: true, color: { argb: XL.blue } }); pw.getRow(rr).height = Math.max(22, 14 * Math.ceil(d.length / 95));
+    });
+  }
+  return wb;
+}
+$("xlsx-btn").addEventListener("click", async () => {
+  const st = $("xlsx-status"); st.hidden = false; st.className = "dz-status";
+  if (!window.ExcelJS) { st.textContent = "The spreadsheet tools didn't load. Check your connection and reload the page."; st.className = "dz-status err"; return; }
+  if (!downloads) { st.textContent = "Downloading isn't available in this view. Open the page in claude.ai while signed in."; st.className = "dz-status err"; return; }
+  const btn = $("xlsx-btn"); btn.disabled = true; st.textContent = "Building the register…";
+  try {
+    const wb = await buildWorkbook();
+    const buf = await wb.xlsx.writeBuffer();
+    const name = `${current}-compliance-register-${new Date().toISOString().slice(0, 10)}.xlsx`;
+    st.textContent = "Saving…";
+    await downloads.save({ filename: name, data: new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }) });
+    st.textContent = `Saved ${name}.`; st.className = "dz-status ok";
+  } catch (e) {
+    st.textContent = e && (e.code === "dismissed" || e.code === "denied" || e.code === "not_granted") ? "Download cancelled." : "Couldn't build the register: " + ((e && e.message) || "unknown error");
+    st.className = "dz-status err";
+  } finally { btn.disabled = !current || !iss.items.length; }
+});
+
+/* ---------- tabs ---------- */
+const TABS = ["facts", "drawings", "issues"];
+function showTab(name, push) {
+  if (!TABS.includes(name)) name = "facts";
+  for (const t of TABS) {
+    const b = $("t-" + t); b.setAttribute("aria-selected", t === name ? "true" : "false"); b.tabIndex = t === name ? 0 : -1;
+    $("tab-" + t).hidden = t !== name;
+  }
+  $("bar").hidden = name !== "facts";
+  $("work").classList.toggle("no-bar", name !== "facts");
+  if (push && location.hash !== "#" + name) { try { history.replaceState(null, "", "#" + name); } catch { location.hash = name; } }
+}
+TABS.forEach((t, i) => {
+  const b = $("t-" + t);
+  b.addEventListener("click", () => showTab(t, true));
+  b.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const n = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length]; showTab(n, true); $("t-" + n).focus();
+  });
+});
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+
+renderAll(); paintControls();
+showTab(location.hash.slice(1));
 (async () => {
   const timer = setTimeout(() => { if (!Object.keys(projects).length) $("plist-empty").textContent = "Still loading projects…"; }, 10000);
-  db = window.claude?.use ? await window.claude.use("db") : null;
-  if (!db) { clearTimeout(timer); renderList(); return; }
+  const use = window.claude?.use ? window.claude.use.bind(window.claude) : null;
+  const [d, assets, dl] = use ? await Promise.all([use("db"), use("assets"), use("downloads")]) : [null, null, null];
+  db = d; downloads = dl; state.db = d; state.assets = assets;
+  if (!db) {
+    clearTimeout(timer); renderList(); paintFiles(); paintControls();
+    setStatus("Storage isn't available in this view. Open the page signed in to claude.ai.", "err");
+    $("iempty").textContent = "Issues aren't available in this view. Open the page signed in to claude.ai.";
+    $("spaceText").textContent = "Storage isn't available in this view.";
+    return;
+  }
+  if (!assets) setStatus("You can see stored files, but adding files needs Editor access to this page.", "err");
+  refreshUsage().then(paintControls);
   db.collection("projects").onSnapshot((snap) => {
     clearTimeout(timer);
     projects = {}; snap.docs.forEach(d => projects[d.id] = d.data());
     if (current && !dirty && projects[current]) fillForm(projects[current]);
     if (!current && !dirty) { const ids = Object.keys(projects); if (ids.length) { open(ids.sort((a, b) => (projects[b].updatedAt || "").localeCompare(projects[a].updatedAt || ""))[0]); return; } }
+    if (!current) projectChanged();
     renderAll();
   }, () => { clearTimeout(timer); renderList(); });
   db.collection("progress").onSnapshot((snap) => { progress = {}; snap.docs.forEach(d => progress[d.id] = d.data()); renderPipe(); renderList(); }, () => {});
 })();
+
 </script>

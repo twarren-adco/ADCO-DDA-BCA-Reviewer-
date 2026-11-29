@@ -63,21 +63,31 @@ assessment, access audit or certification. Never describe it as one.
    values, personal staff data, credentials, unreleased financials), flag it
    once to the user and suggest redaction before continuing.
 
-## The Compliance Pre-check page (project facts and progress)
+## The Compliance Pre-check page (one hub per company, one entry per project)
 
 **https://claude.ai/artifact/DWR4LwhRxrChP1FRoxbWE9** (source `web/hub.html`)
 
-The front page for every job. People enter the project facts there (building
-classes, NCC edition, EFSG, scope ...) under the same job code as the Drop Zone.
-- Read them at intake: ArtifactData `get`, `collection: projects`,
+Three tabs per project, keyed by the job code:
+- **Project facts.** Read them at intake: ArtifactData `get`, `collection: projects`,
   `doc_id: <job>`, `out_dir: .tmp/hub`, then
   `python3 tools/projectfacts.py .tmp/hub/projects/<job>.json` writes
   `projects/<job>/project.md` and lists anything missing. Ask the user to
   complete missing facts on the page, not in chat.
-- Keep the progress strip current: ArtifactData `update` on
-  `collection: progress`, `doc_id: <job>` with
-  `{drawings|standards|scale|review|register: {state: "done"|"active"|"", note: "..."}}`
-  (pin `if_version`). Update it at each checkpoint.
+- **Drawings.** People upload drawings and reports here (see "Where documents
+  come from" below for restoring them).
+- **Issues.** The register on screen, with a Download Excel button that builds
+  the ADCO workbook in the browser. Publish issues after each checkpoint:
+  1. `python3 tools/hubsync.py evidence <job>` renders the drawing crops; upload
+     them with Artifact (`url` = hub, `asset: true`, `file_paths`) and put each
+     returned id into `findings.json` as `evidence_asset`;
+  2. `python3 tools/hubsync.py items <job>` prints the writes; send them as one
+     ArtifactData batch (pin `if_version` on existing documents; delete items
+     that are no longer in `findings.json`).
+  `tools/register.py` still builds the same workbook locally from `findings.json`.
+
+Keep the progress strip current: ArtifactData `update` on `collection: progress`,
+`doc_id: <job>` with `{drawings|standards|scale|review|register: {state:
+"done"|"active"|"", note: "..."}}` (pin `if_version`). Update it at each checkpoint.
 
 ## Where documents come from
 
@@ -104,15 +114,16 @@ Sites.Read.All). Use it first whenever the user names a project, folder or file.
   connector reaches everything the user can see, including commercial
   folders: open only the drawings, reports and standards the review needs.
 
-### 2. The Drawing Drop Zone: sheets that need scaling or looking at
+### 2. The hub's Drawings tab: sheets that need scaling or looking at
 
 Drawings and consultant reports **never go into git** (`projects/*/drawings/` and
-`projects/*/reports/` are git-ignored). People drop them once on the Drawing
-Drop Zone page, under a job code:
+`projects/*/reports/` are git-ignored). People upload them once on the hub's
+Drawings tab, under the project's job code:
 
-**https://claude.ai/artifact/Eqb8s89wfE8o8u39d9MAs8**
+**https://claude.ai/artifact/DWR4LwhRxrChP1FRoxbWE9** (the old Drawing Drop Zone page, Eqb8s89wfE8o8u39d9MAs8, is retired;
+its Kingy files were copied to the hub on 30/11/26)
 
-Storage: the page's file store (1 GB in total, 20 MB per file). A big PDF, or
+Storage: the hub's file store (1 GB in total, 20 MB per file). A big PDF, or
 a chosen set of sheets from one, is stored as page-range PDFs under 18 MB each.
 A single sheet over 18 MB (heavy images), or a PDF the page can't open, is
 stored as base64 text parts and rebuilt byte-exact on restore. Such sheets are
@@ -139,8 +150,8 @@ To restore a job's files into this container:
 Older jobs may still hold files in the database's old base64-part format;
 `dropzone.py restore` handles those too (fetch the parts with ArtifactData).
 
-If the job doesn't exist on the page, ask the user to create it and drop the
-pack. Never ask them to commit drawings to the repository.
+If the job doesn't exist on the hub, ask the user to save its project facts and
+upload the pack on the Drawings tab. Never ask them to commit drawings to the repository.
 
 Working method: list and read the pack through SharePoint first, then give the
 user a short list of the sheets that need geometry (GA plans, wet-area and
@@ -153,7 +164,7 @@ Remind them to remove a finished job's files to free space.
 The container is wiped after inactivity. Anything not pushed is lost.
 
 **At session start**, for the job in question:
-1. Restore drawings from the drop zone (above). Run `standards.py index`.
+1. Restore drawings from the hub (above). Run `standards.py index`.
 2. `python3 tools/progress.py init <job>`, then `progress.py status <job>`.
    Resume from the handover note and the NEXT line without asking the user to
    re-explain. If init reports REVISED files, the earlier findings for those
@@ -187,10 +198,11 @@ check out are not recorded; there is no Compliant status.
 ```
 standards/                 source documents (NCC, Premises Standards, AS 1428.x, EFSG ...)
 projects/<job>/project.md  project facts: class, NCC edition, EFSG yes/no, scope
-projects/<job>/drawings/   the drawing pack, restored from the drop zone (git-ignored)
-projects/<job>/reports/    consultant reports, restored from the drop zone (git-ignored)
+projects/<job>/drawings/   the drawing pack, restored from the hub (git-ignored)
+projects/<job>/reports/    consultant reports, restored from the hub (git-ignored)
 projects/<job>/output/     everything you produce, incl. progress.json and source_manifest.json
-web/dropzone.html          source of the Drawing Drop Zone page
+web/hub.html               source of the Compliance Pre-check page (facts, drawings, issues)
+web/dropzone.html          source of the retired Drawing Drop Zone page
 docs/checklist.md          the review checklist
 docs/tolerances.md         ADCO site tolerance margins (No construction tolerance status)
 tools/                     scripts (see below)
@@ -210,7 +222,8 @@ python3 tools/drawing.py calibrate <pdf> -p N [--region ...] [--scale 50]
 python3 tools/drawing.py segments <pdf> -p N --near x,y --scale 50
 python3 tools/drawing.py measure x1,y1 x2,y2 --scale 50
 python3 tools/standards.py index | list | search "phrase" [--doc 1428] | page <doc> <n>
-python3 tools/register.py output/findings.json output/<job>-compliance-register.xlsx
+python3 tools/register.py output/findings.json output/<job>-compliance-register.xlsx --job <job>
+python3 tools/hubsync.py evidence|items <job>             # publish issues and drawing crops to the hub's Issues tab
 python3 tools/dropzone.py list|restore --from .tmp/dz/<job> [--job <job>] [--only PATH ...]
 python3 tools/progress.py init|status|mark|section|handover <job> ...
 python3 tools/sheetindex.py <job>                         # one row per sheet: drawing no., title, rev, scale, vector/image

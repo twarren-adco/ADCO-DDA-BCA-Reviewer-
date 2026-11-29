@@ -150,7 +150,8 @@
      135,
      356
     ]
-   }
+   },
+   "evidence_asset": "6eba7e41f1f714c08cf1eac82c7d18a7"
   },
   {
    "id": "EXAMPLE-SAN-002",
@@ -181,7 +182,8 @@
      430,
      1000
     ]
-   }
+   },
+   "evidence_asset": "45683b037ef622eff30ee6558c7ca244"
   },
   {
    "id": "EXAMPLE-DOR-001",
