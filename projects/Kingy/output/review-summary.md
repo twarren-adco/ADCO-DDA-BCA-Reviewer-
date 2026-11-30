@@ -43,7 +43,7 @@ and BCA reports, marked so.
 ## Top issues
 
 - STR-001 Non-compliant: FS RAC 4 Level 3 top-landing barrier dimensioned 900
-  (1 m required as quoted by SWP); still open from SWP 10.1 item 7.
+  (NSW D3D18(1)(e): 1 m); still open from SWP 10.1 item 7.
 - FIR-001 Not shown: vision panels to RAC 1/3/4 stair discharge doors, a condition
   of FER Performance Solution 4.
 - STR-002 / STR-003 No construction tolerance: risers up to 189.5 (limit 190) and
@@ -55,7 +55,7 @@ and BCA reports, marked so.
 
 ## Information gaps / suggested RFIs
 
-See the Action column of the register (13 items). Clear openings missing for
+See the Action column of the register (14 items). Clear openings missing for
 external doors D04.C/D/E; contrasting nosings not shown; bollards at the porte
 cochère not shown.
 
