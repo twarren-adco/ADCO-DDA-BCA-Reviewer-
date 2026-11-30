@@ -249,7 +249,10 @@ input.pages { width: 100%; max-width: 22ch; font: 14px var(--sans); padding: 7px
 .tototals div { display: grid; gap: 2px } .tototals b { font: 700 22px/1 var(--narrow) } .tototals span { font-size: 11.5px; color: var(--ink-2) }
 .tobody { padding: 14px 16px; display: grid; gap: 14px }
 .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px }
-.thumbs a { display: grid; gap: 4px; text-decoration: none; color: var(--ink); font-size: 12px }
+.thumbs a, .thumb { display: grid; gap: 4px; text-decoration: none; color: var(--ink); font: 12px var(--sans); background: none; border: 0; padding: 0; text-align: left; cursor: zoom-in }
+.thumb:disabled { cursor: default }
+.thumb:hover img { border-color: var(--adco) }
+.thumb:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px }
 .thumbs img { width: 100%; aspect-ratio: 1.414; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; background: #fff }
 .soon { opacity: .8 }
 .tip { margin: 0; font-size: 13px }
@@ -404,6 +407,24 @@ body { background: var(--ground) }
 
 .facts-sec { display: grid; gap: 12px; scroll-margin-top: 16px }
 .facts-h { margin: 6px 0 0; font: 700 20px/1.2 var(--narrow) }
+
+.cardtog { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; min-width: 0; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--ink) }
+.cardtog svg { flex: none; color: var(--adco); transition: transform .15s }
+.cardtog[aria-expanded="true"] svg { transform: rotate(90deg) }
+.cardtog h4 { flex: 1 1 auto }
+.cardtog:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px }
+.vw { position: fixed; inset: 0; z-index: 100; background: rgba(8, 14, 26, .92); display: flex; flex-direction: column }
+.vw[hidden] { display: none !important }
+.vw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; background: var(--paper); border-bottom: 1px solid var(--line) }
+.vw-title { flex: 1 1 260px; min-width: 0; display: grid; gap: 2px }
+.vw-title b { font: 700 15px var(--narrow); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.vw-title span { font-size: 12.5px; color: var(--ink-2) }
+.vw-stage { flex: 1; min-height: 0; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 16px }
+.vw-stage img { max-width: 100%; max-height: 100%; background: #fff; cursor: zoom-in; box-shadow: 0 6px 30px rgba(0,0,0,.4) }
+.vw-stage.zoom { display: block }
+.vw-stage.zoom img { max-width: none; max-height: none; width: 250%; cursor: zoom-out }
+.vw-stage iframe { width: 100%; height: 100%; border: 0; background: #fff }
+.vw-hint { margin: 0; padding: 6px 16px 10px; color: #c9d2e3; font-size: 12px; text-align: center }
 </style>
 
 <div class="app">
@@ -692,6 +713,18 @@ body { background: var(--ground) }
   </main>
 </div>
 
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden>
+  <div class="vw-bar">
+    <div class="vw-title"><b id="vw-t"></b><span id="vw-n"></span></div>
+    <button class="btn btn-line btn-sm" id="vw-prev" type="button" aria-label="Previous sheet">‹ Prev</button>
+    <button class="btn btn-line btn-sm" id="vw-next" type="button" aria-label="Next sheet">Next ›</button>
+    <button class="btn btn-line btn-sm" id="vw-dl" type="button">Download image</button>
+    <button class="btn btn-primary btn-sm" id="vw-pdf" type="button">Download PDF</button>
+    <button class="btn btn-line btn-sm" id="vw-x" type="button">Close</button>
+  </div>
+  <div class="vw-stage" id="vw-stage"><img id="vw-img" alt=""><iframe id="vw-frame" title="Marked-up PDF" hidden></iframe></div>
+  <p class="vw-hint">Click the drawing to zoom in, click again to fit. Arrow keys move between sheets.</p>
+</div>
 <div class="bar" id="bar"><div class="wrap">
   <div class="status"><span id="save-status">Not saved yet</span><span class="prompt" id="prompt" hidden></span></div>
   <button class="btn btn-line" type="button" id="copy-btn" hidden>Copy request</button>
@@ -1690,6 +1723,85 @@ $("run-go").addEventListener("click", async () => {
 const to = { items: [], unsub: null };
 const takeoffPrompt = (job, what, key, sheets) => `Do a take-off on ${job}: ${what}.` + (key ? ` Label it "${key}" on the marked-up drawings and in the schedule.` : "") + (sheets ? ` Scope: ${sheets}.` : "") + ` Follow docs/takeoff.md: restore the drawings from the hub, use the calibrated scale results, measure, mark up the sheets, and publish the take-off to the hub's Mark-up & measure tab with tools/takeoff.py.`;
 const fmt = (n, d = 1) => (n == null || isNaN(n)) ? "–" : Number(n).toLocaleString("en-AU", { minimumFractionDigits: d, maximumFractionDigits: d });
+/* ---------- result cards: open/close, viewer, downloads ---------- */
+const cardOpen = new Set();
+const fileSafe = (n) => String(n).replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim();
+function cardToggle(id, parts) {
+  const b = el("button", "cardtog"); b.type = "button"; b.setAttribute("aria-expanded", String(cardOpen.has(id)));
+  b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  parts.forEach((x) => b.append(x));
+  b.onclick = () => {
+    const open = !cardOpen.has(id); open ? cardOpen.add(id) : cardOpen.delete(id);
+    b.setAttribute("aria-expanded", String(open));
+    const body = b.closest(".tocard").querySelector(".tobody"); if (body) body.hidden = !open;
+  };
+  return b;
+}
+function addDocButtons(head, view) {
+  if (view.sheets.length || view.pdf) { const v = el("button", "btn btn-line btn-sm", view.sheets.length ? `View drawings (${view.sheets.length})` : "View PDF"); v.type = "button"; v.onclick = () => openViewer(view, 0); head.append(v); }
+  if (view.pdf) { const d = el("button", "btn btn-line btn-sm", "Download PDF"); d.type = "button"; d.onclick = () => saveAsset(view.pdf.asset, view.pdf.filename, d); head.append(d); }
+}
+function thumb(sh, label, view) {
+  const b = el("button", "thumb"); b.type = "button";
+  if (sh.image_asset) {
+    const img = el("img"); img.loading = "lazy"; img.alt = ""; img.src = "/_blob/" + encodeURIComponent(sh.image_asset); b.append(img);
+    b.onclick = () => openViewer(view, Math.max(0, view.sheets.findIndex((x) => x.asset === sh.image_asset)));
+  } else b.disabled = true;
+  b.append(el("span", null, label)); b.setAttribute("aria-label", "View " + label);
+  return b;
+}
+async function saveAsset(id, filename, btn) {
+  const old = btn ? btn.textContent : "";
+  if (!downloads) { if (btn) { btn.textContent = "Downloading isn't available here"; setTimeout(() => btn.textContent = old, 2500); } return; }
+  try {
+    if (btn) { btn.disabled = true; btn.textContent = "Preparing…"; }
+    const r = await fetch("/_blob/" + encodeURIComponent(id)); if (!r.ok) throw new Error("fetch " + r.status);
+    await downloads.save({ filename, data: await r.blob() });
+    if (btn) btn.textContent = "Saved";
+  } catch (e) { if (btn) btn.textContent = /declin|cancel|not_granted|dismiss/i.test(String(e && (e.code || e.message))) ? "Not saved" : "Couldn't download"; }
+  finally { if (btn) { btn.disabled = false; setTimeout(() => btn.textContent = old, 2200); } }
+}
+const vw = { view: null, i: 0, zoom: false, back: null };
+function openViewer(view, i) {
+  vw.view = view; vw.i = i || 0; vw.back = document.activeElement;
+  $("vw").hidden = false; document.body.style.overflow = "hidden";
+  paintViewer(); $("vw-x").focus();
+}
+function closeViewer() { $("vw").hidden = true; document.body.style.overflow = ""; $("vw-frame").removeAttribute("src"); if (vw.back && vw.back.focus) vw.back.focus(); }
+function paintViewer() {
+  const v = vw.view, n = v.sheets.length, sh = v.sheets[vw.i];
+  $("vw-t").textContent = v.title;
+  $("vw-n").textContent = n ? `${sh.label} · ${vw.i + 1} of ${n}` : "Marked-up PDF";
+  $("vw-prev").hidden = $("vw-next").hidden = n < 2;
+  $("vw-prev").disabled = vw.i === 0; $("vw-next").disabled = vw.i >= n - 1;
+  $("vw-dl").hidden = !n; $("vw-pdf").hidden = !v.pdf;
+  const img = $("vw-img"), fr = $("vw-frame");
+  if (n) { fr.hidden = true; img.hidden = false; img.alt = "Marked-up " + sh.label; img.src = "/_blob/" + encodeURIComponent(sh.asset); }
+  else { img.hidden = true; fr.hidden = false; fr.src = "/_blob/" + encodeURIComponent(v.pdf.asset); }
+  vw.zoom = false; $("vw-stage").classList.remove("zoom"); $("vw-stage").scrollTo(0, 0);
+}
+$("vw-x").onclick = closeViewer;
+$("vw-prev").onclick = () => { if (vw.i > 0) { vw.i--; paintViewer(); } };
+$("vw-next").onclick = () => { if (vw.i < vw.view.sheets.length - 1) { vw.i++; paintViewer(); } };
+$("vw-dl").onclick = () => { const sh = vw.view.sheets[vw.i]; saveAsset(sh.asset, sh.filename, $("vw-dl")); };
+$("vw-pdf").onclick = () => saveAsset(vw.view.pdf.asset, vw.view.pdf.filename, $("vw-pdf"));
+$("vw-img").onclick = (e) => {
+  const st = $("vw-stage"), img = e.currentTarget, r = img.getBoundingClientRect();
+  const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  vw.zoom = !vw.zoom; st.classList.toggle("zoom", vw.zoom);
+  if (vw.zoom) requestAnimationFrame(() => { st.scrollLeft = fx * img.offsetWidth - st.clientWidth / 2; st.scrollTop = fy * img.offsetHeight - st.clientHeight / 2; });
+};
+document.addEventListener("keydown", (e) => {
+  if ($("vw").hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); closeViewer(); }
+  else if (e.key === "ArrowRight") $("vw-next").click();
+  else if (e.key === "ArrowLeft") $("vw-prev").click();
+  else if (e.key === "Tab") {   // keep focus inside the viewer
+    const f = [...$("vw").querySelectorAll("button:not([hidden]):not([disabled])")]; if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  }
+});
 function renderTakeoffs() {
   const list = $("tolist"); list.textContent = "";
   const n = to.items.length; $("t-markup-count").textContent = n; $("t-markup-count").hidden = !n;
@@ -1698,7 +1810,8 @@ function renderTakeoffs() {
   for (const t of [...to.items].sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")))) {
     const card = el("div", "tocard"), head = el("div", "tohead");
     const key = el("span", "key", t.key || t.id); key.style.background = /^#[0-9a-f]{6}$/i.test(t.colour || "") ? t.colour : "#0047BB";
-    head.append(key, el("h4", null, t.name || t.id));
+    const tog = cardToggle("to:" + (t.key || t.id), [key, el("h4", null, t.name || t.id)]);
+    head.append(tog);
     const tot = el("div", "tototals");
     const add = (v, l) => { const d = el("div"); d.append(el("b", null, v), el("span", null, l)); tot.append(d); };
     add(fmt(t.total_length_m) + " m", "Total length");
@@ -1706,8 +1819,11 @@ function renderTakeoffs() {
     add(String((t.sheets || []).length), "Sheets marked up");
     head.append(tot);
     const xl = el("button", "btn btn-primary btn-sm", "Download Excel"); xl.type = "button"; xl.onclick = () => downloadTakeoff(t, xl); head.append(xl);
-    if (t.pdf_asset) { const a = el("a", "btn btn-line btn-sm", "Marked-up PDF"); a.href = "/_blob/" + encodeURIComponent(t.pdf_asset); a.target = "_blank"; a.rel = "noopener"; head.append(a); }
+    const toSheets = (t.sheets || []).filter((sh) => sh.image_asset).map((sh) => ({ asset: sh.image_asset, label: `${sh.drawing || "Sheet " + sh.sheet} · ${fmt(sh.length_m)} m`, filename: fileSafe(`${current}-${t.key || t.id}-${sh.drawing || "sheet-" + sh.sheet}.png`) }));
+    const toView = { title: `${t.key || t.id} · ${t.name || ""}`, sheets: toSheets, pdf: t.pdf_asset ? { asset: t.pdf_asset, filename: fileSafe(`${current}-${t.key || t.id}-marked-up.pdf`) } : null };
+    addDocButtons(head, toView);
     const body = el("div", "tobody");
+    body.hidden = !cardOpen.has("to:" + (t.key || t.id));
     if (t.notes) body.append(el("p", "lede", t.notes));
     if ((t.groups || []).length) {
       const wrap = el("div", "tablewrap"), tb = el("table", "t");
@@ -1723,11 +1839,7 @@ function renderTakeoffs() {
     }
     if ((t.sheets || []).length) {
       const th = el("div", "thumbs");
-      for (const sh of t.sheets) {
-        const a = el("a"); if (sh.image_asset) { a.href = "/_blob/" + encodeURIComponent(sh.image_asset); a.target = "_blank"; a.rel = "noopener";
-          const img = el("img"); img.loading = "lazy"; img.alt = "Marked-up " + (sh.drawing || ""); img.src = a.href; a.append(img); }
-        a.append(el("span", null, `${sh.drawing || "Sheet " + sh.sheet} · ${fmt(sh.length_m)} m`)); th.append(a);
-      }
+      for (const sh of t.sheets) th.append(thumb(sh, `${sh.drawing || "Sheet " + sh.sheet} · ${fmt(sh.length_m)} m`, toView));
       body.append(th);
     }
     card.append(head, body); list.append(card);
@@ -1916,9 +2028,12 @@ function renderMarkups() {
   $("mkempty").textContent = current ? "No mark-ups yet. Request one above." : "Choose or save a project first.";
   for (const m of [...mks.items].sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")))) {
     const card = el("div", "tocard"), head = el("div", "tohead");
-    head.append(el("h4", null, m.name || m.id));
-    if (m.pdf_asset) { const a = el("a", "btn btn-line btn-sm", "Marked-up PDF"); a.href = "/_blob/" + encodeURIComponent(m.pdf_asset); a.target = "_blank"; a.rel = "noopener"; head.append(a); }
+    head.append(cardToggle("mk:" + m.id, [el("h4", null, m.name || m.id)]));
+    const mkView = { title: m.name || m.id, sheets: (m.sheets || []).filter((sh) => sh.image_asset).map((sh) => ({ asset: sh.image_asset, label: sh.drawing || "Sheet " + sh.sheet, filename: fileSafe(`${current}-${m.name || m.id}-${sh.drawing || "sheet-" + sh.sheet}.png`) })),
+      pdf: m.pdf_asset ? { asset: m.pdf_asset, filename: fileSafe(`${current}-${m.name || m.id}-marked-up.pdf`) } : null };
+    addDocButtons(head, mkView);
     const body = el("div", "tobody");
+    body.hidden = !cardOpen.has("mk:" + m.id);
     if (m.notes) body.append(el("p", "lede", m.notes));
     if ((m.items || []).length) {
       const wrap = el("div", "tablewrap"), tb = el("table", "t");
@@ -1929,11 +2044,7 @@ function renderMarkups() {
     }
     if ((m.sheets || []).length) {
       const th = el("div", "thumbs");
-      for (const sh of m.sheets) {
-        const a = el("a"); if (sh.image_asset) { a.href = "/_blob/" + encodeURIComponent(sh.image_asset); a.target = "_blank"; a.rel = "noopener";
-          const img = el("img"); img.loading = "lazy"; img.alt = "Marked-up " + (sh.drawing || ""); img.src = a.href; a.append(img); }
-        a.append(el("span", null, sh.drawing || "Sheet " + sh.sheet)); th.append(a);
-      }
+      for (const sh of m.sheets) th.append(thumb(sh, sh.drawing || "Sheet " + sh.sheet, mkView));
       body.append(th);
     }
     card.append(head, body); list.append(card);
