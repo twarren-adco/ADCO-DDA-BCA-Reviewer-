@@ -107,6 +107,40 @@ Keep the progress strip current: ArtifactData `update` on `collection: progress`
 `doc_id: <job>` with `{drawings|standards|scale|review|register: {state:
 "done"|"active"|"", note: "..."}}` (pin `if_version`). Update it at each checkpoint.
 
+## Auto-fill project facts
+
+A request like "Auto-fill the project facts for <job> from these reports: ..."
+comes from the Overview's **Auto-fill from reports** button. Then:
+
+1. Restore just the named reports from the hub ("Where documents come from",
+   `dropzone.py plan --only reports/<file>`), read them in full, and read the
+   current facts: ArtifactData `get`, `collection: projects`, `doc_id: <job>`.
+2. Fill **only blank fields**. Never change a value already entered, even if a
+   report disagrees: put the disagreement in `notes` instead. Use only what a
+   report states; leave a field blank rather than guess.
+3. Field keys and allowed values (select fields must match exactly):
+   `projectName`, `description`, `location`, `state` (NSW VIC QLD WA SA TAS
+   ACT NT), `classes` (array: 1a 1b 2 3 4 5 6 7a 7b 8 9a 9b 9c 10a 10b 10c),
+   `storeys` (rise in storeys), `effHeight` (m, number as text),
+   `construction` (Type A / Type B / Type C / Mixed), `works` (New building /
+   Alterations and additions / Fit-out / Change of use), `ncc` (NCC 2019
+   Amendment 1 / NCC 2022 / NCC 2022 Amendment 1 / NCC 2022 Amendment 2 /
+   NCC 2025 / Other (see notes)), `pathway` (DA / CC / CDC / REF (Part 5) /
+   SSD / SSI / Crown / Building permit / Other), `approvalDate`
+   (YYYY-MM-DD), `efsg` (Yes / No, only if the report says), `briefs`,
+   `perfSolutions` (numbered list: clause, where, what was assessed),
+   `packIssue`, `packDate` (YYYY-MM-DD), `reports` (array, add the reports
+   read: BCA report / Access report / Fire engineering report / Fire safety
+   strategy / Acoustic report / Section J report / Geotechnical report),
+   `notes`. Leave `jobCode`, `scope`, `areas` and `sharepoint` to the user.
+4. Append to `notes`: "Auto-filled by Claude from <report, revision> on
+   <date>: <field> (p. N), ..." and any inconsistencies found. Check this
+   against the data handling rule: no commercial terms or personal details.
+5. Write the merged document with ArtifactData `update` on `projects/<job>`
+   (pin `if_version`), then run `tools/projectfacts.py` and commit
+   `project.md`. Tell the user which fields were filled and which are still
+   missing; the page's form refreshes by itself.
+
 ## Where documents come from
 
 ### 1. SharePoint / OneDrive (Microsoft 365 connector): find and read

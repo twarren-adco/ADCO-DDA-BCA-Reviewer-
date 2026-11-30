@@ -429,6 +429,9 @@ body { background: var(--ground) }
 .delconf { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px }
 .delconf[hidden] { display: none }
 .delq { font: 700 13px var(--sans); color: #C0262D }
+
+.facts-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+#af-reps { display: flex; flex-wrap: wrap; gap: 8px 18px }
 </style>
 
 <div class="app">
@@ -482,7 +485,22 @@ body { background: var(--ground) }
       </div>
       <section class="card wide"><h2>Progress</h2><ol class="pipe" id="pipe" aria-label="Review progress"></ol></section>
       <div class="facts-sec" id="facts-sec">
-      <h2 class="facts-h">Project facts</h2>
+      <div class="facts-top"><h2 class="facts-h">Project facts</h2>
+        <button class="btn btn-line btn-sm" id="af-btn" type="button" aria-expanded="false" aria-controls="afbox">Auto-fill from reports</button></div>
+      <div class="runbox" id="afbox" hidden>
+        <h3>Auto-fill project facts from reports</h3>
+        <p class="lede">Claude reads the reports you tick (the Fire Engineering Report or BCA report) and fills in the facts it can find there: building classes, storeys, effective height, type of construction, NCC edition, Performance Solutions and the like, with the report page for each. Only blank fields are filled; anything already entered stays as it is. The form updates here when it finishes. Check it, then save.</p>
+        <div class="f"><span class="lab">Reports to read</span><div class="reps" id="af-reps"></div></div>
+        <div class="row">
+          <button class="btn btn-primary" id="af-go" type="button">Start auto-fill</button>
+          <button class="btn btn-line" id="af-cancel" type="button">Cancel</button>
+        </div>
+        <div class="dz-status" id="af-status" role="status" aria-live="polite"></div>
+        <div id="af-fallback" hidden>
+          <p class="lede">Or start it yourself: open a Claude Code session on the reviewer repository and send this request.</p>
+          <div class="row"><span class="prompt" id="af-prompt"></span><button class="btn btn-line btn-sm" id="af-copy" type="button">Copy</button></div>
+        </div>
+      </div>
     <form id="facts" autocomplete="off" novalidate>
       <fieldset>
         <legend><div class="sec-label"><h3>Project</h3><p>Who and where. The job code is the key Claude and the Drop Zone use.</p></div></legend>
@@ -1283,7 +1301,7 @@ function open(id) {
   $("save-status").textContent = projects[id]?.updatedAt ? "Saved " + new Date(projects[id].updatedAt).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" }) : "Not saved yet";
   renderAll();
 }
-function renderAll() { renderReady(); renderPipe(); renderList(); renderPrompt(); }
+function renderAll() { renderReady(); renderPipe(); renderList(); renderPrompt(); if ($("afbox") && !$("afbox").hidden) try { paintAutofill(); } catch {} }
 
 form.addEventListener("input", () => { dirty = true; $("save-status").textContent = "Unsaved changes"; renderReady(); renderPipe(); });
 $("new-btn").addEventListener("click", () => { current = null; fillForm({}); dirty = false; $("save-status").textContent = "Not saved yet"; projectChanged(); renderAll(); showTab("facts", true); $("jobCode").focus(); });
@@ -1936,6 +1954,47 @@ async function startSession(title, prompt, st, fb, go) {
     fail("The session couldn't be started" + (e && e.message ? ": " + e.message : "."));
   }
 }
+/* ---------- auto-fill project facts from reports ---------- */
+const afSel = new Set(); let afJob = null;
+const afPrompt = (job) => `Auto-fill the project facts for ${job} from these reports: ${[...afSel].map((p) => `"${p}"`).join(", ")}. Follow CLAUDE.md "Auto-fill project facts": restore the reports from the hub, fill only the blank fields of the hub's projects/${job} document, give the report and page for each value in the notes, and don't overwrite anything already entered.`;
+function paintAutofill() {
+  const box = $("af-reps"); box.textContent = "";
+  if (afJob !== current) { afJob = current; afSel.clear(); $("af-status").textContent = ""; $("af-status").className = "dz-status"; $("af-fallback").hidden = true; $("af-go").textContent = "Start auto-fill"; }
+  const files = reportFiles();
+  if (!afSel.size) files.filter((p) => /fer\b|fire.?eng|bca|building code/i.test(p)).forEach((p) => afSel.add(p));
+  if (!files.length) {
+    const row = el("div", "rep");
+    const up = el("button", "btn btn-line btn-sm", "Upload a report"); up.type = "button";
+    up.onclick = () => { showTab("drawings", true); $("destReports").checked = true; $("tab-drawings").scrollIntoView({ behavior: "smooth", block: "start" }); setStatus("Drop the Fire Engineering Report or BCA report here (Consultant reports is selected), then go back to Overview and press Auto-fill."); };
+    row.append(el("span", "muted", "No reports stored for this job yet."), up); box.append(row);
+  }
+  for (const p of files) {
+    const lab = el("label", "rep-c"); const cb = el("input"); cb.type = "checkbox"; cb.checked = afSel.has(p);
+    cb.onchange = () => { cb.checked ? afSel.add(p) : afSel.delete(p); updAutofill(); };
+    lab.append(cb, el("span", null, p.replace(/^reports\//, ""))); box.append(lab);
+  }
+  updAutofill();
+}
+function updAutofill() {
+  if ($("af-go").textContent === "Started") return;
+  const st = $("af-status");
+  const why = !current ? "Save the project facts with a job code first." : dirty ? "Save your changes first, so the auto-fill doesn't overwrite them." : !afSel.size ? "Tick at least one report." : "";
+  $("af-go").disabled = !!why;
+  if (why) { st.textContent = why; st.className = "dz-status"; } else if (!st.classList.contains("ok") && !st.classList.contains("err")) st.textContent = "";
+  if (current) $("af-prompt").textContent = afPrompt(current);
+}
+$("af-btn").addEventListener("click", () => {
+  const box = $("afbox"), open = box.hidden; box.hidden = !open; $("af-btn").setAttribute("aria-expanded", String(open));
+  if (open) { paintAutofill(); box.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+});
+$("af-cancel").addEventListener("click", () => { $("afbox").hidden = true; $("af-btn").setAttribute("aria-expanded", "false"); $("af-btn").focus(); });
+$("af-go").addEventListener("click", () => {
+  if (!current || dirty || !afSel.size) return updAutofill();
+  $("af-prompt").textContent = afPrompt(current); $("af-fallback").hidden = true;
+  startSession(`Auto-fill project facts: ${current}`, afPrompt(current), $("af-status"), $("af-fallback"), $("af-go"));
+});
+$("af-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("af-prompt").textContent); $("af-copy").textContent = "Copied"; setTimeout(() => $("af-copy").textContent = "Copy", 1600); } catch {} });
+form.addEventListener("input", () => { if (!$("afbox").hidden) updAutofill(); });
 $("goto-markup").addEventListener("click", () => { showTab("markup", true); $("tab-markup").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("to-go").addEventListener("click", () => {
   const what = $("to-what").value.trim(), key = $("to-key").value.trim(), note = $("to-note").value.trim();
