@@ -97,7 +97,7 @@ def seg_dist(px, py, pts):
     return best
 
 
-def detect(pdf, page_no, legend, scale, tmin=40, tmax=400, tag_re=None, region=None):
+def detect(pdf, page_no, legend, scale, tmin=40, tmax=400, tag_re=None, region=None, full_width=False, max_len=60000):
     page = pymupdf.open(pdf)[page_no - 1]
     col, sw = legend_colour(page, legend)
     if col is None:
@@ -111,7 +111,7 @@ def detect(pdf, page_no, legend, scale, tmin=40, tmax=400, tag_re=None, region=N
         if not f or any(abs(a - b) > 0.01 for a, b in zip(f, col)):
             continue
         r = d["rect"]
-        if sw and r.intersects(sw) or r.y0 > H * 0.86 or r.x0 > W * 0.84:
+        if sw and r.intersects(sw) or r.y0 > H * 0.86 or (r.x0 > W * 0.84 and not full_width):
             continue        # the legend swatch, title block and notes column
         if region and not pymupdf.Rect(region) + (-10, -10, 10, 10) & r == r:
             outside += 1
@@ -128,7 +128,7 @@ def detect(pdf, page_no, legend, scale, tmin=40, tmax=400, tag_re=None, region=N
             seen.add(key)
             cx = sum(x for x, _ in pts) / len(pts); cy = sum(y for _, y in pts) / len(pts)
             t_mm, L_mm = t * PT_MM * scale, L * PT_MM * scale
-            if not (tmin <= t_mm <= tmax) or L_mm > 60000:
+            if not (tmin <= t_mm <= tmax) or L_mm > max_len:
                 continue    # not this element: a room fill, a trim strip or a legend block in the same colour
             if tag_re:      # tags sit beside the element with a leader: nearest tag to the shape's edge
                 ring = pts[:-1] if pts[0] == pts[-1] else pts
@@ -167,6 +167,50 @@ def hexcol(h):
     h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
 
+PALETTE = ["#7B3FBF", "#0F8A5F", "#D9480F", "#1C7ED6", "#C2255C", "#5C940D", "#E67700", "#0B7285", "#862E9C", "#A61E4D", "#364FC7", "#2B8A3E"]
+CONFIRM = "#F2B705"
+
+
+def apply_rules(walls, rules, bld, lvl, sheet, ref):
+    """Give each piece a type and the basis for it: tag on plan > paired bands > same position on a
+    reference sheet > schedule rule (building, level, width) > to confirm. Paired bands count once."""
+    for w in walls:
+        w["basis"] = "tag on plan" if w["tagged"] else None
+    for pr in rules.get("pairs", []):          # one element drawn as a wide and a narrow band side by side
+        if not re.search(pr["building"], bld):
+            continue
+        wide = [w for w in walls if pr["wide"][0] <= w["thickness_mm"] <= pr["wide"][1]]
+        narrow = [w for w in walls if pr["narrow"][0] <= w["thickness_mm"] <= pr["narrow"][1] and not w.get("pair_of")]
+        for w in wide:
+            for n in narrow:
+                ring = [tuple(p) for p in w["pts"]]
+                if n.get("pair_of") or seg_dist(n["c"][0], n["c"][1], ring) > pr.get("gap_pt", 12) or abs(w["length_mm"] - n["length_mm"]) > pr.get("len_tol", 0.1) * w["length_mm"]:
+                    continue
+                n["pair_of"] = True
+                typ = next((x["type"] for x in (w, n) if x["tagged"]), pr["type"])
+                for x in (w, n):
+                    x["type"], x["basis"] = typ, x["basis"] or f"paired bands ({pr['note']})"
+                break
+    for tr in rules.get("transfer", []):        # same plan on another level: carry the tags across by position
+        if sheet in tr["to"] and tr["from"] in ref:
+            for w in walls:
+                if w["basis"]:
+                    continue
+                cand = [v for v in ref[tr["from"]] if v["tagged"] and seg_dist(w["c"][0], w["c"][1], [tuple(p) for p in v["pts"]]) < tr.get("tol_pt", 6)]
+                if cand and len({v["type"] for v in cand}) == 1:
+                    w["type"], w["basis"] = cand[0]["type"], f"tag on sheet {tr['from']} at the same position"
+    for w in walls:
+        if w["basis"]:
+            continue
+        for r in rules.get("rules", []):
+            if re.search(r["building"], bld) and re.search(r.get("level", ""), lvl) and r["width"][0] <= w["thickness_mm"] <= r["width"][1]:
+                w["type"], w["basis"] = r["type"], r["basis"]
+                break
+        else:
+            w["type"], w["basis"] = rules.get("confirm_label", "Type to confirm"), "no tag or schedule rule fits"
+    return [w for w in walls if not w.get("pair_of")]
+
+
 def cmd_run(a):
     base = ROOT / "projects" / a.job
     idx = {r["sheet"]: r for r in json.loads((base / "output" / "sheet-index.json").read_text())}
@@ -182,10 +226,18 @@ def cmd_run(a):
     out = base / "output" / "takeoffs" / a.key
     (out / "sheets").mkdir(parents=True, exist_ok=True)
     mark = hexcol(a.colour)
+    rules = json.loads(pathlib.Path(a.rules).read_text()) if a.rules else None
+    type_col, ref = {}, {}
+    def col_for(t):
+        if t.startswith(rules.get("confirm_label", "Type to confirm")[:10]) if rules else False:
+            return hexcol(CONFIRM)
+        if t not in type_col:
+            type_col[t] = (rules or {}).get("colours", {}).get(t) or PALETTE[len(type_col) % len(PALETTE)]
+        return hexcol(type_col[t])
     doc_out = pymupdf.open()
     result = {"key": a.key, "name": a.name or f"{a.legend.title()} take-off", "legend": a.legend, "colour": a.colour,
               "sheets": [], "skipped": [], "groups": []}
-    groups = collections.defaultdict(lambda: {"length_mm": 0, "count": 0})
+    groups = collections.defaultdict(lambda: {"length_mm": 0, "count": 0, "basis": collections.Counter()})
     for s in sheets:
         row, c = idx.get(s), cal.get(s, {})
         if not row:
@@ -203,7 +255,7 @@ def cmd_run(a):
             sc = None
         if not sc:
             result["skipped"].append({"sheet": s, "drawing": row.get("drawing"), "why": "no confirmed whole-sheet scale"}); continue
-        det, err = detect(base / row["file"], row["page_in_file"], a.legend, sc, a.min_t, a.max_t, a.tag, region)
+        det, err = detect(base / row["file"], row["page_in_file"], a.legend, sc, a.min_t, a.max_t, a.tag, region, a.full_width, a.max_len)
         if err:
             result["skipped"].append({"sheet": s, "drawing": row.get("drawing"), "why": err}); continue
         if not det["walls"]:
@@ -211,25 +263,46 @@ def cmd_run(a):
         bld, lvl = where(row)
         if bld == "Unknown building" and result["sheets"]:
             bld = result["sheets"][-1]["building"]      # drawing number misread: same building as the sheet before
+        drawn = list(det["walls"])
+        if rules:
+            ref[s] = [dict(w) for w in det["walls"]]
+            det["walls"] = apply_rules(det["walls"], rules, bld, lvl, s, ref)
         tot = sum(w["length_mm"] for w in det["walls"])
         for w in det["walls"]:
             g = groups[(bld, lvl, w["type"])]; g["length_mm"] += w["length_mm"]; g["count"] += 1
+            if w.get("basis"):
+                g["basis"][w["basis"]] += w["length_mm"]
         # mark-up: copy the sheet, fill each wall in the key colour, label it, add a key box
         src = pymupdf.open(base / row["file"])
         doc_out.insert_pdf(src, from_page=row["page_in_file"] - 1, to_page=row["page_in_file"] - 1)
         pg = doc_out[-1]
-        for w in det["walls"]:
+        for w in drawn:
+            m = col_for(w["type"]) if rules else mark
             pts = [pymupdf.Point(x, y) for x, y in w["pts"]]
-            sh = pg.new_shape(); sh.draw_polyline(pts); sh.finish(color=mark, fill=mark, width=1.2, fill_opacity=0.85, closePath=True); sh.commit()
-            if w["length_mm"] > 1500:
-                pg.insert_text(pymupdf.Point(w["c"][0] + 3, w["c"][1] - 3), a.key, fontsize=6, color=mark)
+            sh = pg.new_shape(); sh.draw_polyline(pts); sh.finish(color=m, fill=m, width=1.2, fill_opacity=0.85, closePath=True); sh.commit()
+            if w["length_mm"] > 1500 and not w.get("pair_of"):
+                pg.insert_text(pymupdf.Point(w["c"][0] + 3, w["c"][1] - 3), w["type"] if rules else a.key, fontsize=6, color=m)
         W, H = pg.rect.width, pg.rect.height
+        if rules:   # key box per type for this sheet
+            by = collections.defaultdict(float)
+            for w in det["walls"]:
+                by[w["type"]] += w["length_mm"]
+            rows = sorted(by.items())
+            box = pymupdf.Rect(W * 0.62, H * 0.03, W * 0.84, H * 0.03 + 40 + 12 * len(rows))
+            sh = pg.new_shape(); sh.draw_rect(box); sh.finish(color=(0, 0.28, 0.73), fill=(1, 1, 1), width=1.5); sh.commit()
+            pg.insert_text(pymupdf.Point(box.x0 + 8, box.y0 + 14), f"{a.key}  {result['name']}  (1:{int(sc)})", fontsize=9, color=(0, 0, 0))
+            for i, (t, L) in enumerate(rows):
+                y = box.y0 + 26 + 12 * i
+                sh = pg.new_shape(); sh.draw_rect(pymupdf.Rect(box.x0 + 8, y - 7, box.x0 + 24, y + 1)); sh.finish(color=col_for(t), fill=col_for(t)); sh.commit()
+                pg.insert_text(pymupdf.Point(box.x0 + 30, y), f"{t}: {L / 1000:,.1f} m", fontsize=7.5, color=(0.15, 0.15, 0.15))
+            pg.insert_text(pymupdf.Point(box.x0 + 8, box.y1 - 6), "ADCO take-off - check before use", fontsize=6.5, color=(0.35, 0.35, 0.35))
         box = pymupdf.Rect(W * 0.66, H * 0.03, W * 0.82, H * 0.03 + 54)
-        sh = pg.new_shape(); sh.draw_rect(box); sh.finish(color=(0, 0.28, 0.73), fill=(1, 1, 1), width=1.5); sh.commit()
-        sh = pg.new_shape(); sh.draw_rect(pymupdf.Rect(box.x0 + 8, box.y0 + 10, box.x0 + 30, box.y0 + 22)); sh.finish(color=mark, fill=mark); sh.commit()
-        pg.insert_text(pymupdf.Point(box.x0 + 36, box.y0 + 20), f"{a.key}  {result['name']}", fontsize=9, color=(0, 0, 0))
-        pg.insert_text(pymupdf.Point(box.x0 + 8, box.y0 + 38), f"This sheet: {tot / 1000:,.1f} m in {len(det['walls'])} {a.unit} (1:{int(sc)})", fontsize=8, color=(0.2, 0.2, 0.2))
-        pg.insert_text(pymupdf.Point(box.x0 + 8, box.y0 + 49), "ADCO take-off - check before use", fontsize=6.5, color=(0.35, 0.35, 0.35))
+        if not rules:
+            sh = pg.new_shape(); sh.draw_rect(box); sh.finish(color=(0, 0.28, 0.73), fill=(1, 1, 1), width=1.5); sh.commit()
+            sh = pg.new_shape(); sh.draw_rect(pymupdf.Rect(box.x0 + 8, box.y0 + 10, box.x0 + 30, box.y0 + 22)); sh.finish(color=mark, fill=mark); sh.commit()
+            pg.insert_text(pymupdf.Point(box.x0 + 36, box.y0 + 20), f"{a.key}  {result['name']}", fontsize=9, color=(0, 0, 0))
+            pg.insert_text(pymupdf.Point(box.x0 + 8, box.y0 + 38), f"This sheet: {tot / 1000:,.1f} m in {len(det['walls'])} {a.unit} (1:{int(sc)})", fontsize=8, color=(0.2, 0.2, 0.2))
+            pg.insert_text(pymupdf.Point(box.x0 + 8, box.y0 + 49), "ADCO take-off - check before use", fontsize=6.5, color=(0.35, 0.35, 0.35))
         png = out / "sheets" / f"{s}.png"
         pix = pg.get_pixmap(matrix=pymupdf.Matrix(1600 / W, 1600 / W), alpha=False); pix.save(png)
         types = collections.Counter(w["type"] for w in det["walls"])
@@ -239,7 +312,15 @@ def cmd_run(a):
                                  "png": str(png.relative_to(ROOT))})
         print(f"sheet {s:>3} {row.get('drawing',''):<18} {bld:<11} {lvl:<18} {len(det['walls']):>3} {a.unit} {tot/1000:8.1f} m  {dict(types)}", flush=True)
     for (bld, lvl, typ), g in sorted(groups.items()):
-        result["groups"].append({"group": f"{bld} · {lvl}".strip(" ·"), "type": typ, "length_m": round(g["length_mm"] / 1000, 1), "count": g["count"]})
+        result["groups"].append({"group": f"{bld} · {lvl}".strip(" ·"), "type": typ, "length_m": round(g["length_mm"] / 1000, 1), "count": g["count"],
+                                 **({"basis": g["basis"].most_common(1)[0][0]} if g["basis"] else {})})
+    if rules:
+        result["type_colours"] = {t: c for t, c in type_col.items()}
+        tt = collections.defaultdict(float)
+        for g in result["groups"]:
+            tt[g["type"]] += g["length_m"]
+        nat = lambda t: (t.startswith("Type to confirm"), [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", t)])
+        result["by_type"] = [{"type": t, "length_m": round(v, 1)} for t, v in sorted(tt.items(), key=lambda kv: nat(kv[0]))]
     result["total_length_m"] = round(sum(g["length_mm"] for g in groups.values()) / 1000, 1)
     result["notes"] = a.notes or (f"{len(result['sheets'])} sheets measured; {len(result['skipped'])} skipped. Walls found by the legend colour for "
                        f"'{a.legend}' and measured along their centreline on calibrated sheets. Wall heights not applied, so no m²: "
@@ -262,7 +343,7 @@ def cmd_publish(a):
         print(json.dumps([str(ROOT / m) for m in missing] + ([str(ROOT / t["pdf"])] if t.get("pdf") and not t.get("pdf_asset") else []), indent=1))
         return
     import datetime
-    doc = {k: t[k] for k in ("key", "name", "colour", "total_length_m", "groups", "notes") if k in t}
+    doc = {k: t[k] for k in ("key", "name", "colour", "total_length_m", "groups", "notes", "by_type", "type_colours") if k in t}
     doc["pdf_asset"] = t.get("pdf_asset")
     doc["sheets"] = [{k: s.get(k) for k in ("sheet", "drawing", "title", "building", "level", "walls", "length_m", "image_asset")} for s in t["sheets"]]
     doc["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -281,6 +362,9 @@ def main():
     s.add_argument("--tag", help="regex for the element's type tags, e.g. 'PU\\d+\\.[A-Z]' (default: BW-090 style)")
     s.add_argument("--unit", default="walls", help="what one piece is called in the key box (default walls)")
     s.add_argument("--accept-viewport", action="store_true", help="use a sheet calibrated by one viewport whose scale matches the title block")
+    s.add_argument("--max-len", type=float, default=60000, help="longest single piece kept, mm (default 60000)")
+    s.add_argument("--full-width", action="store_true", help="measure right across the sheet (plans that run into the notes column)")
+    s.add_argument("--rules", help="JSON file of type rules (tags, paired bands, carry-over, schedule rules); see docs/takeoff.md")
     s.add_argument("--notes"); s.set_defaults(f=cmd_run)
     s = sub.add_parser("publish"); s.add_argument("job"); s.add_argument("--key", required=True); s.set_defaults(f=cmd_publish)
     a = ap.parse_args(); a.f(a)

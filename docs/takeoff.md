@@ -60,6 +60,20 @@ only the checked viewport is measured and what lies outside is reported, not cou
 Kingy PE1: `--legend PRECAST --min-t 150 --max-t 700` keeps the 320 mm precast band
 and drops the 50 mm strip drawn along the same edge.
 
+## Splitting by type (example: Kingy PE2)
+
+`--rules <file>.json` gives each piece a type and records how it was found, in this
+order: a tag on the plan (`--tag`); `pairs` (one element drawn as a wide and a narrow
+band side by side, counted once); `transfer` (tags carried from a reference sheet at
+the same position, e.g. Level 1 to Level 3 of the same plan); `rules` (building,
+level and width ranges taken from the schedule); otherwise "Type to confirm",
+drawn in yellow with the candidates named. Never guess a type: when the plan and the
+schedule don't settle it, it stays "to confirm". Each type gets its own colour on
+the mark-up and the key box; the hub and the Excel download show a by-type summary.
+See `projects/Kingy/output/takeoffs/PE2/rules.json`. `--full-width` measures plans
+that run into the notes column; `--max-len` raises the single-piece limit (60 m).
+Always look at the marked-up sheets for edges that stayed uncoloured.
+
 ## How the measuring works
 
 Each piece of the element is a closed filled shape. From its area A and

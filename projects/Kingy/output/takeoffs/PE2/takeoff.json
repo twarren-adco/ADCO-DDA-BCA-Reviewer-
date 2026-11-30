@@ -1,0 +1,652 @@
+{
+ "key": "PE2",
+ "name": "Precast edge extrusions by type",
+ "legend": "PRECAST",
+ "colour": "#7B3FBF",
+ "sheets": [
+  {
+   "sheet": 81,
+   "drawing": "PLA-AR-A-1301",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 01",
+   "building": "Building A",
+   "level": "Level 1",
+   "scale": 100,
+   "walls": 50,
+   "length_m": 51.3,
+   "untagged": 50,
+   "types": {
+    "Type to confirm (Building A: PU1.A, PU1.B or PU2.A, all 200 wide)": 50
+   },
+   "scale_basis": "one checked viewport at 1:100 (8/8 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/81.png",
+   "image_asset": "8fd2c405cbdca9710f4c12cdef68cdbd"
+  },
+  {
+   "sheet": 138,
+   "drawing": "PLA-AR-B-1300",
+   "title": "CONCRETE PROFILE PLANS - GROUND",
+   "building": "Building B",
+   "level": "Ground",
+   "scale": 100,
+   "walls": 4,
+   "length_m": 9.7,
+   "untagged": 4,
+   "types": {
+    "Type to confirm (Building B balcony side walls, 200 wide)": 4
+   },
+   "scale_basis": "inside the checked viewport only, 1:100 (8/9 dimensions agree)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/138.png",
+   "image_asset": "b5c999fd3bd7aed6752b63ae0a454385"
+  },
+  {
+   "sheet": 140,
+   "drawing": "PLA-AR-B-1301",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 01",
+   "building": "Building B",
+   "level": "Level 1",
+   "scale": 100,
+   "walls": 24,
+   "length_m": 102.2,
+   "untagged": 24,
+   "types": {
+    "Type to confirm (Building B balcony side walls, 200 wide)": 18,
+    "PU3.A": 6
+   },
+   "scale_basis": null,
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/140.png",
+   "image_asset": "d928788b3d5be3c2cb9a3b24e50987a4"
+  },
+  {
+   "sheet": 141,
+   "drawing": "PLA-AR-B-1302",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 02",
+   "building": "Building B",
+   "level": "Level 2",
+   "scale": 100,
+   "walls": 32,
+   "length_m": 130.1,
+   "untagged": 32,
+   "types": {
+    "PU3.A": 6,
+    "Type to confirm (Building B balcony side walls, 200 wide)": 26
+   },
+   "scale_basis": null,
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/141.png",
+   "image_asset": "416a0f5393d7666bd3bfcaa53594b61a"
+  },
+  {
+   "sheet": 142,
+   "drawing": "PLA-AR-B-1303",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 03",
+   "building": "Building B",
+   "level": "Level 3",
+   "scale": 100,
+   "walls": 22,
+   "length_m": 101.1,
+   "untagged": 21,
+   "types": {
+    "PU3.A": 3,
+    "Type to confirm (Building B balcony side walls, 200 wide)": 16,
+    "PU3.B": 3
+   },
+   "scale_basis": "one checked viewport at 1:100 (8/8 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/142.png",
+   "image_asset": "808b56e0d78fa47172d0a1b5c4f156f2"
+  },
+  {
+   "sheet": 223,
+   "drawing": "PLA-AR-C-1301",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 01",
+   "building": "Building C",
+   "level": "Level 1",
+   "scale": 100,
+   "walls": 50,
+   "length_m": 180.6,
+   "untagged": 5,
+   "types": {
+    "PU4.A": 27,
+    "PU5.A": 18,
+    "Type to confirm (Building C: PU4.A or PU5.A, both 370 wide)": 5
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/223.png",
+   "image_asset": "8fdf903985b321b7d22b3ecb3c450834"
+  },
+  {
+   "sheet": 224,
+   "drawing": "PLA-AR-C-1303",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 03",
+   "building": "Building C",
+   "level": "Level 3",
+   "scale": 100,
+   "walls": 52,
+   "length_m": 163.3,
+   "untagged": 52,
+   "types": {
+    "PU5.A": 18,
+    "Type to confirm (Building C: PU4.A or PU5.A, both 370 wide)": 4,
+    "PU4.A": 30
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/224.png",
+   "image_asset": "c5a9ff09a33185b7c08a60a98477f68e"
+  },
+  {
+   "sheet": 225,
+   "drawing": "PLA-AR-C-1304",
+   "title": "CONCRETE PROFILE PLANS - ROOF",
+   "building": "Building C",
+   "level": "Roof",
+   "scale": 100,
+   "walls": 50,
+   "length_m": 214.0,
+   "untagged": 14,
+   "types": {
+    "PU5.A": 50
+   },
+   "scale_basis": null,
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/225.png",
+   "image_asset": "1e9b4459d79e6ceec9938edad2ccbed4"
+  },
+  {
+   "sheet": 364,
+   "drawing": "PLA-AR-RAC-1352",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 01 - ZONE A",
+   "building": "RAC",
+   "level": "Level 1 Zone A",
+   "scale": 100,
+   "walls": 28,
+   "length_m": 198.3,
+   "untagged": 28,
+   "types": {
+    "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)": 13,
+    "PU9.A": 11,
+    "PU10.A": 4
+   },
+   "scale_basis": null,
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/364.png",
+   "image_asset": "b1b2f64eaafa41cb6b6cf56ad6fa9ba6"
+  },
+  {
+   "sheet": 365,
+   "drawing": "PLA-AR-RAC-1353",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 01 - ZONE B",
+   "building": "RAC",
+   "level": "Level 1 Zone B",
+   "scale": 100,
+   "walls": 9,
+   "length_m": 69.2,
+   "untagged": 9,
+   "types": {
+    "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)": 5,
+    "PU9.A": 4
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/365.png",
+   "image_asset": "0c2157e0c0678a0f109e3ec39a5f8b09"
+  },
+  {
+   "sheet": 366,
+   "drawing": "PLA-AR-RAC-1354",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 02 - ZONE A",
+   "building": "RAC",
+   "level": "Level 2 Zone A",
+   "scale": 100,
+   "walls": 21,
+   "length_m": 134.8,
+   "untagged": 21,
+   "types": {
+    "PU6.A": 19,
+    "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)": 2
+   },
+   "scale_basis": "inside the checked viewport only, 1:100 (23/25 dimensions agree)",
+   "outside_viewport": 4,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/366.png",
+   "image_asset": "8bd4672d5915f2882d066edfc242800f"
+  },
+  {
+   "sheet": 367,
+   "drawing": "PLA-AR-RAC-1355",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 02 - ZONE B",
+   "building": "RAC",
+   "level": "Level 2 Zone B",
+   "scale": 100,
+   "walls": 18,
+   "length_m": 111.2,
+   "untagged": 18,
+   "types": {
+    "PU6.A": 16,
+    "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)": 2
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/367.png",
+   "image_asset": "f32c9f051f04947dc64be1392994b1db"
+  },
+  {
+   "sheet": 368,
+   "drawing": "PLA-AR-RAC-1356",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 03 - ZONE A",
+   "building": "RAC",
+   "level": "Level 3 Zone A",
+   "scale": 100,
+   "walls": 21,
+   "length_m": 134.9,
+   "untagged": 21,
+   "types": {
+    "PU6.A": 19,
+    "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)": 2
+   },
+   "scale_basis": "inside the checked viewport only, 1:100 (23/25 dimensions agree)",
+   "outside_viewport": 4,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/368.png",
+   "image_asset": "a7fccd036452b9ed73e135b9b0d925e5"
+  },
+  {
+   "sheet": 369,
+   "drawing": "PLA-AR-RAC-1357",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 03 - ZONE B",
+   "building": "RAC",
+   "level": "Level 3 Zone B",
+   "scale": 100,
+   "walls": 18,
+   "length_m": 111.2,
+   "untagged": 18,
+   "types": {
+    "PU6.A": 16,
+    "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)": 2
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/369.png",
+   "image_asset": "b655c46b313cc5c688f6158ac0c0b388"
+  },
+  {
+   "sheet": 370,
+   "drawing": "PLA-AR-RAC-1358",
+   "title": "CONCRETE PROFILE PLANS - ROOF - ZONE A",
+   "building": "RAC",
+   "level": "Roof Zone A",
+   "scale": 100,
+   "walls": 22,
+   "length_m": 136.8,
+   "untagged": 22,
+   "types": {
+    "PU7.A": 20,
+    "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)": 2
+   },
+   "scale_basis": "inside the checked viewport only, 1:100 (22/29 dimensions agree)",
+   "outside_viewport": 5,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/370.png",
+   "image_asset": "20825c36aa6a326937304dacd884ef5a"
+  },
+  {
+   "sheet": 371,
+   "drawing": "PLA-AR-RAC-1359",
+   "title": "CONCRETE PROFILE PLANS - ROOF - ZONE B",
+   "building": "RAC",
+   "level": "Roof Zone B",
+   "scale": 100,
+   "walls": 18,
+   "length_m": 112.4,
+   "untagged": 18,
+   "types": {
+    "PU7.A": 16,
+    "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)": 2
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE2/sheets/371.png",
+   "image_asset": "91fd6ee3db693884799e6f73723e9217"
+  }
+ ],
+ "skipped": [
+  {
+   "sheet": 27,
+   "drawing": "PLA-AR-OA-1300B",
+   "why": "no legend swatch for 'PRECAST'"
+  },
+  {
+   "sheet": 80,
+   "drawing": "PLA-AR-A-1300",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 139,
+   "drawing": "PLA-AR-B-1300B",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 222,
+   "drawing": "PLA-AR-C-1300B",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 360,
+   "drawing": "PLA-AR-RAC-1350",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 361,
+   "drawing": "",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 362,
+   "drawing": "",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 363,
+   "drawing": "PLA-AR-RAC-1351",
+   "why": "no precast shown"
+  }
+ ],
+ "groups": [
+  {
+   "group": "Building A \u00b7 Level 1",
+   "type": "Type to confirm (Building A: PU1.A, PU1.B or PU2.A, all 200 wide)",
+   "length_m": 51.3,
+   "count": 50,
+   "basis": "three Building A types share the 200 width; plan does not say which"
+  },
+  {
+   "group": "Building B \u00b7 Ground",
+   "type": "Type to confirm (Building B balcony side walls, 200 wide)",
+   "length_m": 9.7,
+   "count": 4,
+   "basis": "balcony side and party walls in the precast hatch; the schedule only gives PU3.B for Level 3 balcony walls"
+  },
+  {
+   "group": "Building B \u00b7 Level 1",
+   "type": "PU3.A",
+   "length_m": 65.9,
+   "count": 6,
+   "basis": "schedule: Building B typical edge profile, 400 wide"
+  },
+  {
+   "group": "Building B \u00b7 Level 1",
+   "type": "Type to confirm (Building B balcony side walls, 200 wide)",
+   "length_m": 36.3,
+   "count": 18,
+   "basis": "balcony side and party walls in the precast hatch; the schedule only gives PU3.B for Level 3 balcony walls"
+  },
+  {
+   "group": "Building B \u00b7 Level 2",
+   "type": "PU3.A",
+   "length_m": 65.9,
+   "count": 6,
+   "basis": "schedule: Building B typical edge profile, 400 wide"
+  },
+  {
+   "group": "Building B \u00b7 Level 2",
+   "type": "Type to confirm (Building B balcony side walls, 200 wide)",
+   "length_m": 64.1,
+   "count": 26,
+   "basis": "balcony side and party walls in the precast hatch; the schedule only gives PU3.B for Level 3 balcony walls"
+  },
+  {
+   "group": "Building B \u00b7 Level 3",
+   "type": "PU3.A",
+   "length_m": 33.5,
+   "count": 3,
+   "basis": "schedule: Building B typical edge profile, 400 wide"
+  },
+  {
+   "group": "Building B \u00b7 Level 3",
+   "type": "PU3.B",
+   "length_m": 32.4,
+   "count": 3,
+   "basis": "paired bands (400 band with a 200 band alongside, as tagged PU3.B on PLA-AR-B-1303; counted once)"
+  },
+  {
+   "group": "Building B \u00b7 Level 3",
+   "type": "Type to confirm (Building B balcony side walls, 200 wide)",
+   "length_m": 35.2,
+   "count": 16,
+   "basis": "Level 3 balcony walls: probably PU3.B (schedule), but the plan does not tag them"
+  },
+  {
+   "group": "Building C \u00b7 Level 1",
+   "type": "PU4.A",
+   "length_m": 117.0,
+   "count": 27,
+   "basis": "tag on plan"
+  },
+  {
+   "group": "Building C \u00b7 Level 1",
+   "type": "PU5.A",
+   "length_m": 53.1,
+   "count": 18,
+   "basis": "tag on plan"
+  },
+  {
+   "group": "Building C \u00b7 Level 1",
+   "type": "Type to confirm (Building C: PU4.A or PU5.A, both 370 wide)",
+   "length_m": 10.5,
+   "count": 5,
+   "basis": "untagged; PU4.A and PU5.A share the width"
+  },
+  {
+   "group": "Building C \u00b7 Level 3",
+   "type": "PU4.A",
+   "length_m": 113.1,
+   "count": 30,
+   "basis": "tag on sheet 223 at the same position"
+  },
+  {
+   "group": "Building C \u00b7 Level 3",
+   "type": "PU5.A",
+   "length_m": 42.4,
+   "count": 18,
+   "basis": "tag on sheet 223 at the same position"
+  },
+  {
+   "group": "Building C \u00b7 Level 3",
+   "type": "Type to confirm (Building C: PU4.A or PU5.A, both 370 wide)",
+   "length_m": 7.8,
+   "count": 4,
+   "basis": "untagged; PU4.A and PU5.A share the width"
+  },
+  {
+   "group": "Building C \u00b7 Roof",
+   "type": "PU5.A",
+   "length_m": 214.0,
+   "count": 50,
+   "basis": "tag on plan"
+  },
+  {
+   "group": "RAC \u00b7 Level 1 Zone A",
+   "type": "PU10.A",
+   "length_m": 46.6,
+   "count": 4,
+   "basis": "schedule: RAC porte cochere edge profile, 1100 wide"
+  },
+  {
+   "group": "RAC \u00b7 Level 1 Zone A",
+   "type": "PU9.A",
+   "length_m": 72.2,
+   "count": 11,
+   "basis": "schedule: RAC typical L1 edge profile, 200 wide"
+  },
+  {
+   "group": "RAC \u00b7 Level 1 Zone A",
+   "type": "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)",
+   "length_m": 79.5,
+   "count": 13,
+   "basis": "width matches no scheduled RAC type"
+  },
+  {
+   "group": "RAC \u00b7 Level 1 Zone B",
+   "type": "PU9.A",
+   "length_m": 47.4,
+   "count": 4,
+   "basis": "schedule: RAC typical L1 edge profile, 200 wide"
+  },
+  {
+   "group": "RAC \u00b7 Level 1 Zone B",
+   "type": "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)",
+   "length_m": 21.8,
+   "count": 5,
+   "basis": "width matches no scheduled RAC type"
+  },
+  {
+   "group": "RAC \u00b7 Level 2 Zone A",
+   "type": "PU6.A",
+   "length_m": 132.1,
+   "count": 19,
+   "basis": "schedule: RAC typical L2-3 edge profile, 200 wide"
+  },
+  {
+   "group": "RAC \u00b7 Level 2 Zone A",
+   "type": "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)",
+   "length_m": 2.8,
+   "count": 2,
+   "basis": "width matches no scheduled RAC type"
+  },
+  {
+   "group": "RAC \u00b7 Level 2 Zone B",
+   "type": "PU6.A",
+   "length_m": 108.4,
+   "count": 16,
+   "basis": "schedule: RAC typical L2-3 edge profile, 200 wide"
+  },
+  {
+   "group": "RAC \u00b7 Level 2 Zone B",
+   "type": "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)",
+   "length_m": 2.8,
+   "count": 2,
+   "basis": "width matches no scheduled RAC type"
+  },
+  {
+   "group": "RAC \u00b7 Level 3 Zone A",
+   "type": "PU6.A",
+   "length_m": 132.1,
+   "count": 19,
+   "basis": "schedule: RAC typical L2-3 edge profile, 200 wide"
+  },
+  {
+   "group": "RAC \u00b7 Level 3 Zone A",
+   "type": "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)",
+   "length_m": 2.8,
+   "count": 2,
+   "basis": "width matches no scheduled RAC type"
+  },
+  {
+   "group": "RAC \u00b7 Level 3 Zone B",
+   "type": "PU6.A",
+   "length_m": 108.4,
+   "count": 16,
+   "basis": "schedule: RAC typical L2-3 edge profile, 200 wide"
+  },
+  {
+   "group": "RAC \u00b7 Level 3 Zone B",
+   "type": "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)",
+   "length_m": 2.8,
+   "count": 2,
+   "basis": "width matches no scheduled RAC type"
+  },
+  {
+   "group": "RAC \u00b7 Roof Zone A",
+   "type": "PU7.A",
+   "length_m": 134.1,
+   "count": 20,
+   "basis": "schedule: RAC roof edge profile, 200 wide"
+  },
+  {
+   "group": "RAC \u00b7 Roof Zone A",
+   "type": "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)",
+   "length_m": 2.8,
+   "count": 2,
+   "basis": "width matches no scheduled RAC type"
+  },
+  {
+   "group": "RAC \u00b7 Roof Zone B",
+   "type": "PU7.A",
+   "length_m": 109.7,
+   "count": 16,
+   "basis": "schedule: RAC roof edge profile, 200 wide"
+  },
+  {
+   "group": "RAC \u00b7 Roof Zone B",
+   "type": "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)",
+   "length_m": 2.8,
+   "count": 2,
+   "basis": "width matches no scheduled RAC type"
+  }
+ ],
+ "type_colours": {
+  "PU3.A": "#0F8A5F",
+  "PU3.B": "#D9480F",
+  "PU4.A": "#1C7ED6",
+  "PU5.A": "#C2255C",
+  "PU9.A": "#364FC7",
+  "PU10.A": "#A61E4D",
+  "PU6.A": "#2B8A3E",
+  "PU7.A": "#E67700"
+ },
+ "by_type": [
+  {
+   "type": "PU3.A",
+   "length_m": 165.3
+  },
+  {
+   "type": "PU3.B",
+   "length_m": 32.4
+  },
+  {
+   "type": "PU4.A",
+   "length_m": 230.1
+  },
+  {
+   "type": "PU5.A",
+   "length_m": 309.5
+  },
+  {
+   "type": "PU6.A",
+   "length_m": 481.0
+  },
+  {
+   "type": "PU7.A",
+   "length_m": 243.8
+  },
+  {
+   "type": "PU9.A",
+   "length_m": 119.6
+  },
+  {
+   "type": "PU10.A",
+   "length_m": 46.6
+  },
+  {
+   "type": "Type to confirm (Building A: PU1.A, PU1.B or PU2.A, all 200 wide)",
+   "length_m": 51.3
+  },
+  {
+   "type": "Type to confirm (Building B balcony side walls, 200 wide)",
+   "length_m": 145.3
+  },
+  {
+   "type": "Type to confirm (Building C: PU4.A or PU5.A, both 370 wide)",
+   "length_m": 18.3
+  },
+  {
+   "type": "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)",
+   "length_m": 118.1
+  }
+ ],
+ "total_length_m": 1961.1,
+ "notes": "Precast edge extrusions split by type (schedule PLA-AR-OA-0008/0009, PU1.A to PU10.A), measured along each slab edge on the concrete profile plans at 1:100 (overall sheets left out). Each length says how its type was found: a tag on the plan; Building B's paired 400 + 200 bands (PU3.B, counted once); Building C Level 3 from the Level 1 tags at the same position; a schedule rule by building, level and width; otherwise Type to confirm (yellow). Compared with PE1, this adds the RAC porte cochere edge (PU10.A, 46.6 m), the east end of Building C on all three sheets (about 119 m, previously cut off by the notes-column margin) and the 66 m Building C roof edge (previously over the length limit), and counts Building B's paired bands once (31.8 m was double-counted). RAC Zone A Levels 2, 3 and Roof: about 21.4 m per sheet lies outside the checked area and is not counted. No concrete profile sheet for Building A Roof, Building B Roof or Building C Level 2: not measured. Lengths only; no rates. Estimates to check before use.",
+ "pdf": "projects/Kingy/output/takeoffs/PE2/Kingy-PE2-marked-up.pdf",
+ "pdf_asset": "8ddfc430a14dd0cd198afb0c6fdcf1d5"
+}

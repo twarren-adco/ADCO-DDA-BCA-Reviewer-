@@ -1,0 +1,148 @@
+{
+ "confirm_label": "Type to confirm",
+ "colours": {
+  "PU1.A": "#7B3FBF",
+  "PU2.A": "#9C36B5",
+  "PU3.A": "#0F8A5F",
+  "PU3.B": "#D9480F",
+  "PU4.A": "#1C7ED6",
+  "PU5.A": "#C2255C",
+  "PU6.A": "#2B8A3E",
+  "PU7.A": "#E67700",
+  "PU8.A": "#0B7285",
+  "PU9.A": "#364FC7",
+  "PU10.A": "#A61E4D"
+ },
+ "pairs": [
+  {
+   "building": "Building B",
+   "wide": [
+    360,
+    420
+   ],
+   "narrow": [
+    170,
+    230
+   ],
+   "type": "PU3.B",
+   "gap_pt": 12,
+   "len_tol": 0.1,
+   "note": "400 band with a 200 band alongside, as tagged PU3.B on PLA-AR-B-1303; counted once"
+  }
+ ],
+ "transfer": [
+  {
+   "from": 223,
+   "to": [
+    224
+   ],
+   "tol_pt": 6
+  }
+ ],
+ "rules": [
+  {
+   "building": "Building B",
+   "level": "Level 3",
+   "width": [
+    160,
+    230
+   ],
+   "type": "Type to confirm (Building B balcony side walls, 200 wide)",
+   "basis": "Level 3 balcony walls: probably PU3.B (schedule), but the plan does not tag them"
+  },
+  {
+   "building": "Building B",
+   "width": [
+    360,
+    420
+   ],
+   "type": "PU3.A",
+   "basis": "schedule: Building B typical edge profile, 400 wide"
+  },
+  {
+   "building": "Building C",
+   "level": "Roof",
+   "width": [
+    300,
+    400
+   ],
+   "type": "PU5.A",
+   "basis": "schedule: Building C roof edge, 370 wide"
+  },
+  {
+   "building": "RAC",
+   "width": [
+    950,
+    1200
+   ],
+   "type": "PU10.A",
+   "basis": "schedule: RAC porte cochere edge profile, 1100 wide"
+  },
+  {
+   "building": "RAC",
+   "level": "Level 1",
+   "width": [
+    160,
+    230
+   ],
+   "type": "PU9.A",
+   "basis": "schedule: RAC typical L1 edge profile, 200 wide"
+  },
+  {
+   "building": "RAC",
+   "level": "Level [23]",
+   "width": [
+    160,
+    230
+   ],
+   "type": "PU6.A",
+   "basis": "schedule: RAC typical L2-3 edge profile, 200 wide"
+  },
+  {
+   "building": "RAC",
+   "level": "Roof",
+   "width": [
+    160,
+    230
+   ],
+   "type": "PU7.A",
+   "basis": "schedule: RAC roof edge profile, 200 wide"
+  },
+  {
+   "building": "RAC",
+   "width": [
+    240,
+    300
+   ],
+   "type": "Type to confirm (RAC 270-280 wide; nearest scheduled PU8.A awning, 350)",
+   "basis": "width matches no scheduled RAC type"
+  },
+  {
+   "building": "Building A",
+   "width": [
+    160,
+    230
+   ],
+   "type": "Type to confirm (Building A: PU1.A, PU1.B or PU2.A, all 200 wide)",
+   "basis": "three Building A types share the 200 width; plan does not say which"
+  },
+  {
+   "building": "Building B",
+   "width": [
+    160,
+    230
+   ],
+   "type": "Type to confirm (Building B balcony side walls, 200 wide)",
+   "basis": "balcony side and party walls in the precast hatch; the schedule only gives PU3.B for Level 3 balcony walls"
+  },
+  {
+   "building": "Building C",
+   "width": [
+    280,
+    400
+   ],
+   "type": "Type to confirm (Building C: PU4.A or PU5.A, both 370 wide)",
+   "basis": "untagged; PU4.A and PU5.A share the width"
+  }
+ ]
+}

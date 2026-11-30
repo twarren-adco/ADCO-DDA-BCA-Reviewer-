@@ -432,6 +432,10 @@ body { background: var(--ground) }
 
 .facts-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
 #af-reps { display: flex; flex-wrap: wrap; gap: 8px 18px }
+
+.tsw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.15) }
+tr.tot td { font-weight: 700 }
+.subh { margin: 4px 0 0; font: 700 13px var(--sans); color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em }
 </style>
 
 <div class="app">
@@ -1896,10 +1900,23 @@ function renderTakeoffs() {
     const body = el("div", "tobody");
     body.hidden = !cardOpen.has("to:" + (t.key || t.id));
     if (t.notes) body.append(el("p", "lede", t.notes));
+    if ((t.by_type || []).length) {
+      const wrap = el("div", "tablewrap"), tb = el("table", "t");
+      tb.innerHTML = "<thead><tr><th>Type</th><th class='num'>Length (m)</th></tr></thead>";
+      const tbody = el("tbody");
+      for (const x of t.by_type) {
+        const tr = el("tr"), td = el("td"), sw = el("span", "tsw");
+        const col = (t.type_colours || {})[x.type] || (/^Type to confirm/.test(x.type) ? "#F2B705" : "#888888");
+        if (/^#[0-9a-f]{6}$/i.test(col)) sw.style.background = col;
+        td.append(sw, document.createTextNode(x.type)); tr.append(td, el("td", "num", fmt(x.length_m))); tbody.append(tr);
+      }
+      const tr = el("tr", "tot"); tr.append(el("td", null, "Total"), el("td", "num", fmt(t.total_length_m))); tbody.append(tr);
+      tb.append(tbody); wrap.append(tb); body.append(el("h5", "subh", "By type"), wrap, el("h5", "subh", "By building, level and type"));
+    }
     if ((t.groups || []).length) {
       const wrap = el("div", "tablewrap"), tb = el("table", "t");
       const hasA = t.groups.some((g) => g.area_m2 != null);
-      tb.innerHTML = "<thead><tr><th>Building / level</th><th>Type</th><th class='num'>Length (m)</th>" + (hasA ? "<th class='num'>Area (m²)</th>" : "") + "<th class='num'>Walls</th></tr></thead>";
+      tb.innerHTML = "<thead><tr><th>Building / level</th><th>Type</th><th class='num'>Length (m)</th>" + (hasA ? "<th class='num'>Area (m²)</th>" : "") + "<th class='num'>Pieces</th></tr></thead>";
       const tbody = el("tbody");
       for (const g of t.groups) {
         const tr = el("tr");
@@ -1929,13 +1946,29 @@ async function downloadTakeoff(t, btn) {
   try {
     const p = projects[current] || {}, wb = new ExcelJS.Workbook(); wb.creator = "ADCO Drawing Tools";
     const lb = logoBase64(); const logoId = lb ? wb.addImage({ base64: lb, extension: "png" }) : null;
+    if ((t.by_type || []).length) {
+      const bt = wb.addWorksheet("By type", { views: [{ showGridLines: false }], pageSetup: { paperSize: 9, orientation: "portrait", fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
+      [3, 6, 62, 16].forEach((w, j) => bt.getColumn(j + 1).width = w);
+      bandSheet(bt, `Take-off by type: ${t.name || t.id}`, `${p.projectName || current} · key ${t.key || ""} · ${new Date().toLocaleDateString("en-AU")}`, 4, wb, logoId);
+      headerRow(bt, 5, ["", "", "Type", "Length (m)"]); bt.getCell(5, 1).fill = solid(XL.white); bt.getCell(5, 1).border = {};
+      let rr = 6;
+      for (const x of t.by_type) {
+        const col = (t.type_colours || {})[x.type] || (/^Type to confirm/.test(x.type) ? "#F2B705" : null);
+        const sw = bt.getCell(rr, 2); sw.border = XB; if (col) sw.fill = solid("FF" + col.replace("#", "").toUpperCase());
+        [x.type, x.length_m].forEach((v, j) => { const c = bt.getCell(rr, j + 3); c.value = v; c.border = XB; c.font = XF(); if (j === 1) c.numFmt = "#,##0.0"; });
+        rr++;
+      }
+      bt.getCell(rr, 3).value = "Total"; bt.getCell(rr, 3).font = XF({ bold: true });
+      bt.getCell(rr, 4).value = t.total_length_m; bt.getCell(rr, 4).numFmt = "#,##0.0"; bt.getCell(rr, 4).font = XF({ bold: true });
+    }
     const ws = wb.addWorksheet("Quantities", { views: [{ showGridLines: false, state: "frozen", ySplit: 5 }], pageSetup: { paperSize: 9, orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
-    [3, 34, 16, 16, 16, 10].forEach((w, j) => ws.getColumn(j + 1).width = w);
+    const hasBasis = (t.groups || []).some((g) => g.basis);
+    [3, 30, hasBasis ? 44 : 16, 14, 12, 10, 50].forEach((w, j) => ws.getColumn(j + 1).width = w);
     bandSheet(ws, `Take-off: ${t.name || t.id}`, `${p.projectName || current} · key ${t.key || ""} · ${new Date().toLocaleDateString("en-AU")}`, 6, wb, logoId);
-    headerRow(ws, 5, ["", "Building / level", "Type", "Length (m)", "Area (m²)", "Walls"]); ws.getCell(5, 1).fill = solid(XL.white); ws.getCell(5, 1).border = {};
+    headerRow(ws, 5, ["", "Building / level", "Type", "Length (m)", "Area (m²)", "Pieces", ...(hasBasis ? ["How the type was found"] : [])]); ws.getCell(5, 1).fill = solid(XL.white); ws.getCell(5, 1).border = {};
     let r = 6;
     for (const g of t.groups || []) {
-      [g.group, g.type || "", g.length_m, g.area_m2 ?? "", g.count ?? ""].forEach((v, j) => { const c = ws.getCell(r, j + 2); c.value = v; c.border = XB; c.font = XF(); if (j >= 2) c.numFmt = j === 2 ? "#,##0.0" : "#,##0"; });
+      [g.group, g.type || "", g.length_m, g.area_m2 ?? "", g.count ?? "", ...(hasBasis ? [g.basis || ""] : [])].forEach((v, j) => { const c = ws.getCell(r, j + 2); c.value = v; c.border = XB; c.font = XF(); if (j >= 2 && j <= 4) c.numFmt = j === 2 ? "#,##0.0" : "#,##0"; if (j === 5 || j === 1) c.alignment = { wrapText: true, vertical: "top" }; });
       r++;
     }
     ws.getCell(r, 2).value = "Total"; ws.getCell(r, 2).font = XF({ bold: true });
@@ -1947,7 +1980,7 @@ async function downloadTakeoff(t, btn) {
     const sh = wb.addWorksheet("Sheets", { views: [{ showGridLines: false }] });
     [3, 10, 22, 50, 14, 10].forEach((w, j) => sh.getColumn(j + 1).width = w);
     bandSheet(sh, "Sheets measured", `${(t.sheets || []).length} sheets`, 6, wb, logoId);
-    headerRow(sh, 5, ["", "Sheet", "Drawing", "Title", "Length (m)", "Walls"]); sh.getCell(5, 1).fill = solid(XL.white); sh.getCell(5, 1).border = {};
+    headerRow(sh, 5, ["", "Sheet", "Drawing", "Title", "Length (m)", "Pieces"]); sh.getCell(5, 1).fill = solid(XL.white); sh.getCell(5, 1).border = {};
     (t.sheets || []).forEach((x, i) => [x.sheet, x.drawing, x.title, x.length_m, x.walls].forEach((v, j) => { const c = sh.getCell(6 + i, j + 2); c.value = v ?? ""; c.border = XB; c.font = XF(); if (j === 3) c.numFmt = "#,##0.0"; }));
     const buf = await wb.xlsx.writeBuffer();
     const name = `${current}-takeoff-${(t.key || t.id).replace(/[^A-Za-z0-9-]+/g, "")}-${new Date().toISOString().slice(0, 10)}.xlsx`;
