@@ -387,6 +387,19 @@ body { background: var(--ground) }
 .pk-whole input { width: 16px; height: 16px; accent-color: var(--adco) }
 .pk-group .pk-row { padding-left: 34px }
 .pk-list { max-height: 380px }
+
+.reps { display: grid; gap: 8px }
+.rep { border: 1.5px solid var(--line); border-radius: 10px; background: var(--field); padding: 10px 14px; display: grid; gap: 8px }
+.rep.done { border-color: var(--ok) }
+.rep-h { display: flex; align-items: baseline; gap: 10px }
+.rep-h b { font: 700 14px var(--sans) }
+.rep-st { font: 700 12px var(--sans); color: var(--warn) }
+.rep.done .rep-st { color: var(--ok) }
+.rep-o { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px }
+.rep-c { display: flex; align-items: center; gap: 7px; font: 400 13.5px var(--sans); color: var(--ink); cursor: pointer }
+.rep-c input { width: 17px; height: 17px; accent-color: var(--adco); margin: 0 }
+.rep-none { color: var(--ink-2) }
+.hint.warn { color: var(--warn); font-weight: 700 }
 </style>
 
 <div class="app">
@@ -502,7 +515,10 @@ body { background: var(--ground) }
         <h3>Run the compliance review</h3>
         <p class="lede">This starts a Claude Code session for <b id="run-job"></b>. It restores the drawings stored here, reads the project facts, checks the scale of every sheet, reviews the drawings against the checklist, and publishes the issues to the Issues tab, where you can download the Excel register. A full pack takes a while; you can close this page and come back.</p>
         <ul class="checks" id="run-checks"></ul>
-        <div class="f"><span class="lab">Drawings to review</span>
+        <div class="f"><span class="lab">Step 1 · Reports to read first</span>
+          <div class="reps" id="run-reps"></div>
+          <span class="hint" id="run-reps-hint">Claude reads these before any drawing, so a departure a report already covers with a Performance Solution isn't flagged as non-compliant. For each report, tick the stored copy, upload it, or tick "None for this job".</span></div>
+        <div class="f"><span class="lab">Step 2 · Drawings to review</span>
           <div class="picker" id="run-pick"></div>
           <span class="hint">Leave empty to review the whole pack, or pick a file or sheets, e.g. the GA plans and wet areas first.</span></div>
         <div class="row">
@@ -1072,6 +1088,7 @@ async function storeStaged() {
     state.busy = false;
     paintStage();
     await loadIndex().catch(() => {});
+    if (repFor && repFor.job === state.job && reportFiles().some((p) => !repFor.known.has(p))) { showTab("issues", true); $("runbox").scrollIntoView({ behavior: "smooth", block: "start" }); }
     await refreshUsage();
     paintControls();
   }
@@ -1547,7 +1564,6 @@ function runChecks() {
   return [
     [!miss.length, miss.length ? "Project facts still need: " + miss.map((k) => LABEL[k]).join(", ") : "Project facts complete"],
     [drawings > 0, drawings ? `${drawings} drawing file(s) stored` : "No drawings stored yet. Upload the sheets that need measuring on the Drawings tab."],
-    [true, files.some((f) => f.path.startsWith("reports/")) ? "Consultant reports stored (used for comparison)" : "No consultant reports (optional)"],
   ];
 }
 $("goto-drawings").addEventListener("click", () => { showTab("drawings", true); $("tab-drawings").scrollIntoView({ behavior: "smooth", block: "start" }); });
@@ -1556,12 +1572,76 @@ function prepRun() {   // the review panel sits on the Compliance tab; refresh i
   if (!current) return;
   $("run-job").textContent = current;
   if (runJob !== current) { runJob = current; $("run-status").textContent = ""; $("run-status").className = "dz-status"; $("run-fallback").hidden = true; $("run-go").textContent = "Start review"; }
+  paintReps();
   if ($("run-go").textContent === "Started") return;
-  $("run-prompt").textContent = reviewPrompt(current);
+  $("run-prompt").textContent = fullPrompt(current);
   const ul = $("run-checks"); ul.textContent = "";
   const checks = runChecks();
   for (const [ok, t] of checks) { const li = el("li", ok ? "" : "no", t); ul.append(li); }
-  $("run-go").disabled = !checks[0][0] || !checks[1][0];
+  runReady = checks[0][0] && checks[1][0];
+  updRunGo();
+}
+// ---- consultant reports read before the review ----
+const REP_TYPES = [["fer", "Fire Engineering Report"], ["bca", "BCA report"], ["dda", "DDA / access report"]];
+const repSel = {};
+let repFor = null, runReady = false;
+const repState = () => (repSel[current] ||= { fer: new Set(), bca: new Set(), dda: new Set() });
+const reportFiles = () => ((state.index && state.index.files) || []).filter((f) => f.path.startsWith("reports/")).map((f) => f.path);
+const repsMissing = () => REP_TYPES.filter(([k]) => !repState()[k].size).map(([, n]) => n);
+function describeReps() {
+  return REP_TYPES.map(([k, n]) => { const s = repState()[k]; return s.has("none") ? `${n}: none for this job` : `${n}: ${[...s].map((p) => `"${p}"`).join(", ")}`; }).join("; ");
+}
+function fullPrompt(job) {
+  return reviewPrompt(job) +
+    ` Before looking at any drawing, read these consultant reports in full: ${describeReps()}. Follow CLAUDE.md "Consultant reports first": list each report's Performance Solutions with what it assessed and the conditions it relies on, quoted with page; do not record a departure as Non-compliant where a report covers it within what it assessed, and check instead that its conditions are shown on the drawings.` +
+    (pickers[2].empty() ? "" : ` Review only these drawings: ${pickers[2].describe()}.`);
+}
+function updRunGo() {
+  if ($("run-go").textContent === "Started") return;
+  const miss = repsMissing();
+  $("run-go").disabled = !runReady || miss.length > 0;
+  const h = $("run-reps-hint");
+  h.classList.toggle("warn", miss.length > 0);
+  if (miss.length) h.textContent = `Still to answer: ${miss.join(", ")}. Tick the stored copy, upload it, or tick "None for this job".`;
+  else h.textContent = "All three answered. Claude reads the ticked reports before any drawing.";
+  $("run-prompt").textContent = fullPrompt(current);
+}
+function paintReps() {
+  const box = $("run-reps"); if (!box || !current) return;
+  box.textContent = "";
+  const sel = repState(), files = reportFiles();
+  if (repFor && repFor.job === current) {   // a report just uploaded for one type: tick it there
+    const fresh = files.filter((p) => !repFor.known.has(p));
+    if (fresh.length) { const s = sel[repFor.type]; s.delete("none"); fresh.forEach((p) => s.add(p)); repFor = null; }
+  }
+  for (const [k, name] of REP_TYPES) {
+    const s = sel[k];
+    const row = el("div", "rep" + (s.size ? " done" : ""));
+    const head = el("div", "rep-h");
+    head.append(el("b", null, name), el("span", "rep-st", s.has("none") ? "None for this job" : s.size ? "Selected" : "Not answered yet"));
+    const opts = el("div", "rep-o");
+    for (const p of files) {
+      const lab = el("label", "rep-c"); const cb = el("input"); cb.type = "checkbox"; cb.checked = s.has(p);
+      cb.onchange = () => { if (cb.checked) { s.add(p); s.delete("none"); } else s.delete(p); paintReps(); };
+      lab.append(cb, el("span", null, p.replace(/^reports\//, ""))); opts.append(lab);
+    }
+    const none = el("label", "rep-c rep-none"); const nb = el("input"); nb.type = "checkbox"; nb.checked = s.has("none");
+    nb.onchange = () => { s.clear(); if (nb.checked) s.add("none"); paintReps(); };
+    none.append(nb, el("span", null, "None for this job"));
+    const up = el("button", "btn btn-line btn-sm", "Upload"); up.type = "button";
+    up.onclick = () => uploadReport(k, name);
+    opts.append(none, up);
+    row.append(head, opts); box.append(row);
+  }
+  updRunGo();
+}
+function uploadReport(type, name) {
+  repFor = { job: current, type, known: new Set(reportFiles()) };
+  showTab("drawings", true);
+  $("destReports").checked = true;
+  $("tab-drawings").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (canUpload()) { setStatus(`Choose the ${name}. Once it's stored you'll go back to Compliance with it ticked.`); $("fileInput").click(); }
+  else setStatus(`Tick the information check above, then drop the ${name} here (Consultant reports is selected). Once it's stored you'll go back to Compliance with it ticked.`);
 }
 $("run-copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("run-prompt").textContent); $("run-copy").textContent = "Copied"; setTimeout(() => $("run-copy").textContent = "Copy", 1600); }
@@ -1569,7 +1649,8 @@ $("run-copy").addEventListener("click", async () => {
 });
 $("run-go").addEventListener("click", async () => {
   const st = $("run-status"), go = $("run-go"), job = current;
-  const fail = (msg) => { st.textContent = msg; st.className = "dz-status err"; $("run-prompt").textContent = reviewPrompt(job) + (pickers[2].empty() ? "" : ` Review only these drawings: ${pickers[2].describe()}.`); $("run-fallback").hidden = false; go.disabled = false; };
+  const fail = (msg) => { st.textContent = msg; st.className = "dz-status err"; $("run-prompt").textContent = fullPrompt(job); $("run-fallback").hidden = false; go.disabled = false; };
+  if (repsMissing().length) { st.className = "dz-status err"; st.textContent = "Answer the reports step first: " + repsMissing().join(", ") + "."; return; }
   go.disabled = true; st.className = "dz-status"; st.textContent = "Connecting to Claude Code…";
   const mcp = window.claude?.use ? await window.claude.use("mcp") : null;
   if (!mcp) return fail("Starting a review from this page isn't available here (it needs the Claude Code connector, in claude.ai, signed in).");
@@ -1579,7 +1660,7 @@ $("run-go").addEventListener("click", async () => {
     if (srv && !srv.tools.some((t) => t.name === "create_session")) return fail("Your Claude Code connector doesn't allow starting sessions from a page.");
     st.textContent = "Starting the review session…";
     const res = await mcp.callTool(REVIEW.server, "create_session", {
-      title: `Compliance review: ${job}`, prompt: reviewPrompt(job) + (pickers[2].empty() ? "" : ` Review only these drawings: ${pickers[2].describe()}.`),
+      title: `Compliance review: ${job}`, prompt: fullPrompt(job),
       source_url: REVIEW.repo, source_revision: REVIEW.branch, environment_id: REVIEW.environment,
       tags: ["adco-precheck", "job:" + job],
     });

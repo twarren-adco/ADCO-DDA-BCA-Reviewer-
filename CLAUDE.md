@@ -277,11 +277,47 @@ get your bearings, then zoom with `--region` at 150 to 200 dpi and a finer grid.
 Read the grid labels to get coordinates for `segments`, `calibrate --region` or
 `measure`. Keep renders in `output/renders/` and don't commit them unless asked.
 
+## Consultant reports first
+
+Before any drawing is reviewed, the hub's Compliance tab makes the user answer
+for each of the Fire Engineering Report, BCA report and DDA / access report:
+a stored report (under `reports/`), or "none for this job". The request names
+them. A departure from DTS that a report has already addressed as a
+Performance Solution must not be flagged as non-compliant just because the
+drawings, read on their own, depart from DTS.
+
+1. **Read every named report in full** (restored from the hub) before opening
+   a drawing. Write `output/performance-solutions.json`: one entry per
+   Performance Solution with `ref`, `report` (file, revision, page), `clauses`
+   (DTS clauses departed from), `where` (building, level, element),
+   `assessed` (the extent the report assessed, verbatim, e.g. "46 m to the
+   nearest exit"), `conditions` (each measure it relies on, verbatim with
+   page) and `based_on` (the drawings and revision the report assessed).
+   Report requirements that are not Performance Solutions (e.g. a BCA
+   report's design conditions) go in the same file with `ref: "REQ-n"`.
+2. **During the review**, before recording any departure from DTS, check
+   that file:
+
+| The drawing shows | Record as |
+|---|---|
+| A departure covered by a Performance Solution, within what was assessed | Not an issue. Note the sheet against that solution in `review-summary.md` |
+| Covered, but beyond what was assessed (e.g. 750 clear where 800 was assessed) | `Non-compliant`, quoting the report and page; `ps_ref` set |
+| A condition the solution relies on is missing from the drawings | `Not shown on drawings`; `ps_ref` set |
+| The report assessed superseded drawings, or contradicts itself | `Unable to verify` |
+| A departure with no Performance Solution | `Non-compliant`, or `Performance Solution required` if one appears intended |
+
+3. "None for this job" for the FER means fire and egress departures are
+   recorded as `Performance Solution required` ("no FER provided"), never
+   `Non-compliant`, unless the departure is plainly a drafting error.
+4. Quote reports verbatim with file name and page, as for standards. A
+   report is evidence of what the designers intend, not of compliance: the
+   pre-check still only says whether the drawings match it.
+
 ## Review procedure
 
 When the user says something like "run the review on <job>" or "sheets X to Y":
 
-1. **Intake.** Do the session-start steps above. Read `projects/<job>/project.md`. If building class, NCC edition,
+1. **Intake.** Do the session-start steps above. Read `projects/<job>/project.md`, then read the consultant reports named in the request ("Consultant reports first") before any drawing. If building class, NCC edition,
    or EFSG applicability is missing, ask before going further. Run
    `standards.py list` and confirm the library covers what's needed. Index it if
    it hasn't been indexed.
