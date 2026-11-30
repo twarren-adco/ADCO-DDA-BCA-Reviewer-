@@ -299,7 +299,7 @@ body { background: var(--ground) }
 .pagehead .sub { color: var(--ink-2); font-size: 14px }
 .panel { background: transparent; padding: 0 }
 .panel.flush, #tab-drawings, #tab-markup, #tab-mk { display: grid; gap: 18px }
-#tab-facts form { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+#facts-sec form { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
 .block { background: var(--paper) }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
 @media (max-width: 1180px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
@@ -401,16 +401,9 @@ body { background: var(--ground) }
 .rep-none { color: var(--ink-2) }
 .hint.warn { color: var(--warn); font-weight: 700 }
 
-.facts-dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 18px }
-.facts-dl .ovf { min-width: 0 }
-.facts-dl dt { font: 700 11.5px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 3px }
-.facts-dl dd { margin: 0; font: 400 14px/1.4 var(--sans); color: var(--ink); overflow-wrap: anywhere }
-.facts-dl .ovf.none dd { color: var(--ink-2); font-style: italic }
-#ov-fa-long { display: grid; gap: 6px }
-.fact-long { border-top: 1px solid var(--line); padding-top: 8px }
-.fact-long summary { cursor: pointer; font: 700 13.5px var(--sans); color: var(--ink) }
-.fact-long p { margin: 6px 0 0; font: 400 14px/1.55 var(--sans); color: var(--ink); white-space: pre-wrap; max-width: 90ch }
-@media (max-width: 900px) { .facts-dl { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+
+.facts-sec { display: grid; gap: 12px; scroll-margin-top: 16px }
+.facts-h { margin: 6px 0 0; font: 700 20px/1.2 var(--narrow) }
 </style>
 
 <div class="app">
@@ -433,7 +426,6 @@ body { background: var(--ground) }
       <button class="navbtn" role="tab" id="t-issues" aria-controls="tab-issues" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg><span>Compliance</span> <span class="count" id="t-issues-count" hidden>0</span></button>
       <button class="navbtn" role="tab" id="t-markup" aria-controls="tab-markup" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span>Measure</span> <span class="count" id="t-markup-count" hidden>0</span></button>
       <button class="navbtn" role="tab" id="t-mk" aria-controls="tab-mk" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l3-1 12-12-2-2L4 18z"/><path d="M14 6l4 4"/></svg><span>Mark-up</span> <span class="count" id="t-mk-count" hidden>0</span></button>
-      <button class="navbtn" role="tab" id="t-facts" aria-controls="tab-facts" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Project facts</span></button>
     </div>
     <p class="sidenote">A pre-check, not a certification. Public and internal information only: use a job code if a client name is sensitive, and never enter contract values or prices.</p>
   </nav>
@@ -463,11 +455,97 @@ body { background: var(--ground) }
           <div class="big teal" id="ov-mk-big">–</div><p class="muted" id="ov-mk-text">Site compounds, fencing and other mark-ups on the drawings.</p>
           <button class="linkbtn" id="goto-mk" type="button">Open mark-ups</button></section>
       </div>
-      <section class="card wide" id="ov-facts"><div class="card-top"><h2>Project facts</h2><span class="pill idle" id="ov-fa-pill">Not saved</span></div>
-        <dl class="facts-dl" id="ov-fa-list"></dl>
-        <div id="ov-fa-long"></div>
-        <button class="linkbtn" id="goto-facts" type="button">Edit project facts</button></section>
       <section class="card wide"><h2>Progress</h2><ol class="pipe" id="pipe" aria-label="Review progress"></ol></section>
+      <div class="facts-sec" id="facts-sec">
+      <h2 class="facts-h">Project facts</h2>
+    <form id="facts" autocomplete="off" novalidate>
+      <fieldset>
+        <legend><div class="sec-label"><h3>Project</h3><p>Who and where. The job code is the key Claude and the Drop Zone use.</p></div></legend>
+        <div class="grid">
+          <div class="f"><label class="req" for="jobCode">Job code</label>
+            <input type="text" id="jobCode" name="jobCode" placeholder="e.g. Kingy" maxlength="40" required>
+            <span class="hint">Letters, numbers and dashes. Same code as the Drop Zone job.</span></div>
+          <div class="f"><label for="projectName">Project name</label>
+            <input type="text" id="projectName" name="projectName" placeholder="e.g. Uniting Kingscliff"></div>
+          <div class="f wide"><label for="description">Project description</label>
+            <input type="text" id="description" name="description" placeholder="e.g. Residential aged care and independent living units over basement car park, 4 buildings"></div>
+          <div class="f"><label for="location">Location</label>
+            <input type="text" id="location" name="location" placeholder="Suburb or site address"></div>
+          <div class="f"><label for="state">State or territory</label>
+            <select id="state" name="state"><option value="">Select</option>
+              <option>NSW</option><option>VIC</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select>
+            <span class="hint">Sets which state variations apply.</span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><div class="sec-label"><h3>Building</h3><p>Classification drives which DTS provisions apply. Select every class in the works.</p></div></legend>
+        <div class="grid">
+          <div class="f wide"><span class="lab req" id="cls-l">Building class(es)</span>
+            <div class="chips" role="group" aria-labelledby="cls-l" id="classes"></div>
+            <span class="class-key">1a/1b houses · 2 apartments · 3 hotels, boarding, residential care · 5 office · 6 retail · 7a car park · 7b storage · 8 factory · 9a health care · 9b assembly, schools · 9c residential aged care · 10 non-habitable</span></div>
+          <div class="f"><label for="storeys">Rise in storeys</label>
+            <input type="number" id="storeys" name="storeys" min="1" max="99" placeholder="e.g. 4"></div>
+          <div class="f"><label for="effHeight">Effective height (m)</label>
+            <input type="number" id="effHeight" name="effHeight" min="0" step="0.1" placeholder="e.g. 13.2"></div>
+          <div class="f"><label for="construction">Type of construction</label>
+            <select id="construction" name="construction"><option value="">Select</option><option>Type A</option><option>Type B</option><option>Type C</option><option>Mixed</option></select></div>
+          <div class="f"><label for="works">Nature of works</label>
+            <select id="works" name="works"><option value="">Select</option><option>New building</option><option>Alterations and additions</option><option>Fit-out</option><option>Change of use</option></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><div class="sec-label"><h3>Approval and code</h3><p>The NCC edition comes from the approval or lodgement date. Claude stops if the library holds a different edition.</p></div></legend>
+        <div class="grid">
+          <div class="f"><label class="req" for="ncc">NCC edition</label>
+            <select id="ncc" name="ncc" required><option value="">Select</option>
+              <option>NCC 2019 Amendment 1</option><option>NCC 2022</option><option>NCC 2022 Amendment 1</option><option>NCC 2022 Amendment 2</option><option>NCC 2025</option><option>Other (see notes)</option></select></div>
+          <div class="f"><label for="pathway">Approval pathway</label>
+            <select id="pathway" name="pathway"><option value="">Select</option>
+              <option>DA / CC</option><option>CDC</option><option>REF (Part 5)</option><option>SSD / SSI</option><option>Crown</option><option>Building permit</option><option>Other</option></select></div>
+          <div class="f"><label for="approvalDate">Approval or lodgement date</label>
+            <input type="date" id="approvalDate" name="approvalDate"></div>
+          <div class="f"><span class="lab req" id="efsg-l">EFSG applies?</span>
+            <div class="seg" role="radiogroup" aria-labelledby="efsg-l">
+              <label class="chip"><input type="radio" name="efsg" value="No" id="efsg-no"><span>No</span></label>
+              <label class="chip"><input type="radio" name="efsg" value="Yes" id="efsg-yes"><span>Yes</span></label>
+            </div>
+            <span class="hint">School Infrastructure NSW jobs only.</span></div>
+          <div class="f wide"><label for="briefs">Other briefs or standards</label>
+            <input type="text" id="briefs" name="briefs" placeholder="e.g. Seniors housing SEPP, client accessibility brief, Livable Housing Design"></div>
+          <div class="f wide"><label for="perfSolutions">Known Performance Solutions</label>
+            <textarea id="perfSolutions" name="perfSolutions" placeholder="From the fire engineer or BCA report, e.g. extended travel distance to exit, Building C level 2"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><div class="sec-label"><h3>Documents</h3><p>Where the pack lives. Claude reads text from SharePoint and scales sheets from the Drop Zone.</p></div></legend>
+        <div class="grid">
+          <div class="f"><label for="packIssue">Drawing pack issue</label>
+            <input type="text" id="packIssue" name="packIssue" placeholder="e.g. Tender issue, Rev C5"></div>
+          <div class="f"><label for="packDate">Pack date</label>
+            <input type="date" id="packDate" name="packDate"></div>
+          <div class="f wide"><label for="sharepoint">SharePoint or OneDrive folder</label>
+            <input type="text" id="sharepoint" name="sharepoint" placeholder="e.g. 826 Uniting Kingscliff - Documents / PM Working Files / Kingscliff Docs"></div>
+          <div class="f wide"><span class="lab" id="rep-l">Consultant reports provided</span>
+            <div class="chips" role="group" aria-labelledby="rep-l" id="reports"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><div class="sec-label"><h3>Review scope</h3><p>What Claude should check first. Large packs run in batches.</p></div></legend>
+        <div class="grid">
+          <div class="f wide"><span class="lab" id="area-l">Priority areas</span>
+            <div class="chips" role="group" aria-labelledby="area-l" id="areas"></div></div>
+          <div class="f wide"><label class="req" for="scope">Scope of this review</label>
+            <textarea id="scope" name="scope" placeholder="e.g. Architectural GAs, accessible sanitary facilities and unit wet areas for Buildings A, B and C. Sheets A-100 to A-450."></textarea></div>
+          <div class="f wide"><label for="notes">Notes for the reviewer</label>
+            <textarea id="notes" name="notes" placeholder="Staged works, existing building upgrades, heritage, concessions already agreed"></textarea></div>
+        </div>
+      </fieldset>
+    </form>
+      </div>
     </div>
 
     <div class="panel" id="tab-drawings" role="tabpanel" aria-labelledby="t-drawings" hidden>
@@ -611,95 +689,6 @@ body { background: var(--ground) }
       <div class="empty" id="mkempty">No mark-ups yet.</div>
     </div>
 
-    <div class="panel flush" id="tab-facts" role="tabpanel" aria-labelledby="t-facts" hidden>
-    <form id="facts" autocomplete="off" novalidate>
-      <fieldset>
-        <legend><div class="sec-label"><h3>Project</h3><p>Who and where. The job code is the key Claude and the Drop Zone use.</p></div></legend>
-        <div class="grid">
-          <div class="f"><label class="req" for="jobCode">Job code</label>
-            <input type="text" id="jobCode" name="jobCode" placeholder="e.g. Kingy" maxlength="40" required>
-            <span class="hint">Letters, numbers and dashes. Same code as the Drop Zone job.</span></div>
-          <div class="f"><label for="projectName">Project name</label>
-            <input type="text" id="projectName" name="projectName" placeholder="e.g. Uniting Kingscliff"></div>
-          <div class="f wide"><label for="description">Project description</label>
-            <input type="text" id="description" name="description" placeholder="e.g. Residential aged care and independent living units over basement car park, 4 buildings"></div>
-          <div class="f"><label for="location">Location</label>
-            <input type="text" id="location" name="location" placeholder="Suburb or site address"></div>
-          <div class="f"><label for="state">State or territory</label>
-            <select id="state" name="state"><option value="">Select</option>
-              <option>NSW</option><option>VIC</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select>
-            <span class="hint">Sets which state variations apply.</span></div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend><div class="sec-label"><h3>Building</h3><p>Classification drives which DTS provisions apply. Select every class in the works.</p></div></legend>
-        <div class="grid">
-          <div class="f wide"><span class="lab req" id="cls-l">Building class(es)</span>
-            <div class="chips" role="group" aria-labelledby="cls-l" id="classes"></div>
-            <span class="class-key">1a/1b houses · 2 apartments · 3 hotels, boarding, residential care · 5 office · 6 retail · 7a car park · 7b storage · 8 factory · 9a health care · 9b assembly, schools · 9c residential aged care · 10 non-habitable</span></div>
-          <div class="f"><label for="storeys">Rise in storeys</label>
-            <input type="number" id="storeys" name="storeys" min="1" max="99" placeholder="e.g. 4"></div>
-          <div class="f"><label for="effHeight">Effective height (m)</label>
-            <input type="number" id="effHeight" name="effHeight" min="0" step="0.1" placeholder="e.g. 13.2"></div>
-          <div class="f"><label for="construction">Type of construction</label>
-            <select id="construction" name="construction"><option value="">Select</option><option>Type A</option><option>Type B</option><option>Type C</option><option>Mixed</option></select></div>
-          <div class="f"><label for="works">Nature of works</label>
-            <select id="works" name="works"><option value="">Select</option><option>New building</option><option>Alterations and additions</option><option>Fit-out</option><option>Change of use</option></select></div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend><div class="sec-label"><h3>Approval and code</h3><p>The NCC edition comes from the approval or lodgement date. Claude stops if the library holds a different edition.</p></div></legend>
-        <div class="grid">
-          <div class="f"><label class="req" for="ncc">NCC edition</label>
-            <select id="ncc" name="ncc" required><option value="">Select</option>
-              <option>NCC 2019 Amendment 1</option><option>NCC 2022</option><option>NCC 2022 Amendment 1</option><option>NCC 2022 Amendment 2</option><option>NCC 2025</option><option>Other (see notes)</option></select></div>
-          <div class="f"><label for="pathway">Approval pathway</label>
-            <select id="pathway" name="pathway"><option value="">Select</option>
-              <option>DA / CC</option><option>CDC</option><option>REF (Part 5)</option><option>SSD / SSI</option><option>Crown</option><option>Building permit</option><option>Other</option></select></div>
-          <div class="f"><label for="approvalDate">Approval or lodgement date</label>
-            <input type="date" id="approvalDate" name="approvalDate"></div>
-          <div class="f"><span class="lab req" id="efsg-l">EFSG applies?</span>
-            <div class="seg" role="radiogroup" aria-labelledby="efsg-l">
-              <label class="chip"><input type="radio" name="efsg" value="No" id="efsg-no"><span>No</span></label>
-              <label class="chip"><input type="radio" name="efsg" value="Yes" id="efsg-yes"><span>Yes</span></label>
-            </div>
-            <span class="hint">School Infrastructure NSW jobs only.</span></div>
-          <div class="f wide"><label for="briefs">Other briefs or standards</label>
-            <input type="text" id="briefs" name="briefs" placeholder="e.g. Seniors housing SEPP, client accessibility brief, Livable Housing Design"></div>
-          <div class="f wide"><label for="perfSolutions">Known Performance Solutions</label>
-            <textarea id="perfSolutions" name="perfSolutions" placeholder="From the fire engineer or BCA report, e.g. extended travel distance to exit, Building C level 2"></textarea></div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend><div class="sec-label"><h3>Documents</h3><p>Where the pack lives. Claude reads text from SharePoint and scales sheets from the Drop Zone.</p></div></legend>
-        <div class="grid">
-          <div class="f"><label for="packIssue">Drawing pack issue</label>
-            <input type="text" id="packIssue" name="packIssue" placeholder="e.g. Tender issue, Rev C5"></div>
-          <div class="f"><label for="packDate">Pack date</label>
-            <input type="date" id="packDate" name="packDate"></div>
-          <div class="f wide"><label for="sharepoint">SharePoint or OneDrive folder</label>
-            <input type="text" id="sharepoint" name="sharepoint" placeholder="e.g. 826 Uniting Kingscliff - Documents / PM Working Files / Kingscliff Docs"></div>
-          <div class="f wide"><span class="lab" id="rep-l">Consultant reports provided</span>
-            <div class="chips" role="group" aria-labelledby="rep-l" id="reports"></div></div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend><div class="sec-label"><h3>Review scope</h3><p>What Claude should check first. Large packs run in batches.</p></div></legend>
-        <div class="grid">
-          <div class="f wide"><span class="lab" id="area-l">Priority areas</span>
-            <div class="chips" role="group" aria-labelledby="area-l" id="areas"></div></div>
-          <div class="f wide"><label class="req" for="scope">Scope of this review</label>
-            <textarea id="scope" name="scope" placeholder="e.g. Architectural GAs, accessible sanitary facilities and unit wet areas for Buildings A, B and C. Sheets A-100 to A-450."></textarea></div>
-          <div class="f wide"><label for="notes">Notes for the reviewer</label>
-            <textarea id="notes" name="notes" placeholder="Staged works, existing building upgrades, heritage, concessions already agreed"></textarea></div>
-        </div>
-      </fieldset>
-    </form>
-    </div>
   </main>
 </div>
 
@@ -1257,7 +1246,7 @@ function open(id) {
   $("save-status").textContent = projects[id]?.updatedAt ? "Saved " + new Date(projects[id].updatedAt).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" }) : "Not saved yet";
   renderAll();
 }
-function renderAll() { renderReady(); renderPipe(); renderList(); renderPrompt(); if (typeof renderFactsCard === "function") try { renderFactsCard(); } catch {} }
+function renderAll() { renderReady(); renderPipe(); renderList(); renderPrompt(); }
 
 form.addEventListener("input", () => { dirty = true; $("save-status").textContent = "Unsaved changes"; renderReady(); renderPipe(); });
 $("new-btn").addEventListener("click", () => { current = null; fillForm({}); dirty = false; $("save-status").textContent = "Not saved yet"; projectChanged(); renderAll(); showTab("facts", true); $("jobCode").focus(); });
@@ -1968,11 +1957,13 @@ $("mk-go").addEventListener("click", () => {
 });
 $("mk-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("mk-prompt").textContent); $("mk-copy").textContent = "Copied"; setTimeout(() => $("mk-copy").textContent = "Copy", 1600); } catch {} });
 
-const TABS = ["overview", "drawings", "issues", "markup", "mk", "facts"];
-const TAB_HASH = { overview: "overview", drawings: "drawings", issues: "compliance", markup: "measure", mk: "markup", facts: "facts" };
+const TABS = ["overview", "drawings", "issues", "markup", "mk"];
+const TAB_HASH = { overview: "overview", drawings: "drawings", issues: "compliance", markup: "measure", mk: "markup" };
 const TAB_NAME = { overview: "Overview", drawings: "Drawings", issues: "Compliance", markup: "Measure", mk: "Mark-up", facts: "Project facts" };
 function showTab(name, push) {
   const back = Object.fromEntries(Object.entries(TAB_HASH).map(([k, v]) => [v, k]));
+  let toFacts = false;
+  if (name === "facts") { name = "overview"; toFacts = true; }   // project facts now live on the Overview
   if (!TABS.includes(name) && back[name]) name = back[name];
   if (!TABS.includes(name)) name = "overview";
   for (const t of TABS) {
@@ -1980,10 +1971,11 @@ function showTab(name, push) {
     $("tab-" + t).hidden = t !== name;
   }
   $("pg-eyebrow").textContent = TAB_NAME[name];
-  $("bar").hidden = name !== "facts";
-  $("work").classList.toggle("no-bar", name !== "facts");
+  $("bar").hidden = name !== "overview";
+  $("work").classList.toggle("no-bar", name !== "overview");
   if (name === "issues") try { prepRun(); } catch {}
   const h = TAB_HASH[name];
+  if (toFacts) requestAnimationFrame(() => $("facts-sec").scrollIntoView({ behavior: "smooth", block: "start" }));
   if (push && location.hash !== "#" + h) { try { history.replaceState(null, "", "#" + h); } catch { location.hash = h; } }
 }
 TABS.forEach((t, i) => {
@@ -2003,38 +1995,9 @@ document.addEventListener("click", (e) => { if (!$("proj-pop").hidden && !$("pro
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("proj-pop").hidden) { closeProj(); $("proj-btn").focus(); } });
 $("goto-issues").addEventListener("click", () => showTab("issues", true));
 $("goto-mk").addEventListener("click", () => showTab("mk", true));
-$("goto-facts").addEventListener("click", () => showTab("facts", true));
-const OV_FACTS = [["projectName", "Project"], ["location", "Location"], ["state", "State"], ["classes", "Building class(es)"],
-  ["storeys", "Rise in storeys"], ["effHeight", "Effective height (m)"], ["construction", "Type of construction"], ["works", "Nature of works"],
-  ["ncc", "NCC edition"], ["pathway", "Approval pathway"], ["approvalDate", "Approval / lodgement date"], ["efsg", "EFSG applies"],
-  ["packIssue", "Drawing pack issue"], ["packDate", "Pack date"], ["reports", "Consultant reports"], ["briefs", "Other briefs or standards"]];
-const OV_LONG = [["description", "Description"], ["scope", "Scope of this review"], ["perfSolutions", "Known Performance Solutions"], ["areas", "Priority areas"], ["notes", "Notes for the reviewer"]];
-function renderFactsCard() {
-  const dl = $("ov-fa-list"), long = $("ov-fa-long"); if (!dl) return;
-  dl.textContent = ""; long.textContent = "";
-  const f = (current && projects[current]) || null;
-  const pill = $("ov-fa-pill");
-  if (!f) { pill.className = "pill idle"; pill.textContent = "Not saved"; dl.append(el("dd", "muted", "Choose a project or save its facts first.")); return; }
-  const miss = missing(f);
-  pill.className = "pill " + (miss.length ? "warn" : "ok"); pill.textContent = miss.length ? "Missing " + miss.map((k) => LABEL[k]).join(", ") : "Complete";
-  const val = (v) => Array.isArray(v) ? v.join(", ") : (v == null ? "" : String(v)).trim();
-  for (const [k, lab] of OV_FACTS) {
-    const v = val(f[k]);
-    const box = el("div", "ovf" + (v ? "" : " none"));
-    box.append(el("dt", null, lab), el("dd", null, v || "Not given"));
-    dl.append(box);
-  }
-  for (const [k, lab] of OV_LONG) {
-    const v = val(f[k]); if (!v) continue;
-    const d = el("details", "fact-long"); if (k === "scope") d.open = true;
-    d.append(el("summary", null, lab), el("p", null, v));
-    long.append(d);
-  }
-}
 /* overview */
 function renderOverview() {
   if (!$("ov-dr-big")) return;
-  try { renderFactsCard(); } catch {}
   const files = (state.index && state.index.files) || [];
   const sheets = files.filter((f) => f.path.startsWith("drawings/")).reduce((t, f) => t + (f.pages_selected || f.pages_total || 0), 0);
   const reps = files.filter((f) => f.path.startsWith("reports/")).length;

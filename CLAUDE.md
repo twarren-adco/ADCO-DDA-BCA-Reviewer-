@@ -83,14 +83,14 @@ assessment, access audit or certification. Never describe it as one.
 
 **https://claude.ai/artifact/DWR4LwhRxrChP1FRoxbWE9** (source `web/hub.html`)
 
-A sidebar workspace; sections per project, keyed by the job code: Overview,
-Drawings, Compliance, Measure (`docs/takeoff.md`), Mark-up (`docs/markup.md`)
-and Project facts:
+A sidebar workspace; sections per project, keyed by the job code: Overview
+(status cards, progress and the Project facts form), Drawings, Compliance,
+Measure (`docs/takeoff.md`) and Mark-up (`docs/markup.md`):
 - **Project facts.** Read them at intake: ArtifactData `get`, `collection: projects`,
   `doc_id: <job>`, `out_dir: .tmp/hub`, then
   `python3 tools/projectfacts.py .tmp/hub/projects/<job>.json` writes
   `projects/<job>/project.md` and lists anything missing. Ask the user to
-  complete missing facts on the page, not in chat.
+  complete missing facts on the page (Overview), not in chat.
 - **Drawings.** People upload drawings and reports here (see "Where documents
   come from" below for restoring them).
 - **Compliance.** The issues register on screen, with a Download Excel button that builds
