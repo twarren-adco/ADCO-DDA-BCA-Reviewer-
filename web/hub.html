@@ -1381,6 +1381,7 @@ function projectChanged() {
   watchTakeoffs();
   watchMarkups();
   watchSheets();
+  try { watchReports(); } catch {}
 }
 function open(id) {
   const changed = current !== id;
@@ -1738,12 +1739,35 @@ const repKey = () => "adco-reps:" + current;
 const repShowAll = new Set();
 function repLoad() {
   let d = {}; try { d = JSON.parse(localStorage.getItem(repKey()) || "{}"); } catch {}
-  const st = { fer: new Set(d.sel?.fer || []), bca: new Set(d.sel?.bca || []), dda: new Set(d.sel?.dda || []), tags: d.tags || {}, touched: new Set(d.touched || []) };
-  return st;
+  return repUnpack(d);
 }
+// The ticks are saved per project in the page database (jobs/<job>/files/_reports), so everyone sees the same
+// answers; this browser keeps a copy so the page can show them before the database answers.
+const repDoc = { job: null, unsub: null, last: null, timer: null };
+const repPack = (st) => ({ sel: { fer: [...st.fer], bca: [...st.bca], dda: [...st.dda] }, tags: st.tags, touched: [...st.touched] });
+function repUnpack(d) { return { fer: new Set(d.sel?.fer || []), bca: new Set(d.sel?.bca || []), dda: new Set(d.sel?.dda || []), tags: d.tags || {}, touched: new Set(d.touched || []) }; }
 function repSave() {
   const st = repSel[current]; if (!st) return;
-  try { localStorage.setItem(repKey(), JSON.stringify({ sel: { fer: [...st.fer], bca: [...st.bca], dda: [...st.dda] }, tags: st.tags, touched: [...st.touched] })); } catch {}
+  const body = JSON.stringify(repPack(st));
+  try { localStorage.setItem(repKey(), body); } catch {}
+  if (!db || body === repDoc.last || repDoc.job !== current) return;
+  repDoc.last = body;
+  const job = current; clearTimeout(repDoc.timer);
+  repDoc.timer = setTimeout(() => { db.doc(`jobs/${job}/files/_reports`).set({ ...JSON.parse(body), updatedAt: new Date().toISOString() }).catch(() => { repDoc.last = null; }); }, 500);
+}
+function watchReports() {
+  if (repDoc.unsub) { try { repDoc.unsub(); } catch {} repDoc.unsub = null; }
+  repDoc.job = current; repDoc.last = null;
+  if (!db || !current) return;
+  const job = current;
+  repDoc.unsub = db.doc(`jobs/${job}/files/_reports`).onSnapshot((d) => {
+    if (job !== current || !d.exists) return;
+    const data = d.data(), body = JSON.stringify(repPack(repUnpack(data)));
+    if (body === repDoc.last) return;
+    repDoc.last = body; repSel[job] = repUnpack(data);
+    try { localStorage.setItem(repKey(), body); } catch {}
+    if (!$("tab-issues").hidden) try { paintReps(); } catch {}
+  }, () => {});
 }
 const repState = () => (repSel[current] ||= repLoad());
 function roleOf(p) {
