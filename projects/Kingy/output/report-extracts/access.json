@@ -1,0 +1,1358 @@
+{
+ "report": {
+  "file": "Attachment O - Amended Access Report",
+  "firm": "purple apple access",
+  "title": "Disability Access Report, Uniting Kingscliff",
+  "ref": "PAA-22293",
+  "revision": "Revision 4 (Updated for SSDA)",
+  "date": "5 November 2024",
+  "revision_history": [
+   [
+    "Draft",
+    "Issued for review",
+    "12 September 2023"
+   ],
+   [
+    "Revision 1",
+    "Issued for SSDA",
+    "26 September 2023"
+   ],
+   [
+    "Revision 2",
+    "Updated for SSDA",
+    "6 February 2024"
+   ],
+   [
+    "Revision 3",
+    "Updated for SSDA",
+    "22 October 2024"
+   ],
+   [
+    "Revision 4",
+    "Updated for SSDA",
+    "5 November 2024"
+   ]
+  ],
+  "drawings_reviewed_intro": "The architectural documentation prepared by Plus Architecture, as listed below, has been received in the preparation of the accessibility addendum. (Appendix 4, p. 61)",
+  "drawings_reviewed": [
+   "PLA-DRW-DA-0104 Site Master Plan – Basement Level Rev C",
+   "PLA-DRW-DA-0105 Site Master Plan – Ground Level Rev C",
+   "PLA-DRW-DA-0106 Site Master Plan – Level 01 Rev B",
+   "PLA-DRW-DA-0107 Site Master Plan – Level 02 Rev B",
+   "PLA-DRW-DA-0108 Site Master Plan – Level 03 Rev B",
+   "PLA-DRW-DA-0109 Site Master Plan – Roof Plan Rev B",
+   "PLA-DRW-DA-A100 Building A Floor Plan – Ground Level Rev C",
+   "PLA-DRW-DA-A101 Building A Floor Plan –Level 01 Rev C",
+   "PLA-DRW-DA-A102 Building A Floor Plan – Roof Plan Rev C",
+   "PLA-DRW-DA-B100 Building B Floor Plan – Ground Level Rev G",
+   "PLA-DRW-DA-B101 Building B Floor Plan –Level 01 & 02 Rev F",
+   "PLA-DRW-DA-B102 Building B Floor Plan –Level 03 Rev F",
+   "PLA-DRW-DA-B100 Building B Floor Plan – Ground Level Rev E",
+   "PLA-DRW-DA-B101 Building B Floor Plan –Level 01 & 02 Rev D",
+   "PLA-DRW-DA-B102 Building B Floor Plan –Level 03 Rev D",
+   "PLA-DRW-DA-B103 Building B Floor Plan – Roof Plan Rev D",
+   "PLA-DRW-DA-C100 Building C Floor Plan – Ground Level Rev G",
+   "PLA-DRW-DA-C101 Building C Floor Plan –Level 01 & 02 Rev F",
+   "PLA-DRW-DA-C103 Building C Floor Plan –Level 03 Rev G",
+   "PLA-DRW-DA-D100 Building D Floor Plan – Ground Level Rev C",
+   "PLA-DRW-DA-D101 Building D Floor Plan –Level 01 & 02 Rev B",
+   "PLA-DRW-DA-D102 Building D Floor Plan –Level 03 Rev C",
+   "PLA-DRW-DA-D103 Building D Floor Plan – Roof Plan Rev C",
+   "PLA-DRW-DA-E100 Building E Floor Plan – Ground Level Rev C",
+   "PLA-DRW-DA-E101 Building E Floor Plan –Level 01 & 02 Rev B",
+   "PLA-DRW-DA-E102 Building E Floor Plan – Roof Plan Rev C",
+   "PLA-DRW-DA-F100 Building F Floor Plan – Ground Level Rev C",
+   "PLA-DRW-DA-F101 Building F Floor Plan –Level 01 & 02 Rev C",
+   "PLA-DRW-DA-F103 Building F Floor Plan –Level 03 Rev C",
+   "PLA-DRW-DA-F104 Building F Floor Plan – Roof Plan Rev D",
+   "PLA-DRW-DA-R100 Building F Floor Plan – Ground Level Rev D",
+   "PLA-DRW-DA-R101 Building F Floor Plan –Level 01 Rev D",
+   "PLA-DRW-DA-R102 Building F Floor Plan –Level 02 Rev D",
+   "PLA-DRW-DA-R103 Building F Floor Plan –Level 03 Rev D",
+   "PLA-DRW-DA-R104 Building F Floor Plan – Roof Plan Rev D"
+  ],
+  "drawings_reviewed_note": "Listed verbatim from Appendix 4 (dwg no., drawing name, revision). PLA-DRW-DA-B100, B101 and B102 appear twice at different revisions (G/F/F and E/D/D). The R100-R104 rows are titled 'Building F Floor Plan' as printed.",
+  "page_basis": "Printed page number (header of each page); it equals PDF index + 1 throughout (62 pages).",
+  "legislation_listed_section_3": "p. 7",
+  "definitions_p2": {
+   "Compliant": "compliance with current accessibility legislation has been achieved",
+   "Compliant Configuration": "circulation and spatial planning requirements are compliant",
+   "Capable of Compliance": "compliance is achievable through detailed design",
+   "Not Yet Compliant": "circulation and spatial planning requirements have not yet been met",
+   "To be addressed during detailed design stage": "details not available at DA stage",
+   "To be confirmed": "inadequate information is provided to determine compliance"
+  },
+  "clarifications_p2": "Any dimensions quoted throughout this report and within Australian Standards are CLEAR dimensions, not structural. This needs to be considered during construction to account for wall linings and the like.",
+  "executive_summary_pp3_4": [
+   {
+    "ref": "4.1",
+    "group": "SEPP Siting Requirements",
+    "description": "Location & Access to Facilities",
+    "status": "Compliant"
+   },
+   {
+    "ref": "4.2",
+    "group": "SEPP Siting Requirements",
+    "description": "Accessibility",
+    "status": "Compliant"
+   },
+   {
+    "ref": "5.1",
+    "group": "SEPP Schedule 4",
+    "description": "Application of Part 1",
+    "status": "Applicable"
+   },
+   {
+    "ref": "5.2",
+    "group": "SEPP Schedule 4",
+    "description": "Siting Standards",
+    "status": "Compliant"
+   },
+   {
+    "ref": "5.3",
+    "group": "SEPP Schedule 4",
+    "description": "Letterboxes",
+    "status": "Compliant"
+   },
+   {
+    "ref": "5.4",
+    "group": "SEPP Schedule 4",
+    "description": "Car parking",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "5.5",
+    "group": "SEPP Schedule 4",
+    "description": "Accessible Entry",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "5.6",
+    "group": "SEPP Schedule 4",
+    "description": "Interior",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "5.7",
+    "group": "SEPP Schedule 4",
+    "description": "Main Bedroom",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "5.8",
+    "group": "SEPP Schedule 4",
+    "description": "Bathroom",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "5.9",
+    "group": "SEPP Schedule 4",
+    "description": "Toilet",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "5.10",
+    "group": "SEPP Schedule 4",
+    "description": "Surface Finishes",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "5.11",
+    "group": "SEPP Schedule 4",
+    "description": "Door Hardware",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "5.12",
+    "group": "SEPP Schedule 4",
+    "description": "Switches and power points",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "5.13",
+    "group": "SEPP Schedule 4",
+    "description": "Private passenger lifts",
+    "status": "Not applicable"
+   },
+   {
+    "ref": "5.14",
+    "group": "SEPP Schedule 4",
+    "description": "Application of Part 2",
+    "status": "Applicable"
+   },
+   {
+    "ref": "5.15",
+    "group": "SEPP Schedule 4",
+    "description": "Bedroom",
+    "status": "Compliant"
+   },
+   {
+    "ref": "5.16",
+    "group": "SEPP Schedule 4",
+    "description": "Living and Dining Room",
+    "status": "Compliant"
+   },
+   {
+    "ref": "5.17",
+    "group": "SEPP Schedule 4",
+    "description": "Main area of private open space",
+    "status": "Compliant"
+   },
+   {
+    "ref": "5.18",
+    "group": "SEPP Schedule 4",
+    "description": "Kitchen",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "5.19",
+    "group": "SEPP Schedule 4",
+    "description": "Laundry",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "5.20",
+    "group": "SEPP Schedule 4",
+    "description": "Linen Storage",
+    "status": "Compliant"
+   },
+   {
+    "ref": "5.21",
+    "group": "SEPP Schedule 4",
+    "description": "Lifts in multi-storey buildings",
+    "status": "Capable of compliance."
+   },
+   {
+    "ref": "5.12",
+    "group": "SEPP Schedule 4",
+    "description": "Garbage and recycling",
+    "status": "Compliant"
+   },
+   {
+    "ref": "6.1",
+    "group": "Access, Approach & External Areas (Site Wide)",
+    "description": "Allotment Boundary to Entrance",
+    "status": "Compliant"
+   },
+   {
+    "ref": "6.2",
+    "group": "Access, Approach & External Areas (Site Wide)",
+    "description": "Accessible Carparking to Entrance",
+    "status": "Compliant"
+   },
+   {
+    "ref": "6.3",
+    "group": "Access, Approach & External Areas (Site Wide)",
+    "description": "Link between Associated Buildings",
+    "status": "Compliant"
+   },
+   {
+    "ref": "6.4",
+    "group": "Access, Approach & External Areas (Site Wide)",
+    "description": "Pathways Generally",
+    "status": "Capable of compliance."
+   },
+   {
+    "ref": "6.5",
+    "group": "Access, Approach & External Areas (Site Wide)",
+    "description": "Accessible Carparking",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "6.6",
+    "group": "Access, Approach & External Areas (Site Wide)",
+    "description": "Pedestrian Crossings",
+    "status": "Capable of compliance."
+   },
+   {
+    "ref": "7.1",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Accessible Entrances",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "7.2",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Extent of Access Generally",
+    "status": "Compliant"
+   },
+   {
+    "ref": "7.3",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Circulation Areas",
+    "status": "Compliant"
+   },
+   {
+    "ref": "7.4",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Doorways",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "7.5",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Exempt Areas",
+    "status": "Compliant"
+   },
+   {
+    "ref": "7.6",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Floor Finishes",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "7.7",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Carpet",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "7.8",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Controls",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "7.9",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Visual Indication to Glazing",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "7.10",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Tactile Indicators",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "7.11",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Signage",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "7.12",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Lifts",
+    "status": "Capable of compliance"
+   },
+   {
+    "ref": "7.13",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Fire Isolated Egress Stairs",
+    "status": "Capable of compliance"
+   },
+   {
+    "ref": "7.14",
+    "group": "BCA Accessibility Requirements | Buildings A, B, C, D, E & F",
+    "description": "Slip Resistance(Ramps & Stairs)",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.1",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Accessible Entrances",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "8.2",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Tactile Indicators at Entrance",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.3",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Accessible Entrances",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "8.4",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Extent of Access Generally",
+    "status": "Compliant"
+   },
+   {
+    "ref": "8.5",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Circulation Areas",
+    "status": "Compliant"
+   },
+   {
+    "ref": "8.6",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Doorways",
+    "status": "Compliant configuration"
+   },
+   {
+    "ref": "8.7",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Doorways within Vestibules",
+    "status": "Compliant"
+   },
+   {
+    "ref": "8.8",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Doorways to Ambulant Toilets",
+    "status": "Compliant"
+   },
+   {
+    "ref": "8.9",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Hearing Augmentation at Counters",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.10",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Hearing Augmentation",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.11",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Wheelchair Seating (Cinema)",
+    "status": "Compliant"
+   },
+   {
+    "ref": "8.12",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Exempt Areas",
+    "status": "Compliant"
+   },
+   {
+    "ref": "8.13",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Floor Finishes",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.14",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Carpet",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.15",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Controls",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.16",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Visual Indication to Glazing",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.17",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Tactile Indicators",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.18",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Signage",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.19",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Accessible Sanitary Facilities",
+    "status": "Capable of compliance"
+   },
+   {
+    "ref": "8.20",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Accessible Toilet",
+    "status": "Capable of compliance"
+   },
+   {
+    "ref": "8.21",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Accessible Shower",
+    "status": "Capable of compliance"
+   },
+   {
+    "ref": "8.22",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Ambulant Toilets",
+    "status": "Capable of compliance"
+   },
+   {
+    "ref": "8.23",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Handrails to Passageways",
+    "status": "To be addressed in detailed design."
+   },
+   {
+    "ref": "8.24",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Lifts",
+    "status": "Capable of compliance"
+   },
+   {
+    "ref": "8.25",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Fire Isolated Egress Stairs",
+    "status": "Capable of compliance"
+   },
+   {
+    "ref": "8.26",
+    "group": "BCA Accessibility Requirements | Buildings RAC",
+    "description": "Slip Resistance (Ramps & Stairs)",
+    "status": "To be addressed in detailed design."
+   }
+  ],
+  "executive_summary_note": "The executive summary numbering does not match the body for section 8 (summary has 26 rows 8.1-8.26; body has 25 items 8.1-8.25, e.g. summary 8.20 'Accessible Toilet' = body 8.20 'Unisex Accessible Sanitary Compartments', summary 8.3 'Accessible Entrances' vs body 8.3 'Extent of Access Generally – BCA'). Items below use body numbering.",
+  "scope_note": "Items cover numbered sections 4 to 8 (pp. 10-37). Section 9 Conclusion (p. 38) is unnumbered prose; Appendices 1-3 (pp. 39-59) are unnumbered guidance and are not itemised."
+ },
+ "items": [
+  {
+   "ref": "4.1",
+   "section": "SEPP Housing – Siting Requirements",
+   "building": "ILUs (self-contained dwellings)",
+   "title": "SEPP Clause 93 | Location & Access to Facilities",
+   "page": 10,
+   "page_end": 11,
+   "requirement_quote": "There are requirements for the location of independent living units with respect to access to facilities and services as described in Appendix 1 of this report. The key factors are as follows: 1) For the purposes of an independent living unit, residents need to have adequate access to facilities and services (shops and other retail / commercial services, community services & recreational facilities, and a general medical practitioner) a) by a transport service, or b) on-site. The transport service must take the residents to a place that has adequate access to facilities and services. Except for development on land in the Eastern Harbour City, Central River City, Western Parkland City or Central Coast City, the transport service must be available both to and from the site during daylight hours at least once each weekday. The facilities and services, or the transport service, are to be located at a distance of not more than 400m from the site, and accessible by means of a suitable access pathway. A suitable access pathway is a path of travel by means of a sealed footpath or other similar and safe means that is suitable for access by means of an electric wheelchair, motorised cart or the like, and the overall average gradient must be not more than 1:14 and the gradients along the pathway must be not more than— i. 1:12 for a maximum length of 15m at a time, or ii. 1:10 for a maximum length of 5m at a time, or iii. 1:8 for a maximum length of 1.5m at a time.",
+   "source_named": "SEPP Clause 93",
+   "comment_quote": "The development site lies within 235m of bus stops on Lorien Way. • Lorien Way before Beach St Stop ID: 248750 • Lorien Way at Blue Jay Cct Stop ID: 248767 The existing footpath infrastructure is in keeping with SEPP requirements for gradients and distances to the bus stops being level and is good condition (as observed on Google Earth). The 601Bus Service travels along Pittwater Road providing a service between Mona Vale and McCarrs Creek. The service operates seven (7) days a week including public holidays meeting SEPP requirements.",
+   "status": "Compliant",
+   "figure_captions": [
+    "Figure 2 | Location of the Site",
+    "Figure 3 | Existing Footpath Infrastructure to Lorien Way"
+   ],
+   "extraction_note": "Bullet characters (PDF private-use glyph) rendered as '•'. Figure captions sit within the commentary and are listed separately."
+  },
+  {
+   "ref": "4.2",
+   "section": "SEPP Housing – Siting Requirements",
+   "building": "ILUs (self-contained dwellings)",
+   "title": "SEPP Clause 104– Accessibility",
+   "page": 11,
+   "requirement_quote": "A SEPP development should have obvious and safe pedestrian links from the site that provide access to public transport services or local facilities. A development should provide attractive, yet safe, environments for pedestrian and motorists with convenient access and parking for residents and visitors.",
+   "source_named": "SEPP Clause 104",
+   "comment_quote": "The proposed development meets the intent of this Clause with links to public transport. Carparking is provided for residents within the secure basement carparking areas.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "5.1",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Schedule 4, Clause 1 – Application",
+   "page": 12,
+   "requirement_quote": "The standards set out in this Part apply to any seniors housing that consists of hostels or independent living units.",
+   "source_named": "Schedule 4, Clause 1",
+   "comment_quote": "",
+   "status": "",
+   "extraction_note": "No Compliance Summary printed in the body; executive summary lists 5.1 as 'Applicable'."
+  },
+  {
+   "ref": "5.2",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Schedule 4, Clause 2 – Siting Standards",
+   "page": 12,
+   "requirement_quote": "This Clause contains 3 parts regarding siting standards as follows. (1) Wheelchair Access Where the whole of the site has a gradient of less than 1:10, 100% of the dwellings must have wheelchair access by a continuous path of travel within the meaning of AS1428 to an adjoining public road. (2) If the whole of the site does not have a gradient of less than 1:10: a) the percentage of dwellings that must have wheelchair access must equal the proportion of the site that has a gradient of less than 1:10, or 50%, whichever is the greater, and b) the wheelchair access provided must be by a continuous accessible path of travel (within the meaning of AS 1428.1) to an adjoining public road or an internal road or a driveway that is accessible to all residents. (3) Common Areas Access must be provided in accordance with AS 1428.1 so that a person using a wheelchair can use common areas and common facilities associated with the development. The applicable siting standards for this development are (1) and (3). The site has an overall gradient less than 1: 10 and community facilities are provided as part of the RAC Building. Note: an independent living unit, or part of an independent living unit, that is located above the ground floor in a multi-storey building does not have to comply with the requirements of the above provisions if the development application is made by, or by a person jointly with, a social housing provider (clause 85 (2)).",
+   "source_named": "Schedule 4, Clause 2",
+   "comment_quote": "All of the dwellings on the site are accessible to persons with a disability given the overall gradients shown on the site plan. Each dwelling has direct access to the driveway area. An accessible path of travel by way of the ramp is provided for access to the street footpath along Lorien Way.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "5.3",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 3 – Letterboxes",
+   "page": 13,
+   "requirement_quote": "The following requirements apply to the letterboxes: (1) Letterboxes— a. must be located on a hard standing area, and b. must have wheelchair access by a continuous accessible path of travel from the c. letterbox to the relevant dwelling, and d. must be lockable by a lock that faces a wheelchair accessible path. (2) If a structure contains multiple letterboxes, the structure must be in a prominent location. (3) At least 20% of the letterboxes on the site must be more than 600mm and less than 1,200mm above ground level (finished).",
+   "source_named": "Clause 3",
+   "comment_quote": "Letterboxes are provided at the entrance to each of the residential apartment buildings. An accessible path of travel is provided from the letterboxes to the entrance of each unit – lifts provide access through levels of each building and letterboxes are provided on a hard stand surface. Height requirements for the letterboxes will need to be addressed during detailed design.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "5.4",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 4 – Car parking",
+   "page": 13,
+   "page_end": 14,
+   "requirement_quote": "The following aspects of the Schedule 4 car parking requirements affect spatial planning at the development application stage (it is inclusive of all requirements - numbering is as per Schedule 4): 2) If parking spaces associated with a class 1, 2 or 3 building under the Building Code of Australia are provided in a common area for use by occupants who are seniors or people with a disability, the following applies— a. for a parking space not in a group—the parking space must comply with AS/NZS2890.6, c. for a group of 8 or more parking spaces— (i) at least 15% of the parking spaces must comply with AS/NZS 2890.6, and (ii) at least 50% of the parking spaces must— (A) comply with AS/NZS 2890.6, or (B) be at least 3.2m wide and have a level surface with a maximum gradient of 1:40 in any direction. 4) At least 5% of any visitor parking spaces must comply with AS/NZS 2890.6.",
+   "source_named": "Clause 4; Schedule 4",
+   "comment_quote": "For the ILUs, there is a total of 223 carparking spaces provided, 39 of which are nominated as accessible spaces. This represents 17.5% of the total number of spaces.",
+   "status": "Compliant (for number of accessible carparking spaces)"
+  },
+  {
+   "ref": "5.5",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 6 – Accessible Entry",
+   "page": 14,
+   "requirement_quote": "The following requirements apply to the accessible entries – common entrances and individual ILU entrances. 1) The main entrance to a dwelling must have— a. a clear opening that complies with AS 1428.1, and b. a circulation space in front of the door and behind the door that complies with AS 1428.1. 2) This section does not apply to an entry for employees.",
+   "source_named": "Clause 6",
+   "comment_quote": "Adequate circulation areas are provided at entrance doorways to each unit. Common entrance doorways are also provided with adequate circulation areas for compliance and level thresholds are achievable. We note that some entrance doorways are automatic doors. Door leaf sizes of 920mm should be used as a minimum which will achieve clear width of 850mm. The requirement for door hardware should be implemented during detailed design.",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "5.6",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 6 – Interior",
+   "page": 14,
+   "page_end": 15,
+   "requirement_quote": "The following requirements apply to the internal layout of the ILU. 1) An internal doorway must have an unobstructed opening that complies with AS 1428.1. 2) An internal corridor must have an unobstructed width of at least 1,000mm. 3) The circulation spaces in front of and behind an internal doorway in the following areas must comply with AS 1428.1— a. a kitchen, b. a laundry, c. a bathroom, d. a toilet, e. a bedroom, f. a living area, g. the main area of private open space. (4) To avoid doubt, subsection (3)(b) does not apply to laundry facilities in a cupboard.",
+   "source_named": "Clause 6",
+   "comment_quote": "Adequate circulation areas are provided to doorways within each unit (excluding secondary bathrooms / powder rooms that are not required to be accessible). All corridors within individual units meet the required width of 1000mm minimum. For doorways to the main area of private open space, depending on the layout of individual units, a doorway that meets the accessibility requirements of AS1428.1 will be provided from the living area or, in some cases, via the main bedroom. We note that this is in keeping with the above requirement that has no specification as to which doorway to the main private open is to be accessible. The proposed design solution has been adopted to enable the use of sliding doorways, that is the preference of the residents, rather than hinged doorways. As flyscreens are essential, sliding doorways promote ease-of-use – hinged doorways require the doors to open in opposite directions and poses a significant challenge to residents who use a mobility aid, as operation requires having to hold one door open while pushing the other one. Where the compliant access to the open space is via the bedroom, the clear width of the sliding door in the living area would be between 800-820 mm. This enables access for people with ambulant disabilities (700mm clear opening is required).",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "5.7",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 7 – Main Bedroom",
+   "page": 15,
+   "page_end": 16,
+   "requirement_quote": "At least one bedroom in a dwelling must have the following— a. a clear area, not including a circulation space, sufficient to accommodate— (i) for a hostel—a wardrobe and a single-size bed, or (ii) for an independent living unit—a wardrobe and a queen-size bed, b. a clear area around the area for the bed of at least— (i) 1,200mm at the foot of the bed, and (ii) 1,000mm on each side of the bed, c. at least 2 double general power outlets on the wall where the head of the bed is likely to be, d. at least one general power outlet on the wall opposite the wall where the head of the bed is likely to be.",
+   "source_named": "Clause 7",
+   "comment_quote": "The main bedroom within each unit offers the required circulation areas. Additional requirements listed above to be implemented during detailed design.",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "5.8",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 8 – Bathroom",
+   "page": 16,
+   "page_end": 17,
+   "requirement_quote": "The following requirements apply to the bathroom area within the ILU. 1) At least one bathroom in a dwelling must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The bathroom must have the following— a. a slip resistant floor surface that achieves a minimum rating of P3 in accordance with AS 4586—2013, b. a washbasin with tap ware capable of complying with AS 1428.1, including by future adaptation if the washbasin and tap ware continue to use existing hydraulic lines, c. a shower that— (i) is accessible without a shower-hob or step, and (ii) complies with the requirements of AS 1428.1 for the entry, circulation space, floor gradient to the wastewater outlet and location of the mixer tap, and (iii) is in the corner of a room, and (iv) has a wall capable of accommodating the installation of a grab rail, portable shower head with supporting grab rail and shower seat, in accordance with AS1428.1, d. a wall cabinet with shelving illuminated by an illumination level of at least 300 lux, e. a double general power outlet in an accessible location, in accordance with AS1428.1. 3) Subsection (2)(c) does not prevent the installation of a shower screen that can easily be removed to enable compliance with that paragraph.",
+   "source_named": "Clause 8",
+   "comment_quote": "Ensuites to Bedroom 1 within each unit are conducive to the requirements of an accessible bathroom, meeting the requirements of the SEPP. Overall room dimensions and set-out of fixtures is in accordance with AS1428.1. Additional requirements listed above to be implemented during detailed design. We note that the SEPP allows for future adaption of bathroom areas that reflect the individual needs of the residents.",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "5.9",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 9 –Toilet",
+   "page": 17,
+   "requirement_quote": "The following requirements apply to at least one toilet within each ILU. 1) At least one toilet in a dwelling must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The toilet must have the following— a. a water closet pan— (i) in the corner of the room, and (ii) with a centreline set-out in accordance with AS 1428.1, b. a circulation space in front of the water closet pan that is— (i) at least 1,200mm long and at least 900mm wide, and (ii) clear of door swings and fixtures, other than a toilet paper dispenser or grabrails, c. a circulation space around the water closet pan that complies with AS 1428.1, d. a slip resistant floor surface that achieves a minimum rating of P3 in accordance with AS 4586—2013, e. a wall capable of accommodating the installation of a back rest and grab rail that f. will comply with AS 1428.1. 3) A removable shower screen may be located in the circulation space specified in subsection (2)(c).",
+   "source_named": "Clause 9",
+   "comment_quote": "The toilet within the ensuite of each unit meets the circulation requirements listed above – 900x1200mm provided to front of WC pan.",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "5.10",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 10 – Surface Finishes",
+   "page": 17,
+   "requirement_quote": "Balconies and external paved areas must have surfaces that are slip resistant and comply with— a. the Building Code of Australia, or b. the Standards Australia Handbook SA HB 198:2014, Guide to the specification and testing of slip resistance of pedestrian surfaces, published on 16 June 2014.",
+   "source_named": "Clause 10",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design."
+  },
+  {
+   "ref": "5.11",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 11 – Door Hardware",
+   "page": 18,
+   "requirement_quote": "1) Door handles and hardware for all doors, including entry doors and external doors, must comply with AS 1428.1. 2) To avoid doubt, subsection (1) does not apply to cabinetry.",
+   "source_named": "Clause 11",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design."
+  },
+  {
+   "ref": "5.12",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 12 – Switches and power points",
+   "page": 18,
+   "requirement_quote": "The following requirements apply to switches and powerpoints within the ILU. 1) Switches and power points must— a. comply with AS 1428.1, or b. be capable of complying with AS 1428.1 through future adaptation. 2) Subsection (1) does not apply to— a. remote controls, or b. power points likely to serve appliances that are not regularly moved or turned off.",
+   "source_named": "Clause 12",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design."
+  },
+  {
+   "ref": "5.13",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 13 – Private passenger lifts",
+   "page": 18,
+   "requirement_quote": "The following requirements apply to private lifts within the ILU. 1) This section applies to a private passenger lift that is required by this schedule to be accessible only from inside a particular dwelling. 2) The private passenger lift must— a. be at least 1,100mm wide and at least 1,400mm long, measured from the lift car floor, and b. have a clear indoor landing on all floors serviced by the lift, other than the floor on which the main area of private open space is located, at least 1,540mm long and at least 2,070mm wide, and c. have controls that comply with the applicable lift standard 3) The width of the door opening of the private passenger lift must be at least 900mm. 4) The private passenger lift must not be a stairway platform lift.",
+   "source_named": "Clause 13",
+   "comment_quote": "",
+   "status": "Not applicable"
+  },
+  {
+   "ref": "5.14",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Schedule 4, Clause 14– Application",
+   "page": 18,
+   "requirement_quote": "The standards set out in this Part apply to any seniors housing that consists of h independent living units.",
+   "source_named": "Schedule 4, Clause 14",
+   "comment_quote": "",
+   "status": "",
+   "extraction_note": "No Compliance Summary printed in the body; executive summary lists 5.14 as 'Applicable'."
+  },
+  {
+   "ref": "5.15",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 15 – Bedroom",
+   "page": 18,
+   "page_end": 19,
+   "requirement_quote": "At least one bedroom in an independent living unit that complies with this schedule, section 7 must be located on— a. the same floor as the entry to the unit, or b. a floor serviced by a private passenger lift accessible only from inside the unit.",
+   "source_named": "Clause 15",
+   "comment_quote": "",
+   "status": "Compliant"
+  },
+  {
+   "ref": "5.16",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 16 – Living and Dining Room",
+   "page": 19,
+   "requirement_quote": "The following requirements apply to living areas within the ILU. 1) A living room in an independent living unit must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The living room must have— a. a circulation space that— (i) is clear of all fixtures, and (ii) has a diameter of at least 2,250mm, and b. a telecommunications or data outlet adjacent to a general power outlet.",
+   "source_named": "Clause 16",
+   "comment_quote": "The open plan arrangement of living / dining areas within each of the units provides sufficient area to satisfy SEPP requirements for circulation spaces within living and dining rooms. The requirement for telephone outlet, general purpose outlet and lux levels should be implemented during detailed design.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "5.17",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 17 – Main area of private open space",
+   "page": 19,
+   "requirement_quote": "The main area of private open space for an independent living unit must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling.",
+   "source_named": "Clause 17",
+   "comment_quote": "",
+   "status": "Compliant"
+  },
+  {
+   "ref": "5.18",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 18 – Kitchen",
+   "page": 19,
+   "page_end": 20,
+   "requirement_quote": "The following requirements apply to kitchens within the ILU. 1) A kitchen in an independent living unit must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The kitchen must have a circulation space with a diameter of at least 1,200mm between each bench top, cupboard or large appliance and each other bench top, cupboard or large appliance. 3) Each circulation space specified in subsection (2) must be capable of being increased to a diameter of 1,550mm without— a. relocating the sink, or b. moving a load-bearing wall, or c. breaching another circulation requirement. 4) The kitchen must have the following fittings— a. a bench that includes at least one work surface that is— (i) at least 800mm long, and (ii) clear of obstructions, and (iii) not in the corner of the room, b. a lever tap set with the lever and water source that is within 300mm of the front of the bench, c. a cooktop next to the work surface, d. an isolating switch for the cooktop, e. an oven that— (i) has operative elements between 450mm and 1,250mm above the finished floor level, and (ii) is next to the work surface, f. at least one double general power outlet located within 300mm of the front of a work surface. 5) The cupboards must— a. not be entirely located in the corner of the bench or the corner of the room, and b. face where the user of the fixture is likely to be. 6) An overhead cupboard in the kitchen must be capable of being fitted with “D” pull cupboard handles towards the bottom of the cupboard. 7) A below-bench cupboard in the kitchen must be capable of being fitted with “D” pull cupboard handles towards the top of the cupboard. 8) The lever tap set, cooktop, isolating switch, oven and double general power outlet must— a. not be in the corner of the bench or the corner of the room, and b. face where the user of the fixture is likely to be. 9) Cabinetry below a work surface must be able to be easily removed to allow wheelchair access to the work surface.",
+   "source_named": "Clause 18",
+   "comment_quote": "Kitchens within each unit are provided with 1300mm clear between benches with the capacity to adapt this dimension to 1550mm by moving the bench into the living / dining area. Additional requirements for kitchens as listed above, should be implemented during detailed design.",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "5.19",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 19 – Laundry",
+   "page": 21,
+   "requirement_quote": "The following requirements apply to laundries within the ILU. 1) A laundry in an independent living unit must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The laundry must have the following— a. a circulation space that complies with AS 1428.1 at the approach to any external doors, b. an appropriate space for an automatic washing machine and a clothes dryer, c. a clear space in front of each appliance of at least 1,550mm, d. a slip resistant floor surface that achieves a minimum rating of P3 in accordance with AS 4586—2013, e. continuous accessible path of travel to the main area of private open space or any clothes line provided for the dwelling. 3) The space specified in subsection (2)(c) may overlap with a door swing or the circulation space for a door. 4) For laundry facilities in a cupboard, the cupboard must be capable of being fitted with “D” pull cupboard handles in the following locations— a. for below-bench cupboards—towards the top, b. for overhead cupboards—towards the bottom, c. for floor-to-ceiling doors—between 900mm and 1,100mm above the finished floor level. 5) In this section— laundry includes laundry facilities in a cupboard.",
+   "source_named": "Clause 19",
+   "comment_quote": "Laundries are provided with adequate circulation being in a cupboard configuration – 1550mm clear is provided in front of appliances. Requirements such as floor finish and access to clothes lines to be implemented during preparation of the construction certificate documentation to ensure compliance.",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "5.20",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 20 – Linen storage",
+   "page": 21,
+   "page_end": 22,
+   "requirement_quote": "An independent living unit must have a floor-to-ceiling linen storage cupboard that— a. is at least 600mm wide, and b. has adjustable shelving.",
+   "source_named": "Clause 20",
+   "comment_quote": "Each ILU is provided with a full height linen cupboard – generally located in the hall. The requirement for adjustable shelving is to be implemented during detailed design.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "5.21",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 21 – Lifts access in multi-storey developments",
+   "page": 22,
+   "requirement_quote": "An independent living unit on a storey above the ground storey must be accessible by a lift that complies with the Building Code of Australia, Volume 1, Part E3.",
+   "source_named": "Clause 21",
+   "comment_quote": "At least one lift is provided within each building for access between levels of and offer compliance with regard to the overall size of the lift shaft. The requirement for lifts should be implemented during detailed design.",
+   "status": "Capable of compliance"
+  },
+  {
+   "ref": "5.22",
+   "section": "SEPP – Schedule 4",
+   "building": "ILUs (independent living units)",
+   "title": "Clause 21 – Garbage and recycling",
+   "page": 22,
+   "requirement_quote": "A garbage storage area and a recycling storage area provided for an independent living unit must be accessible by a continuous accessible path of travel from the dwelling entrance.",
+   "source_named": "Clause 21",
+   "comment_quote": "There are three (3) bin holding locations nominated on the site plan – all are in an accessible location. The are positioned adjacent to Building D, Building E and Building A.",
+   "status": "Compliant",
+   "extraction_note": "Body numbers this item 5.22 (title 'Clause 21 – Garbage and recycling'); executive summary lists it as '5.12 Garbage and recycling'."
+  },
+  {
+   "ref": "6.1",
+   "section": "Access, Approach and External Areas – Site Wide",
+   "building": "Site wide",
+   "title": "Approach from Allotment Boundary",
+   "page": 23,
+   "requirement_quote": "The BCA requires that a continuous accessible path of travel be provided from the allotment boundary at the main points of pedestrian entry to the main entrance.",
+   "source_named": "The BCA",
+   "comment_quote": "An accessible path of travel is provided to the building entrance from the allotment boundary along Lorien Way & Kingscliff Street to each of the buildings within the development. Formed pedestrian infrastructure is shown on the site plans.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "6.2",
+   "section": "Access, Approach and External Areas – Site Wide",
+   "building": "Site wide",
+   "title": "Approach from Accessible Carparking",
+   "page": 24,
+   "requirement_quote": "The BCA requires that a continuous accessible path of travel be provided from the accessible carparking areas to the main entrance.",
+   "source_named": "The BCA",
+   "comment_quote": "Carparking for the ILUs is located at the basement carparking level and includes accessible visitor carparking. Lift access is available to each building from the common basement level.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "6.3",
+   "section": "Access, Approach and External Areas – Site Wide",
+   "building": "Site wide",
+   "title": "Approach between Associated Buildings",
+   "page": 24,
+   "requirement_quote": "The BCA requires that a continuous accessible path of travel be provided between associated accessible buildings.",
+   "source_named": "The BCA",
+   "comment_quote": "An accessible path of travel is provided between building entrances. A formed pedestrian infrastructure is shown on the site plans.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "6.4",
+   "section": "Access, Approach and External Areas – Site Wide",
+   "building": "Site wide",
+   "title": "Accessways (Pedestrian Areas Generally)",
+   "page": 24,
+   "requirement_quote": "The accessible path of travel refers to a pathway which is grade restricted and provides wheelchair access as per the requirements of AS1428.",
+   "source_named": "AS1428",
+   "comment_quote": "Footpaths that form the approach to the buildings / link between buildings have a nominal width of 1500mm. Site levels indicate that an accessible path of travel is achievable.",
+   "status": "Capable of compliance"
+  },
+  {
+   "ref": "6.5",
+   "section": "Access, Approach and External Areas – Site Wide",
+   "building": "Site wide",
+   "title": "Accessible Carparking",
+   "page": 24,
+   "page_end": 25,
+   "requirement_quote": "Accessible carparking is required within the development to cater to the RAC Building. For carparking dedicated to the ILUs, refer to Section 5.5.",
+   "source_named": "",
+   "comment_quote": "Accessible visitor carparking is provided for the ILU and in conjunction with the RAC Building. Twenty-eight (28) spaces are provided for the RAC at the basement level with an additional five (5) on grade at the ground level – an accessible space is provided at each location. Twenty-six (26) visitor spaces are provided at the basement level – one of which is an accessible space. The overall configuration of the accessible carparking achieves compliance with current legislation including dimensions of the space and associated shared areas, chevron markings and provision of a bollard.",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "6.6",
+   "section": "Access, Approach and External Areas – Site Wide",
+   "building": "Site wide",
+   "title": "Pedestrian Crossings",
+   "page": 25,
+   "requirement_quote": "",
+   "intro_quote": "There are marked pedestrian crossings at various locations across the site.",
+   "source_named": "",
+   "comment_quote": "Detailed design should address the requirement for kerb ramps aligned across the roadways OR the provision of tactile indicators where the pedestrian crossings are on-grade.",
+   "status": "Capable of compliance"
+  },
+  {
+   "ref": "7.1",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Accessible Entrances",
+   "page": 25,
+   "requirement_quote": "In a building required to be accessible, an accessway must be provided through the principal pedestrian entrance, and not less than 50% of all pedestrian entrances including the principal pedestrian entrance. In a building with a total floor area more than 500 sqm a pedestrian entrance which is not accessible must not be located more than 50m from an accessible pedestrian entrance.",
+   "source_named": "",
+   "comment_quote": "Automatic sliding doors are provided for entrance to the buildings in conjunction with single hinged doorways. The use of automatic opening doors is encouraged as it maximizes access. Entrance doorways achieve compliant circulation areas. Ensure that the selected doors enable a clear width of 850mm. A level threshold hold is achievable at each doorway.",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "7.2",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Extent of Access Generally – BCA",
+   "page": 26,
+   "requirement_quote": "Within a residential development, access for people with disabilities is required from a pedestrian entrance required to be accessible to at least 1 floor containing sole- occupancy units and to the entrance doorway of each sole-occupancy unit located on that level. Where a ramp or a passenger lift is installed, access is required to the entrance doorway of each sole-occupancy unit within the building. Access is also required to and within not less than 1 of each type of room or space for use in common by the residents.",
+   "source_named": "BCA",
+   "comment_quote": "",
+   "status": "Compliant"
+  },
+  {
+   "ref": "7.3",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Circulation Areas",
+   "page": 26,
+   "requirement_quote": "BCA (Clause D4D4) requires the provision of turning spaces and passing areas to corridors to enable wheelchair circulation throughout a building. Turning spaces 1540mm wide by 2070mm long are required within 2m of the end of corridors to enable a wheelchair to turn through 90° and passing areas 1800mm wide by 2000mm long are required every 20m along a corridor unless there is a clear line of sight. Within corridor areas, 1500x1500mm is required to facilitate a 90° turn by a wheelchair. This must be accommodated within accessible areas.",
+   "source_named": "BCA (Clause D4D4)",
+   "comment_quote": "Compliant circulation space has been provided throughout the buildings – corridors are generally; 1650mm wide.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "7.4",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Doorways Generally",
+   "page": 26,
+   "requirement_quote": "AS1428.1 has requirements for doorways within the accessible path of travel to enable independent access for people using a wheelchair.",
+   "source_named": "AS1428.1",
+   "comment_quote": "Doorways within the accessible path of travel generally achieve the required circulation areas. We recommend that fire egress doors achieve a clear opening width of 850mm as per doorways within the accessible path of travel. This permits the use of the landings within fire isolated egress stairs to be used as a shelter in place option for people with disabilities.",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "7.5",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Exempt Areas",
+   "page": 27,
+   "requirement_quote": "BCA Clause D4D5 does not require access for people with disabilities to areas that would be inappropriate due to the particular use of the area or would pose a health and safety risk. This includes the path of travel to these areas.",
+   "source_named": "BCA Clause D4D5",
+   "comment_quote": "Within this development, the following areas are considered to be exempt from requiring access for people with disabilities: plant and service areas, cleaner rooms and the like.",
+   "status": "None specified",
+   "extraction_note": "Body status 'None specified'; executive summary lists 7.5 Exempt Areas as 'Compliant'."
+  },
+  {
+   "ref": "7.6",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Floor Finishes",
+   "page": 27,
+   "requirement_quote": "All floor finishes are to be flush to provide an accessible path of travel throughout the different areas of the building. Maximum allowable construction tolerance is 3mm (5mm for beveled edges) as part of the accessible path of travel.",
+   "source_named": "",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stages"
+  },
+  {
+   "ref": "7.7",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Carpet",
+   "page": 27,
+   "requirement_quote": "BCA requires a maximum carpet pile height of 11mm and carpet backing thickness not exceeding 4 mm.",
+   "source_named": "BCA",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage."
+  },
+  {
+   "ref": "7.8",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Controls",
+   "page": 27,
+   "requirement_quote": "Controls such as light switches, GPOs, alarm keypads, card swipes, etc are to be located within the accessible height range of 900-1100mm above the floor level and not within 500mm of an internal corner to comply with AS1428.1(2009), Clause 14. We recommend that video intercoms be installed at 1200mm affl - this is within the range of common view per AS1428.2 (1992).",
+   "source_named": "AS1428.1(2009), Clause 14; AS1428.2 (1992)",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage."
+  },
+  {
+   "ref": "7.9",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Visual Indication to Glazing",
+   "page": 27,
+   "requirement_quote": "Provide decals to all full height glazing that can be mistaken for a doorway to assist persons with a vision impairment. Decals to be solid and have a minimum 30% luminance contrast to the background colour and be not less than 75mm high located within the height range of 900-1100mm above the finished floor level.",
+   "source_named": "",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage."
+  },
+  {
+   "ref": "7.10",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Tactile Indicators",
+   "page": 28,
+   "requirement_quote": "For a building that is required to be accessible, tactile ground surface indicators must be provided to warn people who are blind or have a vision impairment that they are approaching a stairway (other than a fire isolated stair); an escalator; a moving walkway; a ramp (other than a fire isolated ramp, step ramp, kerb ramp or swimming pool ramp); and in the absence of a suitable barrier, an overhead obstruction less than 2m above the floor level or an accessway ,meeting a vehicular way if there is no kerb or kerb ramp (BCA D4D9). Tactile indicators to be detectable, durable, non-slip and have a minimum 30% luminance contrast to the background color (45% for discrete tactile indicators and 60% for discrete two-tone tactile indicators).",
+   "source_named": "BCA D4D9",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage."
+  },
+  {
+   "ref": "7.11",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Signage",
+   "page": 28,
+   "requirement_quote": "Signage to identify sanitary facilities, hearing augmentation and required exits are to be provided in accordance with BCA Clause D4D7. This includes provision of the International Symbol for Access or International Symbol for Deafness as appropriate. Signage to comply with AS1428.1 (2009), Clause 8.",
+   "source_named": "BCA Clause D4D7; AS1428.1 (2009), Clause 8",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage."
+  },
+  {
+   "ref": "7.12",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Passenger Lifts",
+   "page": 28,
+   "requirement_quote": "Where passenger lifts are provided within a building to facilitate access between levels, they must meet the minimum requirements of the NCC / BCA with regard to the internal lift car size, which is dependent upon the total vertical distance that the lift travels.",
+   "source_named": "NCC / BCA",
+   "comment_quote": "The overall size of the lifts / lift shafts is capable of accommodating a lift car of adequate dimensions for compliance with BCA.",
+   "status": "Capable of compliance"
+  },
+  {
+   "ref": "7.13",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Fire Isolated Egress Stairs",
+   "page": 29,
+   "requirement_quote": "Designated fire egress stairs are not considered public access stairs and therefore are not subject to the requirements of AS1428.1 with the exception of contrasting nosing strips and handrail requirements. These are required per AS1428.1.",
+   "source_named": "AS1428.1",
+   "comment_quote": "Stairs are provided throughout the development to enable egress in the event of a fire. We note the provision of offset treads to maintain a constant height along the length of the handrail per AS1428.1 (2009), Clause 12.",
+   "status": "Capable of compliance"
+  },
+  {
+   "ref": "7.14",
+   "section": "BCA Accessibility Requirements | Buildings A, B, C D, E & F",
+   "building": "Buildings A, B, C, D, E & F",
+   "title": "Slip Resistance (Stairs and Ramps)",
+   "page": 29,
+   "requirement_table": {
+    "columns": [
+     "Application",
+     "Surface Conditions: Dry",
+     "Surface Conditions: Wet"
+    ],
+    "rows": [
+     {
+      "application": "Ramp steeper than 1:14",
+      "dry": "P4 or R11",
+      "wet": "P5 or R12"
+     },
+     {
+      "application": "Ramp steeper than 1:20 but not steeper than 1:14",
+      "dry": "P3 or R10",
+      "wet": "P4 or R11"
+     },
+     {
+      "application": "Tread or Landing surface",
+      "dry": "P3 or R10",
+      "wet": "P4 or R11"
+     },
+     {
+      "application": "Nosing or landing edge strip",
+      "dry": "P3",
+      "wet": "P4"
+     }
+    ]
+   },
+   "requirement_quote": "The BCA defines the following slip resistance requirements for stairs and ramps:",
+   "source_named": "The BCA",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage.",
+   "extraction_note": "Table flattened in the PDF text layer; rebuilt as rows in requirement_table (cell text verbatim)."
+  },
+  {
+   "ref": "8.1",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Accessible Entrance",
+   "page": 29,
+   "page_end": 30,
+   "requirement_quote": "In a building required to be accessible, an accessway must be provided through the principal pedestrian entrance, and not less than 50% of all pedestrian entrances including the principal pedestrian entrance. In a building with a total floor area more than 500 sqm a pedestrian entrance which is not accessible must not be located more than 50m from an accessible pedestrian entrance.",
+   "source_named": "",
+   "comment_quote": "An automatic sliding door is provided for entrance to the building. The use of this type of door is encouraged as it maximizes access for persons with a disability to the tenancy.",
+   "status": "Compliant",
+   "extraction_note": "Body status 'Compliant'; executive summary lists 8.1 Accessible Entrances as 'Compliant configuration'."
+  },
+  {
+   "ref": "8.2",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Tactile Indicators at Entrance",
+   "page": 30,
+   "requirement_quote": "BCA Clause D4D9 states that for a building that is required to be accessible, tactile ground surface indicators must be provided to warn people who are blind or have a vision impairment that they are approaching – in the absence of a suitable barrier – an accessway meeting a vehicular way adjacent to any pedestrian entrance to a building…if there is no kerb or kerb ramp at that point, except for areas exempted by D4D5. If no kerb is provided between the entrance and the driveway area, tactile indicators are required.",
+   "source_named": "BCA Clause D4D9",
+   "comment_quote": "On-grade access is provided between the roadway and the building entrance. While tactile indicators are required in this location, due to the building use as a residential aged care facility, it is likely that a performance solution will be prepared as part of the construction certificate to omit tactile indicators from this location.",
+   "status": "To be addressed during detailed design."
+  },
+  {
+   "ref": "8.3",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Extent of Access Generally – BCA",
+   "page": 30,
+   "requirement_quote": "For the community facilities, access for people with disabilities is required to and within all areas normally used by the occupants. For the residential aged care facility, common areas of the building are required to be accessible from at least one floor of sole occupancy units and to the entrance doorway of each sole occupancy located at that level. It also requires access to and within not less than each type of room or space for use in the common areas of the development. Access must be provided to and within seven (7) sole occupancy units (based on a total of 120).",
+   "source_named": "BCA",
+   "comment_quote": "Access is provided to and with all areas of the community facilities and to common areas of the residential areas. A performance solution is proposed to address the omission of accessible rooms based in the operational requirements of the service provider.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "8.4",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Circulation Areas",
+   "page": 31,
+   "requirement_quote": "BCA (Clause D4D4) requires the provision of turning spaces and passing areas to corridors to enable wheelchair circulation throughout a building. Turning spaces 1540mm wide by 2070mm long are required within 2m of the end of corridors to enable a wheelchair to turn through 90° and passing areas 1800mm wide by 2000mm long are required every 20m along a corridor unless there is a clear line of sight. Within corridor areas, 1500x1500mm is required to facilitate a 90° turn by a wheelchair. This must be accommodated within accessible areas.",
+   "source_named": "BCA (Clause D4D4)",
+   "comment_quote": "Compliant circulation space has been provided throughout the building.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "8.5",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Doorways Generally",
+   "page": 31,
+   "requirement_quote": "AS1428.1 has requirements for doorways within the accessible path of travel to enable independent access for people using a wheelchair.",
+   "source_named": "AS1428.1",
+   "comment_quote": "Doorways within the accessible path of travel generally achieve the required circulation areas. For residential aged care facilities, BCA D2D9(d) requires that the unobstructed width of a door must be not less than 1070mm where it opens from a sole occupancy unit onto a public corridor; 870mm in other residential areas; and 800mm in non- residential areas. We recommend that fire egress doors achieve a clear opening width of 850mm as per doorways within the accessible path of travel. This permits the use of the landings within fire isolated egress stairs to be used as a shelter in place option for people with disabilities.",
+   "status": "Compliant configuration"
+  },
+  {
+   "ref": "8.6",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Doorways within Vestibules and Air-locks",
+   "page": 31,
+   "requirement_quote": "AS1428 has requirements for circulation areas between doorways within vestibules / airlocks to enable independent access for people using a wheelchair. Clause 13.4 requires a minimum dimension of 1450mm between doors. Where a doorway encroaches into the space, 1450mm plus the door leaf width is required.",
+   "source_named": "AS1428; Clause 13.4",
+   "comment_quote": "",
+   "status": "Compliant"
+  },
+  {
+   "ref": "8.7",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Doorways within Vestibules and Air-locks to Ambulant Toilet Cubicles",
+   "page": 32,
+   "requirement_quote": "AS1428 has requirements for circulation areas between doorways within vestibules / airlocks as part of the path of travel to ambulant toilet cubicles to enable independent access for people using a mobility aid. Figure 34(b) requires a minimum dimension of 900mm between doors. Where a doorway encroaches into the space, 900mm plus the door leaf width is required.",
+   "source_named": "AS1428; Figure 34(b)",
+   "comment_quote": "",
+   "status": "Compliant"
+  },
+  {
+   "ref": "8.8",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Hearing Augmentation at Service Counters",
+   "page": 32,
+   "requirement_quote": "For buildings that are required to be accessible, the BCA (Clause D4D8) requires hearing augmentation systems at service counters where the user is screened from the service provider. We note that this may not be relevant to this project. With the implementation of “sneeze screens” as a COVID-19 mitigation measure, the provision of hearing augmentation at service counters has become a critical accessibility issue for people with hearing impairments.",
+   "source_named": "BCA (Clause D4D8)",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design."
+  },
+  {
+   "ref": "8.9",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Hearing Augmentation",
+   "page": 32,
+   "requirement_quote": "For buildings that are required to be accessible, the BCA (Clause D4D8) requires hearing augmentation systems within auditoriums, meeting rooms and the like where an inbuilt amplification system, other than the one used for emergency warning is installed. The following systems can be used: • An induction loop to at least 80% of the floor area; • A system requiring the use of receivers (infrared or the like) to not less than 95%.",
+   "source_named": "BCA (Clause D4D8)",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design."
+  },
+  {
+   "ref": "8.10",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Wheelchair Seating (Cinema)",
+   "page": 32,
+   "requirement_quote": "The BCA Table D4D10 requires not less than 3 wheelchair spaces for every 150 persons or part thereof (1 single space and a group of 2 spaces).",
+   "source_named": "BCA Table D4D10",
+   "comment_quote": "Two (2) wheelchair seating spaces are provided within the cinema at the bottom / entrance level. A performance solution will likely be required to address the location of wheelchair seating as the BCA states that in a cinema of less than 200 seats, wheelchair seating cannot be located in the front row of seats.",
+   "status": "Compliant"
+  },
+  {
+   "ref": "8.11",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Exempt Areas",
+   "page": 33,
+   "requirement_quote": "BCA Clause D4D5 does not require access for people with disabilities to areas that would be inappropriate due to the particular use of the area or would pose a health and safety risk. This includes the path of travel to these areas.",
+   "source_named": "BCA Clause D4D5",
+   "comment_quote": "Within the RAC, the following areas are considered to be exempt from requiring access for people with disabilities: - plant and service areas, - storerooms - dirty linen holds - central kitchen - loading bay - cleaner rooms - BOH staff areas including clinical areas - Comms rooms - laundry",
+   "status": "None specified",
+   "extraction_note": "Body status 'None specified'; executive summary lists 8.12 Exempt Areas as 'Compliant'."
+  },
+  {
+   "ref": "8.12",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Floor Finishes",
+   "page": 33,
+   "requirement_quote": "All floor finishes are to be flush to provide an accessible path of travel throughout the different areas of the building. Maximum allowable construction tolerance is 3mm (5mm for beveled edges) as part of the accessible path of travel.",
+   "source_named": "",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stages"
+  },
+  {
+   "ref": "8.13",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Carpet",
+   "page": 33,
+   "requirement_quote": "BCA requires a maximum carpet pile height of 11mm and carpet backing thickness not exceeding 4 mm.",
+   "source_named": "BCA",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage."
+  },
+  {
+   "ref": "8.14",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Controls",
+   "page": 33,
+   "requirement_quote": "Controls such as light switches, GPOs, alarm keypads, card swipes, etc are to be located within the accessible height range of 900-1100mm above the floor level and not within 500mm of an internal corner to comply with AS1428.1(2009), Clause 14. We recommend that video intercoms be installed at 1200mm affl - this is within the range of common view per AS1428.2 (1992).",
+   "source_named": "AS1428.1(2009), Clause 14; AS1428.2 (1992)",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage."
+  },
+  {
+   "ref": "8.15",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Visual Indication to Glazing",
+   "page": 34,
+   "requirement_quote": "Provide decals to all full height glazing that can be mistaken for a doorway to assist persons with a vision impairment. Decals to be solid and have a minimum 30% luminance contrast to the background colour and be not less than 75mm high located within the height range of 900-1100mm above the finished floor level per AS1428.1, Clause 6.6.",
+   "source_named": "AS1428.1, Clause 6.6",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage."
+  },
+  {
+   "ref": "8.16",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Tactile Indicators",
+   "page": 34,
+   "requirement_quote": "For a building that is required to be accessible, tactile ground surface indicators must be provided to warn people who are blind or have a vision impairment that they are approaching a stairway (other than a fire isolated stair); an escalator; a moving walkway; a ramp (other than a fire isolated ramp, step ramp, kerb ramp or swimming pool ramp); and in the absence of a suitable barrier, an overhead obstruction less than 2m above the floor level or an accessway ,meeting a vehicular way if there is no kerb or kerb ramp (BCA D4D9). Tactile indicators to be detectable, durable, non-slip and have a minimum 30% luminance contrast to the background color (45% for discrete tactile indicators and 60% for discrete two-tone tactile indicators).",
+   "source_named": "BCA D4D9",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage."
+  },
+  {
+   "ref": "8.17",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Signage",
+   "page": 34,
+   "requirement_quote": "Signage to identify sanitary facilities, hearing augmentation and required exits are to be provided in accordance with BCA Clause D4D7. This includes provision of the International Symbol for Access or International Symbol for Deafness as appropriate. Signage to comply with AS1428.1 (2009), Clause 8.",
+   "source_named": "BCA Clause D4D7; AS1428.1 (2009), Clause 8",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage."
+  },
+  {
+   "ref": "8.18",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Handrails to Passageways – Residential Aged Care Facilities",
+   "page": 34,
+   "requirement_quote": "In an aged care building handrails must be provided along both sides of every passageway or corridor used by residents fixed not less than 50mm clear of the wall and where practical continuous for the full length of the corridor.",
+   "source_named": "",
+   "comment_quote": "We understand that a performance solution will likely be prepared as part of the construction certificate to address the omission of handrails to corridors due to operational measures.",
+   "status": "To be addressed during detailed design"
+  },
+  {
+   "ref": "8.19",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Distribution of Accessible Sanitary Facilities",
+   "page": 35,
+   "requirement_quote": "Accessible sanitary facilities are required as follows – these are general requirements and not project specific. • A unisex accessible toilet at each level that provides sanitary facilities. Where more than one bank of toilets is provided at any level, at least 50% of those banks will have an accessible toilet facility. • At each bank of toilets where there is one or more toilets in addition to a unisex accessible sanitary compartment at the bank of toilets, a sanitary compartment suitable for a person with an ambulant disability must be provided for use by males and females. • A unisex accessible shower is required where showers are required by F4D7. • A unisex accessible adult change facility must be provided in some public buildings (not applicable to this development)",
+   "source_named": "BCA / Access Code for Buildings (Clause F4D5); F4D7",
+   "comment_quote": "The distribution of accessible sanitary facilities is as follows: Ground Floor: - Staff Area – one (1) unisex accessible sanitary compartment including a shower (right hand). - Central Kitchen – one (1) unisex accessible sanitary compartment, male ambulant toilet, female ambulant toilet (lefthand). - IL Clubroom - one (1) unisex accessible sanitary compartment (right hand)., male ambulant toilet, female ambulant toilet - Multipurpose room – one (1) unisex accessible sanitary compartment. (right hand). Levels 01, 02 & 03: - two (2) unisex accessible sanitary compartment (both right hand). Technically, male and female ambulant toilets are required in addition to the accessible facility with the staff area at the ground floor – a performance solution could be prepared to address the omission of ambulant cubicles given that they are staff facilities.",
+   "status": "Capable of compliance."
+  },
+  {
+   "ref": "8.20",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Unisex Accessible Sanitary Compartments",
+   "page": 36,
+   "requirement_quote": "",
+   "intro_quote": "Unisex accessible sanitary compartments are provided throughout the building at each level.",
+   "source_named": "",
+   "comment_quote": "Overall room dimensions and the set-out of fixtures is conducive to compliance with current accessibility legislation. Most of the accessible sanitary compartments are a right hand arrangement. Left- and right-hand facilities are required and should be equitably distributed at each level.",
+   "status": "Capable of compliance"
+  },
+  {
+   "ref": "8.21",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Cubicles for People with an Ambulant Disability",
+   "page": 36,
+   "requirement_quote": "",
+   "intro_quote": "Ambulant toilets are provided within this development.",
+   "source_named": "",
+   "comment_quote": "Overall cubicle dimensions and the set-out of fixtures is conducive to compliance with current accessibility legislation.",
+   "status": "Capable of compliance"
+  },
+  {
+   "ref": "8.22",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Unisex Accessible Shower Facility",
+   "page": 36,
+   "requirement_quote": "",
+   "intro_quote": "An accessible shower is required within this development.",
+   "source_named": "",
+   "comment_quote": "Overall dimensions and the set-out of fixtures is conducive to compliance with current accessibility legislation.",
+   "status": "Capable of compliance"
+  },
+  {
+   "ref": "8.23",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Passenger Lifts",
+   "page": 36,
+   "page_end": 37,
+   "requirement_quote": "Where passenger lifts are provided within a building to facilitate access between levels, they must meet the minimum requirements of the NCC / BCA with regard to the internal lift car size, which is dependent upon the total vertical distance that the lift travels.",
+   "source_named": "NCC / BCA",
+   "comment_quote": "The overall size of the lifts / lift shafts is capable of accommodating a lift car of adequate dimensions for compliance with BCA.",
+   "status": "Capable of compliance"
+  },
+  {
+   "ref": "8.24",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Fire Isolated Egress Stairs",
+   "page": 37,
+   "requirement_quote": "Designated fire egress stairs are not considered public access stairs and therefore are not subject to the requirements of AS1428.1 with the exception of contrasting nosing strips and handrail requirements. These are required per AS1428.1.",
+   "source_named": "AS1428.1",
+   "comment_quote": "Stairs are provided throughout the development to enable egress in the event of a fire. We note the provision of offset treads to maintain a constant height along the length of the handrail per AS1428.,1 (2009), Clause 12.",
+   "status": "Capable of compliance"
+  },
+  {
+   "ref": "8.25",
+   "section": "BCA Accessibility Requirements | RAC Building",
+   "building": "RAC Building",
+   "title": "Slip Resistance (Stairs and Ramps)",
+   "page": 37,
+   "requirement_table": {
+    "columns": [
+     "Application",
+     "Surface Conditions: Dry",
+     "Surface Conditions: Wet"
+    ],
+    "rows": [
+     {
+      "application": "Ramp steeper than 1:14",
+      "dry": "P4 or R11",
+      "wet": "P5 or R12"
+     },
+     {
+      "application": "Ramp steeper than 1:20 but not steeper than 1:14",
+      "dry": "P3 or R10",
+      "wet": "P4 or R11"
+     },
+     {
+      "application": "Tread or Landing surface",
+      "dry": "P3 or R10",
+      "wet": "P4 or R11"
+     },
+     {
+      "application": "Nosing or landing edge strip",
+      "dry": "P3",
+      "wet": "P4"
+     }
+    ]
+   },
+   "requirement_quote": "The BCA defines the following slip resistance requirements for stairs and ramps:",
+   "source_named": "The BCA",
+   "comment_quote": "",
+   "status": "To be addressed during detailed design stage.",
+   "extraction_note": "Table flattened in the PDF text layer; rebuilt as rows in requirement_table (cell text verbatim)."
+  }
+ ]
+}

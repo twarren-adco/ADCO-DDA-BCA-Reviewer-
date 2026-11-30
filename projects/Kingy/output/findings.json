@@ -15,7 +15,8 @@
    "RAC",
    "Basement / site"
   ],
-  "example": true
+  "example": true,
+  "review_scope": "Test run (no standards library): RAC building - sanitary facilities, doors, fire stairs and balustrades - against the BCA report, access report and FER as quoted."
  },
  "findings": [
   {
@@ -36,23 +37,6 @@
    "rfi_to": "Certifier"
   },
   {
-   "id": "EXAMPLE-RMP-001",
-   "building": "Building C",
-   "level": "Ground",
-   "category": "Ramps",
-   "item": "Example of a ramp with no construction tolerance",
-   "sheet": "PLA-AR-C-1000 Rev C5",
-   "location": "Entry ramp",
-   "source": "AS 1428.1",
-   "clause": "[from library]",
-   "requirement": "[Quoted word for word from AS 1428.1 once the standards connection is live]",
-   "drawing_shows": "Shows how this status reads: ramp gradient noted 1:14, which is the limit. ADCO's margin flags anything from 1:14 to 1:16.1. Compliant on paper, but no allowance for site variation in slab levels or finishes.",
-   "basis": "Printed dimension",
-   "status": "No construction tolerance",
-   "action": "Ask the architect to design the ramp at 1:16.5 or flatter (or lengthen it) so the built ramp stays within 1:14 allowing for construction tolerance.",
-   "rfi_to": "Architect"
-  },
-  {
    "id": "GEN-002",
    "building": "Basement / site",
    "level": "All",
@@ -63,28 +47,11 @@
    "source": "FER Rev 02",
    "clause": "5.1",
    "requirement": "50% Architectural Drawing Set / B2 / Plus Architects / 23.01.2026",
-   "drawing_shows": "The FER was prepared from the 50% set Rev B2 (23/01/2026). The current set is the tender issue Rev C5 (24/07/2026).",
+   "drawing_shows": "FER Rev 02 lists only \"50% Architectural Drawing Set B2 Plus Architects 23.01.2026\" (Table 33, p.119) and a BCA report by \"Building Certification Consultants 10.10.2025\". The pack reviewed is the tender issue dated 24/07/2026 and the current BCA report is SWP R2.1 (Aug 2026). The FER also has internal inconsistencies, e.g. Performance Solution 4 names RAC 4 in Table 20 but not in its description (p.71), and Performance Solution 1 gives Building B's DTS distance as 12 m (p.13, p.50) and 6 m (p.27, p.51).",
    "basis": "Document text",
    "status": "Unable to verify",
    "action": "Please confirm the FER Rev 02 assessment remains valid for the tender drawings Rev C5, or issue an updated FER.",
    "rfi_to": "Fire engineer"
-  },
-  {
-   "id": "EGR-001",
-   "building": "Basement / site",
-   "level": "Basement",
-   "category": "Egress",
-   "item": "Travel distance in the common basement",
-   "sheet": "FER Rev 02, Table 5",
-   "location": "Common basement",
-   "source": "FER Rev 02",
-   "clause": "PS1 (D2D5)",
-   "requirement": "Up to 46 m in lieu of 40 m to the nearest exit in the common basement carpark",
-   "drawing_shows": "Extended travel distances in the basement rely on Performance Solution 1 (34 m to a point of choice, 46 m to the nearest exit).",
-   "basis": "Document text",
-   "status": "Performance Solution required",
-   "action": "Check the tender layout keeps within the distances the FER assessed. Measure on calibrated basement plans once the review runs.",
-   "ps_ref": 1
   },
   {
    "id": "GEN-003",
@@ -103,23 +70,6 @@
    "action": "FER Table 5 and Section 3.1.1 give different DTS distances for Building B (12 m and 6 m). Please confirm which applies and correct the FER.",
    "rfi_to": "Fire engineer",
    "ps_ref": 1
-  },
-  {
-   "id": "STR-001",
-   "building": "Basement / site",
-   "level": "All",
-   "category": "Stairs and balustrades",
-   "item": "Fire stair width reduced by hydrants",
-   "sheet": "FER Rev 02, Table 5",
-   "location": "Fire-isolated stairs",
-   "source": "FER Rev 02",
-   "clause": "PS14 (D2D8)",
-   "requirement": "the remaining unobstructed width reduced to approximately 800 mm in lieu of the required 1,000 mm.",
-   "drawing_shows": "Hydrants in the fire-isolated stairs reduce the clear width to about 800 mm. Relies on Performance Solution 14.",
-   "basis": "Document text",
-   "status": "Performance Solution required",
-   "action": "Confirm stair widths on the stair sheets match the FER's 800 mm assumption.",
-   "ps_ref": 14
   },
   {
    "id": "GEN-004",
@@ -154,69 +104,232 @@
    "evidence_asset": "6eba7e41f1f714c08cf1eac82c7d18a7"
   },
   {
-   "id": "EXAMPLE-SAN-002",
+   "id": "STR-001",
    "building": "RAC",
-   "level": "Levels 1-3",
-   "category": "Sanitary facilities",
-   "item": "Pan and grabrail setout, ensuite type T01",
-   "sheet": "PLA-AR-RAC-4001 Rev C6",
-   "location": "Plan 1, ensuite",
-   "source": "AS 1428.1",
-   "clause": "[from library]",
-   "requirement": "[Quoted word for word from AS 1428.1 once the standards connection is live]",
-   "drawing_shows": "Ensuite plan shows the pan and shower but no setout dimensions to the pan centreline or front of pan.",
-   "basis": "Visual",
-   "status": "Not shown on drawings",
-   "action": "Please provide a dimensioned 1:20 plan and elevations of ensuite type T01 showing pan centreline to the side wall, front of pan, grabrails and basin setout.",
+   "level": "Level 3",
+   "category": "Stairs and balustrades",
+   "item": "Fire stair FS RAC 4: barrier at the Level 3 top landing below 1 m",
+   "sheet": "PLA-AR-RAC-3003 Rev C4",
+   "location": "FS RAC 4, Section 01, top landing at Level 3",
+   "source": "SWP BCA Report (Buildings B, C & RACF) R2.1, Aug 2026, p.45 (quoting NCC 2022 A2)",
+   "clause": "D3D18",
+   "requirement": "Barriers must generally not be less than 865mm for stairways and ramps and 1m in all other cases. [Test run: requirement as quoted in the consultant report; not yet checked against the NCC / AS 1428.1 library.]",
+   "drawing_shows": "Balustrade height dimensioned 900 at the Level 3 top landing, the same 900 as on the flights. SWP raises the same item (section 10.1 item 7, p.12: \"Fire stair balustrades along the top landings must generally less than the required 1m ... (see FS C2 \u2013 Basement and FS RAC4 \u2013 Level 3 mark-ups below)\"), so it is still open on the tender set. FS RAC 1 (PLA-AR-RAC-3000) also shows 900 at its top flight: check it too.",
+   "basis": "Printed dimension",
+   "status": "Non-compliant",
+   "action": "Raise the balustrade along the Level 3 top landing of FS RAC 4 (and any other top landing over 500 mm long, incl. FS RAC 1) to at least 1000 mm, and show the height on the stair sections.",
    "rfi_to": "Architect",
    "evidence": {
-    "file": "drawings/Architectural Combined [p430-440].pdf",
-    "page": 4,
+    "file": "drawings/Architectural Combined [p425-429].pdf",
+    "page": 5,
     "region": [
-     340,
-     700,
-     720,
-     1130
+     1250,
+     600,
+     1700,
+     830
     ],
     "mark": [
-     430,
-     1000
+     1376,
+     694
     ]
    },
-   "evidence_asset": "45683b037ef622eff30ee6558c7ca244"
+   "evidence_asset": "411a31794c9e016c04131d488cc1fe56"
   },
   {
-   "id": "EXAMPLE-DOR-001",
+   "id": "STR-002",
    "building": "RAC",
-   "level": "All",
-   "category": "Doors",
-   "item": "Luminance contrast of doors and frames",
-   "sheet": "Finishes schedule",
-   "location": "Accessible paths of travel",
-   "source": "AS 1428.1",
-   "clause": "[from library]",
-   "requirement": "[Quoted word for word from AS 1428.1 once the standards connection is live]",
-   "drawing_shows": "Luminance contrast can't be confirmed from drawings.",
-   "basis": "-",
-   "status": "Unable to verify",
-   "action": "Request luminance contrast test results or LRV values for door leaves, frames and adjacent walls at practical completion."
+   "level": "All levels",
+   "category": "Stairs and balustrades",
+   "item": "Fire stair risers within 10 mm of the 190 mm maximum",
+   "sheet": "PLA-AR-RAC-3000 to 3003 Rev C4",
+   "location": "FS RAC 1 to 4",
+   "source": "SWP BCA Report (Buildings B, C & RACF) R2.1, Aug 2026, p.44 (quoting NCC 2022 A2)",
+   "clause": "D3D14",
+   "requirement": "risers 115mm min 190 mm max - going 250mm min 355mm max - 2R+G 550mm min 700mm max. [Test run: requirement as quoted in the consultant report; not yet checked against the NCC / AS 1428.1 library.]",
+   "drawing_shows": "Risers noted 19 @ 189.5 (Ground to Level 1, all four stairs), 22 @ 186.4 (Basement to Ground, FS RAC 1 and 2) and 18 @ 180.6 (FS RAC 2). Limit 190; margin left 0.5 mm, 3.6 mm and 9.4 mm, inside ADCO's 10 mm site allowance. 18 @ 177.8 (Levels 1 to 3) is clear.",
+   "basis": "Printed dimension",
+   "status": "No construction tolerance",
+   "action": "Ask the architect and structural engineer to confirm slab and finish tolerances for these flights, or add a riser (e.g. Ground to Level 1 at 20 risers = 180 mm) so the built riser stays at or below 190 mm.",
+   "rfi_to": "Architect",
+   "evidence": {
+    "file": "drawings/Architectural Combined [p425-429].pdf",
+    "page": 2,
+    "region": [
+     1500,
+     150,
+     1790,
+     1010
+    ]
+   },
+   "evidence_asset": "20dd67a0614aeb40a6cea7fe37dfea66"
   },
   {
-   "id": "EXAMPLE-ACC-001",
-   "building": "Building A",
-   "level": "Ground",
-   "category": "Accessways and paths of travel",
-   "item": "Example of a non-compliant item",
-   "sheet": "PLA-AR-A-1000 Rev C5",
-   "location": "Grid reference",
-   "source": "NCC 2022 Vol 1",
-   "clause": "[from library]",
-   "requirement": "[Quoted word for word from the NCC once the standards connection is live]",
-   "drawing_shows": "Shows how a failed check reads: the measured or printed value, where it is, and what the requirement asks for.",
-   "basis": "Calibrated geometry 1:100",
-   "status": "Non-compliant",
-   "action": "Example wording. Please amend the layout to provide the required clear width and reissue.",
+   "id": "STR-003",
+   "building": "RAC",
+   "level": "All levels",
+   "category": "Stairs and balustrades",
+   "item": "Fire stair goings at the 250 mm minimum",
+   "sheet": "PLA-AR-RAC-3000 to 3003 Rev C4",
+   "location": "FS RAC 1 to 4, all flights",
+   "source": "SWP BCA Report (Buildings B, C & RACF) R2.1, Aug 2026, p.44 (quoting NCC 2022 A2)",
+   "clause": "D3D14",
+   "requirement": "risers 115mm min 190 mm max - going 250mm min 355mm max - 2R+G 550mm min 700mm max. [Test run: requirement as quoted in the consultant report; not yet checked against the NCC / AS 1428.1 library.]",
+   "drawing_shows": "Goings noted @250MM on every flight (one flight of FS RAC 3 at 300). Limit 250 minimum: designed exactly at the limit, no allowance for site variation. 2R + G = 629 (189.5 risers), inside 550 to 700.",
+   "basis": "Printed dimension",
+   "status": "No construction tolerance",
+   "action": "Confirm the goings can be built at 250 mm or more after nosings and finishes, or increase the going (e.g. 255 to 260) where the stair core allows.",
    "rfi_to": "Architect"
+  },
+  {
+   "id": "FIR-001",
+   "building": "RAC",
+   "level": "Ground",
+   "category": "Fire services and safety",
+   "item": "Vision panels to RAC fire stair discharge doors (FER Performance Solution 4)",
+   "sheet": "PLA-AR-OA-6004 Rev C3, PLA-AR-OA-6002 Rev C3",
+   "location": "Discharge doors of fire stairs RAC 1, RAC 3 and RAC 4",
+   "source": "FER Rev 02 (ADP Consulting), 29 Jul 2026, p.74",
+   "clause": "Performance Solution 4 (D2D12)",
+   "ps_ref": "4",
+   "requirement": "Fire doors fitted with compliant vision panel shall be provided to the discharge doors of fire isolated stair B2 of Building B and fire isolated stairs RAC1, RAC3 and RAC4 of the RAC Building",
+   "drawing_shows": "Door schedule rows for the RAC fire egress door types D51.A, D53.E and D53.G have the Vision Panel column blank, and door type D51 (OA-6002) is drawn as a plain leaf with no vision panel.",
+   "basis": "Document text",
+   "status": "Not shown on drawings",
+   "action": "Show vision panels on the RAC 1, RAC 3 and RAC 4 discharge doors (door schedule and door type elevations), as FER Performance Solution 4 requires, or confirm with the fire engineer.",
+   "rfi_to": "Architect",
+   "evidence": {
+    "file": "drawings/Architectural Combined [p56-66].pdf",
+    "page": 4,
+    "region": [
+     990,
+     40,
+     1260,
+     640
+    ]
+   },
+   "evidence_asset": "679a84cea89d9bf9b2cee320c2565920"
+  },
+  {
+   "id": "DOR-001",
+   "building": "RAC",
+   "level": "All levels",
+   "category": "Doors",
+   "item": "Accessible WC doors: 865 clear opening",
+   "sheet": "PLA-AR-OA-6004 Rev C3",
+   "location": "Door types D02.A and D02.C (accessible and household WCs, e.g. clubroom ACC, HHF06 WCs)",
+   "source": "Access Report (purple apple access) Rev 4, 5 Nov 2024, item 8.5, p.31",
+   "clause": "D2D9(d) / AS 1428.1 (as cited by the access consultant)",
+   "requirement": "We recommend that fire egress doors achieve a clear opening width of 850mm as per doorways within the accessible path of travel. ... BCA D2D9(d) requires that the unobstructed width of a door must be not less than 1070mm where it opens from a sole occupancy unit onto a public corridor; 870mm in other residential areas; and 800mm in non- residential areas. [Test run: requirement as quoted in the consultant report; not yet checked against the NCC / AS 1428.1 library.]",
+   "drawing_shows": "Clear opening scheduled 865 for D02.A and D02.C on every RAC level. Against 850: 15 mm over, inside ADCO's 40 mm allowance. Against the 870 \"other residential areas\" width the access report cites: 5 mm short, if that width applies to the household WCs.",
+   "basis": "Printed dimension",
+   "status": "No construction tolerance",
+   "action": "Confirm which minimum applies to the household and common WC doors (850 accessible / 870 residential). Increase the leaf to 1020 (about 965 clear) or confirm the 865 clear opening is achievable after hardware and stops.",
+   "rfi_to": "Access consultant",
+   "evidence": {
+    "file": "drawings/Architectural Combined [p56-66].pdf",
+    "page": 6,
+    "region": [
+     40,
+     966,
+     1240,
+     1110
+    ],
+    "mark": [
+     1180,
+     1038
+    ]
+   },
+   "evidence_asset": "4bd6e797a91749532eb857ed1bd3ed1e"
+  },
+  {
+   "id": "DOR-002",
+   "building": "RAC",
+   "level": "Ground",
+   "category": "Doors",
+   "item": "Clear opening not scheduled for RAC external single doors",
+   "sheet": "PLA-AR-OA-6004 Rev C3",
+   "location": "Door types D04.C, D04.D and D04.E",
+   "source": "Access Report (purple apple access) Rev 4, 5 Nov 2024, item 8.5, p.31",
+   "clause": "AS 1428.1 (as cited)",
+   "requirement": "AS1428.1 has requirements for doorways within the accessible path of travel to enable independent access for people using a wheelchair. [Test run: requirement as quoted in the consultant report; not yet checked against the NCC / AS 1428.1 library.]",
+   "drawing_shows": "The Clear Opening column is blank for D04.C (920 leaf), D04.D (920 leaf) and D04.E (620 leaf). Every other RAC door type has a clear opening.",
+   "basis": "Document text",
+   "status": "Not shown on drawings",
+   "action": "Add clear openings for D04.C, D04.D and D04.E and confirm whether any is on an accessible path of travel.",
+   "rfi_to": "Architect",
+   "evidence": {
+    "file": "drawings/Architectural Combined [p56-66].pdf",
+    "page": 6,
+    "region": [
+     40,
+     1030,
+     1180,
+     1190
+    ]
+   },
+   "evidence_asset": "8c71a1b715bd1bffd3da1363b1bab455"
+  },
+  {
+   "id": "STR-004",
+   "building": "RAC",
+   "level": "All levels",
+   "category": "Stairs and balustrades",
+   "item": "Contrasting nosing strips not shown on the RAC fire stairs",
+   "sheet": "PLA-AR-RAC-3000 to 3003 Rev C4",
+   "location": "FS RAC 1 to 4",
+   "source": "Access Report (purple apple access) Rev 4, 5 Nov 2024, item 8.24, p.37",
+   "clause": "AS 1428.1 (as cited)",
+   "requirement": "Designated fire egress stairs are not considered public access stairs and therefore are not subject to the requirements of AS1428.1 with the exception of contrasting nosing strips and handrail requirements. These are required per AS1428.1. [Test run: requirement as quoted in the consultant report; not yet checked against the NCC / AS 1428.1 library.]",
+   "drawing_shows": "No nosing strip, contrast or nosing detail is noted on the four RAC stair sheets. SWP D3D14 (p.44) also requires tread or nosing strips with a slip-resistance classification.",
+   "basis": "Document text",
+   "status": "Not shown on drawings",
+   "action": "Note or detail contrasting, slip-resistant nosing strips on the RAC fire stairs (reference the finishes schedule).",
+   "rfi_to": "Architect"
+  },
+  {
+   "id": "FIR-002",
+   "building": "RAC",
+   "level": "Ground",
+   "category": "Fire services and safety",
+   "item": "Bollards between the porte coch\u00e8re and the FS RAC 4 discharge path",
+   "sheet": "PLA-AR-OA-0002, PLA-AR-RAC-1000, PLA-AR-RAC-1051",
+   "location": "Porte coch\u00e8re / main entry / FS RAC 4 discharge",
+   "source": "SWP BCA Report (Buildings B, C & RACF) R2.1, Aug 2026, section 10.1 item 5, p.11",
+   "clause": "D2D15 (Discharge from exits)",
+   "requirement": "Bollards separating the pedestrian access and egress path between the RACF port cochere and main entry sliding doors and fire stair FS RAC4 discharge door should be illustrated.",
+   "drawing_shows": "No bollards are noted on the site plan or the RAC ground floor plans checked (text search; a bollard symbol may still be drawn).",
+   "basis": "Document text",
+   "status": "Not shown on drawings",
+   "action": "Show and label the bollards along the porte coch\u00e8re egress path, as the certifier asks.",
+   "rfi_to": "Architect"
+  },
+  {
+   "id": "SAN-001",
+   "building": "RAC",
+   "level": "Levels 1 to 3",
+   "category": "Sanitary facilities",
+   "item": "Household accessible WCs: door swing and room size",
+   "sheet": "PLA-AR-RAC-4717 Rev C4, PLA-AR-RAC-4718",
+   "location": "HHF06 WC North and South",
+   "source": "NOT IN LIBRARY",
+   "clause": "",
+   "requirement": "",
+   "drawing_shows": "Both rooms are mirror images (one left-hand, one right-hand per level, which answers the access report's 8.20 point). The doors swing inward across the dashed circulation zones, and the South WC is 1924 wide against 2113 for the North WC. AS 1428.1 is not in the library, so circulation spaces can't be checked here.",
+   "basis": "Printed dimension",
+   "status": "Unable to verify",
+   "action": "Ask the access consultant to confirm the HHF06 WCs (North 2113 x 2643, South 1924 wide) meet AS 1428.1 circulation spaces with the inward-opening doors.",
+   "rfi_to": "Access consultant",
+   "evidence": {
+    "file": "drawings/Architectural Combined [p507-517].pdf",
+    "page": 2,
+    "region": [
+     100,
+     150,
+     560,
+     720
+    ]
+   },
+   "evidence_asset": "15530f2451bd85972dff2a9ed760b2a0"
   }
  ]
 }

@@ -1,0 +1,1017 @@
+{
+  "report": {
+    "file": "FER Rev 02",
+    "firm": "ADP Consulting",
+    "ref": "Project No. BNE0732",
+    "title": "Uniting Kingscliff Fire Engineering Report",
+    "revision": "02",
+    "date": "29 July 2026",
+    "ncc_edition": "NCC 2022, Amendment 2",
+    "page_basis": "Each page prints its own page number, which equals the PDF page index + 1 on all 128 pages; page numbers below are the printed numbers."
+  },
+  "based_on": [
+    {
+      "quote": "50% Architectural Drawing Set B2 Plus Architects 23.01.2026",
+      "page": 119,
+      "fields": {
+        "document": "50% Architectural Drawing Set",
+        "revision": "B2",
+        "author": "Plus Architects",
+        "date": "23.01.2026"
+      }
+    },
+    {
+      "quote": "BCA Assessment Report 02 Building Certification Consultants 10.10.2025",
+      "page": 119,
+      "fields": {
+        "document": "BCA Assessment Report",
+        "revision": "02",
+        "author": "Building Certification Consultants",
+        "date": "10.10.2025"
+      }
+    },
+    {
+      "quote": "The document has been developed based on the project specific documentation provided in Table 33",
+      "page": 119
+    }
+  ],
+  "solutions": [
+    {
+      "ref": "Performance Solution 1",
+      "clauses": [
+        "D2D5"
+      ],
+      "where": "In Building B And Site Wide Basement",
+      "description_quote": "Performance Solution to permit extended distances in the following area: In The Common Basement: > Up to 34 m in lieu of 20 m to a point of choice of exits in the common basement carpark > Up to 46 m in lieu of 40 m to the nearest exit in the common basement carpark In Building B: On residential levels: > Distance of travel to a Point of Choice of exits from the entry door of an SOU is up to 14 m in lieu of 12 m.",
+      "page": 50,
+      "assessed_quote": "Up to 34 m in lieu of 20 m to a Point Of Choice (POC) of exits in the common basement carpark as shown in Figure 35 • Up to 46 m in lieu of 40 m to the nearest exit in the common basement carpark as shown in Figure 35 • Up to 14 m in lieu of 6 m to a point of choice of exits in residential corridor of Building B as shown in Figure 36",
+      "assessed_page": "50-51",
+      "conditions": [
+        {
+          "quote": "All of the buildings are provided a sprinkler system throughout",
+          "page": 55
+        },
+        {
+          "quote": "An over and above smoke detection system shall be provided in public corridors of subject buildings that are protected by sprinkler system throughout",
+          "page": 55
+        },
+        {
+          "quote": "SOU doorways are to be provided with self-closing fire doors with medium temperature smoke seals on three sides (top and sides)",
+          "page": 55
+        },
+        {
+          "quote": "Service cupboards within the public corridor shall be provided with smoke seals on three sides (top and sides)",
+          "page": 55
+        },
+        {
+          "quote": "Storage cupboards within the public corridor shall be fire rated to -/60/60 and provided with smoke seals on three sides (top and sides)",
+          "page": 55
+        },
+        {
+          "quote": "An over and above smoke detection system complying with Section 7 of AS 1670.1 shall be provided to all basement carparks",
+          "page": 55
+        },
+        {
+          "quote": "An enhanced carpark ventilation system shall be provided. Mechanical ventilation systems in the basement carpark shall be provided with smoke rated fans and be connected to fire essential supply, and achieve 6 ACH when running in fire mode.",
+          "page": 55
+        },
+        {
+          "quote": "Any openings in the ceiling spaces between SOUs, or between SOUs and public corridors, shall be fitted with fire and smoke dampers in accordance with NCC DtS provisions.",
+          "page": 55
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 2",
+      "clauses": [
+        "E2D8"
+      ],
+      "where": "In Building A:",
+      "description_quote": "To permit the FDCIE locate along an egress path such that when the FDCIE cabinet door is held open while maintaining a 1 m clearance in front of the cabinet, the remaining unobstructed egress width available is 760 mm in lieu of 1 m.",
+      "page": 56,
+      "assessed_quote": "The Performance Solution permitted the FDCIE to be located within a cabinet along the public corridor on Ground Level. When the FDCIE cabinet door is held open while maintaining a 1 m clearance in front of the cabinet for fire brigade operations, the remaining unobstructed egress width is approximately 760 mm in lieu of at least 1 m, as illustrated in Figure 38.",
+      "assessed_page": 57,
+      "conditions": [
+        {
+          "quote": "Building A shall be provided with an automatic sprinkler system throughout",
+          "page": 60
+        },
+        {
+          "quote": "Residential corridor shall generally be kept as a circulation space. Furniture and bins shall not be permitted within the residential corridor. Weekly inspection shall be conducted to ensure minimum random storage of combustibles are permitted within the residential corridor.",
+          "page": 60
+        },
+        {
+          "quote": "An unobstructed egress width of 760 mm shall be maintained when the FDCIE door is in the open position.",
+          "page": 60
+        },
+        {
+          "quote": "Multiple egress directions are provided such that occupants can evacuate without the need to pass in front of the FDCIE",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 3",
+      "clauses": [
+        "C3D15"
+      ],
+      "where": "In Building B:",
+      "description_quote": "Permitting an aggregate residential corridor length of up to 44 m in lieu of 40 m without smoke proof separation on Ground Level of Building B",
+      "page": 61,
+      "assessed_quote": "The Performance Solution permits an aggregate corridor length of up to 44 m in lieu of 40 m on Ground Floor of Building B.",
+      "assessed_page": 61,
+      "conditions": [
+        {
+          "quote": "Enhanced smoke detection system shall be provided within the residential corridor",
+          "page": 69
+        },
+        {
+          "quote": "Medium temperature smoke seals shall be provided to 3 sides (bottom of doors do not require smoke seals) of services doors and SOU entry doors.",
+          "page": 69
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 4",
+      "clauses": [
+        "D2D12"
+      ],
+      "where": "In Building B, C and RAC:",
+      "description_quote": "To permit the following fire isolated stairs to discharge internally or to a partially covered space, in lieu of to a road of open space: In Building B > Fire Stair B2 discharging into Ground Level Lobby In Building C > Fire Stair C1 discharging into a partially covered space > Fire Stair C2 discharging into a partially covered space In RAC Building > Fire Stair RAC1 discharging into a partially covered space > Fire Stair RAC3 discharging into a partially covered space > Fire Stair RAC4 discharging into Porte Cochere",
+      "page": 70,
+      "assessed_quote": "The Performance Solution permits the following fire isolated stairs to discharge internally: Building B: • Fire Stair B2 Building C: • Fire Stair C1 • Fire Stair C2 RAC Building: • Fire Stair RAC 1 • Fire Stair RAC 3",
+      "assessed_page": 71,
+      "conditions": [
+        {
+          "quote": "Ground Level lobby is to be maintained as a sterile space with no storage or combustible material",
+          "page": 74
+        },
+        {
+          "quote": "Fire doors fitted with compliant vision panel shall be provided to the discharge doors of fire isolated stair B2 of Building B and fire isolated stairs RAC1, RAC3 and RAC4 of the RAC Building to alert occupants travelling to alternative exit when the primary exit is compromised by a fire",
+          "page": 74
+        },
+        {
+          "quote": "Directional signages shall be provided to RAC Stairs 1 and 3 to guide occupants egress towards the partial open spaces in lieu of the residential lobby.",
+          "page": 74
+        },
+        {
+          "quote": "Internal linings to the public corridors on residential levels within all buildings are to comply with NCC Specification 7 for non-sprinkler protected buildings",
+          "page": 74
+        },
+        {
+          "quote": "The Porte Cochere shall be maintained as a circulation space for picking up and dropping off of occupants. Weekly inspection shall include visual inspection and removal of any random storage.",
+          "page": 74
+        },
+        {
+          "quote": "The Porte Cochere shall include non-combustible materials only in accordance with Clause C2D10 of the NCC",
+          "page": 74
+        },
+        {
+          "quote": "A signage that states “Pick up and Drop Off Only” and the like shall be included in the Porte Cochere area.",
+          "page": 74
+        },
+        {
+          "quote": "Fire doors serving as required exits shall be fitted with vision panels tested in accordance with AS 1530.4 and constructed in accordance with AS 1905, ensuring that the inclusion of the vision panel does not reduce the insulation performance of the fire door.",
+          "page": 35
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 5",
+      "clauses": [
+        "D2D12"
+      ],
+      "where": "In Building B and C",
+      "description_quote": "To permit fire isolated stairs C1 and C2 and B1 to discharge within 6 m of unprotected openings of the same building.",
+      "page": 75,
+      "assessed_quote": "The Performance Solution has permitted occupants discharging from Fire Isolated Stair C1 and C2 to pass within 6 m of an unprotected opening of the same building, being the auto doors to the ground floor lobby as illustrated in Figure 51 and Figure 52. In addition, the four buildings on the site are considered to form a single building due to the shared common basement. As illustrated in Figure 53, a technical non-compliance therefore arises where occupants evacuating from Fire-Isolated Stair C2 in Building C are required to pass within 6 m of an unprotected opening from Building B.",
+      "assessed_page": 76,
+      "conditions": [
+        {
+          "quote": "An internal wall wetting sprinkler shall be provided to the glazed opening of the SOU of Building C within 6m of an egress path, in accordance with Clause C4D5 of the NCC",
+          "page": 81
+        },
+        {
+          "quote": "The Ground Floor lobby shall be kept as a sterile space, furniture, bins and other storage shall not be permitted in Ground Floor lobby",
+          "page": 81
+        },
+        {
+          "quote": "Directional exit signage shall be installed on the path of discharge from fire-isolated stairs of Buildings B and C, notifying occupants on the availability of egress paths in two alternative directions as shown in Figure 15 and Figure 18.",
+          "page": 48
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 6",
+      "clauses": [
+        "D3D13"
+      ],
+      "where": "In RAC Building",
+      "description_quote": "To permit occupants discharging from Fire Stair 3 of the RAC building to pass through a non fire rated roof.",
+      "page": 82,
+      "assessed_quote": "In this case, the ground level has been considered the roof of the basement levels. Occupants discharging from Fire Stair 3 of the RAC building are required to pass by the horizontal openings (stormwater drains) in the slab covering the detention water tank located in the basement. The stormwater drain openings are located within 3 m of the egress paths as illustrated in Figure 56.",
+      "assessed_page": 82,
+      "conditions": [
+        {
+          "quote": "The roof of detention tank shall be maintained as an egress route and kept free from storage of combustibles.",
+          "page": 84
+        },
+        {
+          "quote": "Building operation plan shall ensure storm water drains are regularly cleaned and kept free from leaves and foliage.",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 7",
+      "clauses": [
+        "E1D2"
+      ],
+      "where": "Site Wide",
+      "description_quote": "To permit the fire brigade booster assembly serving the entire precinct to locate remote from the principle vehicular access",
+      "page": 85,
+      "assessed_quote": "The Performance Solution permits a departure from Clause E1D2 of the NCC and AS 2419.1:2021 by permitting the fire brigade booster assembly to be located remote from the principal vehicular access point for fire brigade pumping appliances serving Stage 1 via Lorien Way.",
+      "assessed_page": 85,
+      "conditions": [
+        {
+          "quote": "Hydrant coverage is provided throughout each building, hydrant outlets are generally located within fire stairs, except for where permitted in Section [4.11]",
+          "page": 87
+        },
+        {
+          "quote": "Each of the buildings are protected by automatic sprinkler system throughout.",
+          "page": 87
+        },
+        {
+          "quote": "Hydrant block plans indicating location of fire brigade booster and vehicular access point to Stage 1 via Lorien Way shall be provided at each FDCIE within the site and to provide direction for attending fire brigades.",
+          "page": 87
+        },
+        {
+          "quote": "The booster assembly will be identified by a visual alarm device (VAD) in accordance with Clause 7.3.2 of AS 2419.1-2021.",
+          "page": 86
+        },
+        {
+          "quote": "A block plan shall be provided at the main vehicular entrance to Stage 1 on Lorien Way, as well as at each Fire Detection Control Indicating Equipment (FDCIE) within the site. These plans shall identify the location of the fire brigade booster assembly and the access route to it via Lorien Way, Beach Street, and Kingscliff Street. The block plan shall also outline the locations of Buildings A, B, C, and the RAC building, along with the corresponding access pathways from that entry point.",
+          "page": 86
+        },
+        {
+          "quote": "A block plan shall be provided next to the fire brigade booster assembly indicating the path to the main vehicle entry to Stage 1 via Kingscliff Street, Beach street and Lorien Way and outlining the locations and pathways to buildings A, B, C and RAC from that entry.",
+          "page": 48
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 8",
+      "clauses": [
+        "C2D2",
+        "S5C11",
+        "E1D4",
+        "E2D11",
+        "E2D21"
+      ],
+      "where": "In RAC Building",
+      "description_quote": "A modular style diesel electricity generator shall be provided on the roof of the RAC building. The following Performance Solutions applies to the generator on roof: > Omission of FRL to the enclosure of the generator and to any structure supporting the container. > Omission of sprinkler coverage to within the container generator",
+      "page": 88,
+      "assessed_quote": "While the roof of the RAC Building will be fire rated in accordance with Specification 5 of the NCC, the Performance Solution permits the omission of fire rating to the structural elements that comprises the container generator. These proposed elements include the bounding enclosure of the container itself and any platform and stands that may be used to support the container.",
+      "assessed_page": 89,
+      "conditions": [
+        {
+          "quote": "The roof of RAC building shall be provided with fire rating in accordance with Spec 5 for Class 9c buildings requiring Type A Construction (120 minutes).",
+          "page": 90
+        },
+        {
+          "quote": "Access to the roof shall be limited to staff and contractors only, general access from residents in the building shall not be permitted",
+          "page": 90
+        },
+        {
+          "quote": "The diesel supply (or any fuel) for the generator shall be stored separately on the basement level within a fire rated enclosure, and supply pipe shall be contained within a fire rated shaft",
+          "page": 90
+        },
+        {
+          "quote": "A dedicated detection system shall be provided to within the generator enclosure. The detection system shall consider the risks of false alarm in a dusty and hot environment. An ASD system will most likely be used within the generator enclosure.",
+          "page": 90
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 9",
+      "clauses": [
+        "E1D4"
+      ],
+      "where": "Site Wide",
+      "description_quote": "Permitting a localised omission of sprinkler coverage to the following areas: > The Porte Cohere of the RAC Building > The overlap between Level 1 of the RAC Building and the top of Porte Cohere > Top Of Lift Shafts > Main Switch Room (MSB) > Main Comms room > Shower Cubicles > Electrical Services and Comms Cupboards",
+      "page": 14,
+      "assessed_quote": "The Performance Solution has permitted the omission of sprinkler coverage from the following areas: > The Porte Cohere of the RAC Building (as illustrated in Figure 58) > The overlap between Level 1 of the RAC Building and the top of Porte Cohere (as illustrated in Figure 59) > Top Of Lift Shafts > Main Switch Room (MSB) > Main Comms room > Shower Cubicles > Electrical Services and Comms Cupboards",
+      "assessed_page": 92,
+      "conditions": [
+        {
+          "quote": "The Porte Cochere shall be maintained as a circulation space for picking up and dropping off of occupants. Weekly inspection shall include visual inspection and removal of any random storage.",
+          "page": 96
+        },
+        {
+          "quote": "No parking bays shall be designed or permitted underneath the Porte Cochere",
+          "page": 96
+        },
+        {
+          "quote": "The Porte Cochere of the RAC building shall be constructed from non-combustible materials in accordance with Clause C2D10 of the NCC",
+          "page": 96
+        },
+        {
+          "quote": "A signage that states “Pick up and Drop Off Only” and the like shall be included in the Porte Cochere area.",
+          "page": 96
+        },
+        {
+          "quote": "The bottom of the lift shafts is to be provided with sprinkler protection in accordance with the NCC DtS Provisions.",
+          "page": 96
+        },
+        {
+          "quote": "An aspirated smoke detector capable of being tested outside of the lift shaft or a point-type smoke detector with a scorpion remote testing feature, is to be provided at the top of the lift shaft where sprinklers are omitted.",
+          "page": 96
+        },
+        {
+          "quote": "A sprinkler head shall be located within 1.5 m of the centre of each lift opening.",
+          "page": 96
+        },
+        {
+          "quote": "Sprinklers to be located within 1.5 m of the rear wall of electrical services cupboard which shall not be blocked by the door in the open position.",
+          "page": 96
+        },
+        {
+          "quote": "The services cupboard shall be lined with non-combustible material to limit the lining material contributing to a potential fire.",
+          "page": 96
+        },
+        {
+          "quote": "The sprinkler design shall ensure that the spray pattern is not blocked by the cupboard doors in the open position.",
+          "page": 96
+        },
+        {
+          "quote": "Sprinkler head shall be placed in the bathroom outside shower cubicles, providing full coverage throughout the bathroom, including the shower cubicles when the shower door/screen is in open position or has broken in a fire.",
+          "page": 96
+        },
+        {
+          "quote": "The Comms and MSB room shall be separated via fire-resisting construction achieving a minimum FRL of (120)/120/120 for Class 9c and (90)/90/90 for Class 2 occupancy complete with self-closing fire doors",
+          "page": 96
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 10",
+      "clauses": [
+        "C4D4"
+      ],
+      "where": "In RAC Building",
+      "description_quote": "To permit two unprotected openings from different fire compartments to be located within 3 m of one another",
+      "page": 97,
+      "assessed_quote": "It is noted that the minimum distance between unprotected openings occurs on Level 1, where the separation between openings is 1.8 m. On Levels 2 and 3, this distance increases to 2.7 m.",
+      "assessed_page": 97,
+      "conditions": [
+        {
+          "quote": "The RAC Building shall be provided with sprinkler system throughout",
+          "page": 101
+        },
+        {
+          "quote": "The affected openings shall be provided as non-operable fixed glazing.",
+          "page": 38
+        },
+        {
+          "quote": "The subject openings will be non-operable glazing, and acceptance criteria associated with non-piloted ignition shall be used.",
+          "page": 98
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 11",
+      "clauses": [
+        "E1D2"
+      ],
+      "where": "In The Common Basement",
+      "description_quote": "Permitting the inclusion of an additional on floor fire hydrant within the basement to be located within 25 m of the hydrant located in the fire isolated stairs",
+      "page": 15,
+      "assessed_quote": "Additional internal fire hydrants, including the three provided as part of the Stage 1 development (refer to Figure 62), are installed throughout the Basement Level. These internal hydrants are located within 25 m of the compliant hydrants positioned within the fire isolated stairs",
+      "assessed_page": 102,
+      "conditions": [
+        {
+          "quote": "The additional on floor hydrant is installed within 25 m of the internal fire hydrant within the stair.",
+          "page": 104
+        },
+        {
+          "quote": "Location of additional on floor fire hydrants shall be clearly indicated on a hydrant block plan in accordance with Clause 11.6 of AS 2419.1",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 12",
+      "clauses": [
+        "C2D2",
+        "NCC Spec 5"
+      ],
+      "where": "Site Wide",
+      "description_quote": "Permitting Performance Based protection method between the floor slabs, internal fire rated walls and the external façade.",
+      "page": 15,
+      "assessed_quote": "Performance Based protection method is permitted between the floor slabs, internal fire rated walls and the external façade. An intumescent expandable cavity barrier shall be provided, as highlighted in green in the Figure 63 below. In fire conditions, the barrier will activate and expand to close the cavity gap, thereby providing fire-rated cavity barrier achieving FRL -/60/60 and preventing smoke and fire spread through the façade cavity.",
+      "assessed_page": 105,
+      "conditions": [
+        {
+          "quote": "The building shall be provided with sprinkler system throughout",
+          "page": 107
+        },
+        {
+          "quote": "An intumescent expandable cavity barrier (RH Rainscreen Horizontal Open-State Cavity Barrier or an equivalent tested product) shall be provided to the floor slab to façade junction. Barrier shall expand to close the cavity gap in fire mode to provide fire-rated cavity barrier achieving FRL -/60/60.",
+          "page": 107
+        },
+        {
+          "quote": "The non-fire-rated cavity between the wall to façade junction shall be packed with compressed mineral wool insulation acting as a non-combustible",
+          "page": 108
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 13",
+      "clauses": [
+        "C4D15"
+      ],
+      "where": "Site Wide",
+      "description_quote": "Permitting Performance Based electrical conduit cables cast into the concrete slab to travel horizontally through a concrete floor.",
+      "page": 15,
+      "assessed_quote": "Electrical conduit cables have been cast into the concrete slab. AS 1530.4-2014 (Section 10) does not include specific requirements for the testing of services that are embedded and travel horizontally through a concrete floor.",
+      "assessed_page": 109,
+      "conditions": [
+        {
+          "quote": "The electrical conduit cables shall maintain a minimum separation of 50 mm from any other services penetrations",
+          "page": 111
+        },
+        {
+          "quote": "The electrical conduit cables shall maintain a minimum separation of 50 mm from the edge of the concrete cover",
+          "page": 111
+        },
+        {
+          "quote": "The electrical conduit cables shall be limited to a maximum diameter of 25 mm",
+          "page": 111
+        },
+        {
+          "quote": "The penetration within cast-in conduit must not be closer than 50 mm to any other service and it must be provided with a minimum of 50 mm concrete cover and shall be protected at exposed ends with suitable fire-rated products in accordance with the manufacturer’s specifications.",
+          "page": 41
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 14",
+      "clauses": [
+        "D2D8",
+        "E1D2"
+      ],
+      "where": "Site Wide",
+      "description_quote": "Permitting a reduction in egress width within the fire isolated stairs due to obstruction by the fire hydrants, with the remaining unobstructed width reduced to approximately 800 mm in lieu of the required 1,000 mm.",
+      "page": 112,
+      "assessed_quote": "The Performance Solution permits the reduction of egress widths within the fire-isolated stairs by fire hydrants up to 800 mm in lieu of 1000 mm.",
+      "assessed_page": 112,
+      "conditions": [
+        {
+          "quote": "A minimum unobstructed egress width of 800 mm shall be maintained within fire isolated stairs at pinch points.",
+          "page": 115
+        },
+        {
+          "quote": "Internal fire hydrants are permitted to encroach into the unobstructed egress width within the fire-isolated stair, subject to the Performance Solution detailed in Section [4.14]. A minimum unobstructed width of 800 mm shall be maintained for egress, as illustrated in Figure 19.",
+          "page": 34
+        }
+      ]
+    },
+    {
+      "ref": "Performance Solution 15",
+      "clauses": [
+        "E1D2",
+        "E1D4",
+        "Specification 17"
+      ],
+      "where": "Site Wide",
+      "description_quote": "Sprinkler control valves in basement pump room do not have direct access to open space.",
+      "page": 116,
+      "assessed_quote": "The Performance Solution proposes to permit the sprinkler control valve to be located within the fire pump room in the Basement of Building B. The fire pump room is accessed via a smoke lobby leading to Fire Stair 1 of Building B as illustrated in Figures below.",
+      "assessed_page": 116,
+      "conditions": [
+        {
+          "quote": "A block plan shall be provided within Fire Stair 1 of Building B, fire brigade booster assembly and the FDCIE to indicate the location of sprinkler valves and fire pump room.",
+          "page": 118
+        },
+        {
+          "quote": "An enhanced carpark exhaust system shall be provided. The smoke exhaust system shall be installed with smoke rated fans and be connected to fire essential supply to run in fire mode.",
+          "page": 118
+        },
+        {
+          "quote": "Compliant hydrant coverage is provided throughout the carpark in accordance with AS2419.1-2021",
+          "page": 118
+        },
+        {
+          "quote": "Access to the internal fire pump room shall comply with Clause 6.11.2 of AS 2419.1-2021, i.e. the fire pump room have a door leading to a smoke lobby that leads to a fire isolated stair.",
+          "page": 118
+        },
+        {
+          "quote": "Access to the fire pump room is provided via a smoke lobby with a minimum floor area of 3 m2.",
+          "page": 118
+        },
+        {
+          "quote": "The abovementioned smoke lobby is permitted to have a minimum area of 3 m2 in lieu of 6 m2.",
+          "page": 41
+        }
+      ]
+    }
+  ],
+  "other_requirements": [
+    {
+      "ref": "REQ-1",
+      "quote": "All other fire safety aspects of the design are required to be in accordance with the NCC DtS provisions except where modified by the Performance Solution provided within this document or, where agreed by ADP Consulting, modified by an existing Performance Solution.",
+      "page": 15
+    },
+    {
+      "ref": "REQ-2",
+      "quote": "Doors in egress paths and final exit doors are to automatically unlock on general fire alarm; or be unlocked from the side where person is seeking egress",
+      "page": 35
+    },
+    {
+      "ref": "REQ-3",
+      "quote": "All SOU entry doors opening to the public corridor are to be provided with medium temperature to three sides of the door (top and sides), fire resistant smoke seals tested to AS1530.4 or AS1530.7 (i.e., 200 oC for 30 minutes). This including both SOU doors and services cabinet doors",
+      "page": 35
+    },
+    {
+      "ref": "REQ-4",
+      "quote": "The fuel for the generator on the roof of the RAC building shall be stored separately within a fire rated enclosure in the basement. The fuel shall be supplied to the roof generator via a supply pipe within a fire rated shaft.",
+      "page": 35
+    },
+    {
+      "ref": "REQ-5",
+      "quote": "The Porte Cochere of the RAC building shall be constructed from non-combustible materials in accordance with Clause C2D10 of the NCC",
+      "page": 35
+    },
+    {
+      "ref": "REQ-6",
+      "quote": "To support the provision of electric vehicles within the car park, rationalisation of car park FRLs is not permitted. Building elements shall be provided in accordance with Specification 5 of the NCC, a minimum FRL of (120)/120/120 shall be provided for building elements required to have fire resisting constructions as specified in Spec 5 of the NCC.",
+      "page": 37
+    },
+    {
+      "ref": "REQ-7",
+      "quote": "Internal linings to the public corridors on residential levels within all buildings are to comply with NCC Specification 7 for non-sprinkler protected buildings, despite the provision of a sprinkler system (i.e. Group 1 and 2 materials shall be provided to the residential corridors).",
+      "page": 37
+    },
+    {
+      "ref": "REQ-8",
+      "quote": "Smoke leakage rate from the doors with smoke seals shall be less than 25 m3/hour (at 25 Pa pressure differential) for single doors and less than 40 m3/hour (at 25 Pa pressure differential) for double doors in accordance with AS 6905 when tested to the requirements AS 1530.7 smoke leakage test on door assemblies.",
+      "page": 37
+    },
+    {
+      "ref": "REQ-9",
+      "quote": "A fire brigade booster assembly serving the entire site is provided adjacent to the vehicular entrance facing the Kingscliff Steet as illustrated in figure below.",
+      "page": 41
+    },
+    {
+      "ref": "REQ-10",
+      "quote": "As an enhanced design, coverage from two hydrant outlets shall be provided to each car parking bay to support the provision of electric vehicles. Coverage from the secondary hydrant is permitted to be achieved via 2 hose lengths (60 m).",
+      "page": 43
+    },
+    {
+      "ref": "REQ-11",
+      "quote": "A fire hose reel system shall be provided in accordance with DtS requirements and AS2441-2005.",
+      "page": 43
+    },
+    {
+      "ref": "REQ-12",
+      "quote": "RTI ≤ 50m1/2s1/2 or listed as Quick Response sprinklers, including in the car park",
+      "page": 44
+    },
+    {
+      "ref": "REQ-13",
+      "quote": "Neither concealed/flush nor extended coverage sprinklers are permitted within the car park.",
+      "page": 44
+    },
+    {
+      "ref": "REQ-14",
+      "quote": "Tank suction is provided at the sprinkler booster.",
+      "page": 44
+    },
+    {
+      "ref": "REQ-15",
+      "quote": "An internal wall wetting sprinkler shall be provided to the glazed opening of the SOU within 6 m of an egress path, in accordance with Clause C4D5 of the NCC, as illustrated in Figure 34.",
+      "page": 46
+    },
+    {
+      "ref": "REQ-16",
+      "quote": "The sprinkler heads are designed on a reduced spacing grid throughout the car park with 4 sprinkler heads co-located with the carparking line markings, covering each car parking bay.",
+      "page": 46
+    },
+    {
+      "ref": "REQ-17",
+      "quote": "Sprinkler heads shall be capable of a duty of Ordinary Hazard 3 (OH3)",
+      "page": 46
+    },
+    {
+      "ref": "REQ-18",
+      "quote": "Smoke detection connected to the FDCIE shall be provided within residential corridors",
+      "page": 46
+    },
+    {
+      "ref": "REQ-19",
+      "quote": "An over and above smoke detection system shall be provided throughout the car park to support the provision of electric vehicles. Detectors are to be spaced in accordance with AS1670.1-2018 Section 7 requirements i.e. 15m between detectors, 7.5 m to a wall.",
+      "page": 47
+    },
+    {
+      "ref": "REQ-20",
+      "quote": "Additional visual warning devices (strobes) and horn speakers shall be provided throughout the car park and ancillary common areas to improve occupant notification, particularly in acoustically or visually disadvantageous areas.",
+      "page": 47
+    },
+    {
+      "ref": "REQ-21",
+      "quote": "Not less than 6 air changes per hour (ACH) in fire mode (reduced performance can be provided in normal operation) with all exposed cabling within the carpark shall be fire rated cabling.",
+      "page": 47
+    },
+    {
+      "ref": "REQ-22",
+      "quote": "Carpark ventilation fans shall be smoke rated to a minimum temperature of 200°C.",
+      "page": 47
+    },
+    {
+      "ref": "REQ-23",
+      "quote": "Carpark ventilation fans shall be connected to a fire essential electrical supply.",
+      "page": 47
+    },
+    {
+      "ref": "REQ-24",
+      "quote": "Portable fire extinguishers shall be provided in accordance with NCC DtS provisions and AS2444-2001.",
+      "page": 47
+    },
+    {
+      "ref": "REQ-25",
+      "quote": "Exit signage and Emergency lighting shall be provided in accordance with NCC DtS and AS 2293.1.",
+      "page": 47
+    },
+    {
+      "ref": "REQ-26",
+      "quote": "For RAC Stair 1 and 3 directional signage shall be provided within the fire stair to direct people egress towards open space, in lieu of returning back into the corridor of the building.",
+      "page": 48
+    },
+    {
+      "ref": "REQ-27",
+      "quote": "A block plan shall be provided at the main vehicular entrance to Stage 1 at Lorien Way and the FDCIE indicating the location of the fire brigade booster assembly and the path to it via Lorien Way, Beach Street and Kingscliff Street.",
+      "page": 48
+    },
+    {
+      "ref": "REQ-28",
+      "quote": "The booster assembly shall be identified by a visual alarm device (VAD) in accordance with Clause 7.3.2 of AS 2419.1-2021.",
+      "page": 48
+    },
+    {
+      "ref": "REQ-29",
+      "quote": "Location of additional fire hydrants shall be clearly indicated on a hydrant block plan in accordance with Clause 11.6 of AS 2419.1",
+      "page": 48
+    },
+    {
+      "ref": "REQ-30",
+      "quote": "A signage that states “Pick up and Drop Off Only”(or similar) and the like shall be included in the Porte Cochere of RAC Building.",
+      "page": 48
+    },
+    {
+      "ref": "REQ-31",
+      "quote": "Where access occurs to the lift pit signage is to be provided that states “NO STORAGE” or words of similar intent in capital letters.",
+      "page": 48
+    },
+    {
+      "ref": "REQ-32",
+      "quote": "Location of EV charging stations shall be clearly indicated on block plans for easy identification",
+      "page": 48
+    },
+    {
+      "ref": "REQ-33",
+      "quote": "The EV charging stations shall interface to the fire detection system such that power is automatically isolated to the charger on detection of a fire within the car park. A manual isolator switch shall also be provided within 2m of the EV charging units and at the FDCIE.",
+      "page": 48
+    },
+    {
+      "ref": "REQ-34",
+      "quote": "A copy of the Notice of Performance Solutions to be in the FER shall be kept with the occupancy permit and a laminated copy provided at the Main FDCIE",
+      "page": 48
+    },
+    {
+      "ref": "REQ-35",
+      "quote": "A copy of the Fire Engineering Report shall be kept adjacent the Main FDCIE and must be provided as part of the Operational Management In Use Plan.",
+      "page": 49
+    },
+    {
+      "ref": "REQ-36",
+      "quote": "Fire discharge locations shall be kept free of obstruction and shall be maintained as a sterile space with no combustible materials permitted.",
+      "page": 49
+    },
+    {
+      "ref": "REQ-37",
+      "quote": "No parking bays shall be designed or permitted underneath the Porte Cochere of RAC Building",
+      "page": 49
+    },
+    {
+      "ref": "REQ-38",
+      "quote": "Bins and storage within the carpark shall be stored in designated areas only, i.e. garbage room/bin rooms, storage cages and bonnets. Driveways and paths within the basement carpark shall be kept as circulation spaces free of random storage.",
+      "page": 49
+    },
+    {
+      "ref": "REQ-39",
+      "quote": "The Porte Cochere of RAC Building, the residential lobby and corridors within all buildings shall be maintained as a circulation space, minimum weekly inspection shall be conducted to ensure no random storage is permitted. Furniture and bins are not permitted in the circulation space",
+      "page": 49
+    },
+    {
+      "ref": "REQ-40",
+      "quote": "The roof of detention tank (On Ground Floor) shall be maintained as an egress route and kept free from storage of combustibles.",
+      "page": 49
+    },
+    {
+      "ref": "REQ-41",
+      "quote": "All doors shown on the drawings shall be provided with hardware as required by the NCC DtS requirements and will be available for egress except where specifically modified.",
+      "page": 121
+    },
+    {
+      "ref": "REQ-42",
+      "quote": "Drawings, figures, sketches, photographs referred to or incorporated in the document are indicative only for illustrative purposes",
+      "page": 122
+    },
+    {
+      "ref": "REQ-43",
+      "quote": "Future changes to the site, occupant, ignition sources or fuel conditions may invalidate the conclusions in this document. Design changes must be referred to ADP Consulting and the Authors of this report or an appropriately qualified Fire Engineer",
+      "page": 122
+    }
+  ],
+  "inconsistencies": [
+    {
+      "item": "PS1 Building B: DtS limit stated as 12 m in the summary tables but 6 m in the body text (D2D5 limit is quoted as 6 m on p.50)",
+      "quotes": [
+        {
+          "quote": "Distance of travel to a Point of Choice of exits from the entry door of an SOU is up to 14 m in lieu of 12 m.",
+          "page": 13
+        },
+        {
+          "quote": "Distance of travel to a Point of Choice of exits from the entry door of an SOU is up to 14 m in lieu of 6 m",
+          "page": 27
+        },
+        {
+          "quote": "Up to 14 m in lieu of 6 m to a point of choice of exits in residential corridor of Building B as shown in Figure 36",
+          "page": 51
+        }
+      ]
+    },
+    {
+      "item": "PS1 Building B: location described as 'residential levels' in the tables but the figure is titled Ground Level",
+      "quotes": [
+        {
+          "quote": "In Building B: On residential levels:",
+          "page": 50
+        },
+        {
+          "quote": "Figure 36 Extended Distances Of Travel On Ground Level Of Building B",
+          "page": 51
+        }
+      ]
+    },
+    {
+      "item": "PS2: performance requirement listed differently in Table 5 and Table 16",
+      "quotes": [
+        {
+          "quote": "E2D8 E1P4 & E2P2 In Building A:",
+          "page": 13
+        },
+        {
+          "quote": "E1P6 Fire control centres",
+          "page": 56
+        }
+      ]
+    },
+    {
+      "item": "Building A effective height stated differently",
+      "quotes": [
+        {
+          "quote": "Building A is a 2 storey NCC Class 2 building with an effective height of 3.15 m.",
+          "page": 56
+        },
+        {
+          "quote": "Effective Height 6.4 m 12.8 m 16.9 m 17.4 m",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "item": "PS4: Table 20 includes Fire Stair RAC4 (discharging into Porte Cochere) but the Description of the Departure omits RAC4; section 3.1.2 also lists only RAC 1 and RAC 3",
+      "quotes": [
+        {
+          "quote": "> Fire Stair RAC4 discharging into Porte Cochere",
+          "page": 70
+        },
+        {
+          "quote": "RAC Building: • Fire Stair RAC 1 • Fire Stair RAC 3",
+          "page": 71
+        }
+      ]
+    },
+    {
+      "item": "PS5 / section 3.1.2-3.1.3: Building B stair named B1 for the 6 m unprotected-opening solution and B2 for the internal-discharge solution; section 3.1.2 and 3.2.6 describe both Building C stairs but 3.2.6 omits Building B",
+      "quotes": [
+        {
+          "quote": "To permit fire isolated stairs C1 and C2 and B1 to discharge within 6 m of unprotected openings of the same building.",
+          "page": 75
+        },
+        {
+          "quote": "Occupants discharged from both Fire Isolated Stairs of Building C are permitted to pass within 6 m (as shown in Figure 24) of unprotected openings subjected to a Performance Solution detailed in Section [4.5].",
+          "page": 38
+        }
+      ]
+    },
+    {
+      "item": "PS5 wall-wetting condition limited to Building C in the PS summary but stated generally in section 3.5.1",
+      "quotes": [
+        {
+          "quote": "An internal wall wetting sprinkler shall be provided to the glazed opening of the SOU of Building C within 6m of an egress path, in accordance with Clause C4D5 of the NCC",
+          "page": 81
+        },
+        {
+          "quote": "An internal wall wetting sprinkler shall be provided to the glazed opening of the SOU within 6 m of an egress path, in accordance with Clause C4D5 of the NCC, as illustrated in Figure 34.",
+          "page": 46
+        }
+      ]
+    },
+    {
+      "item": "PS6: Table 5 describes stormwater drains within 3 m of discharge paths of fire isolated stairs (plural); Table 22 refers only to Fire Stair 3 and a 'non fire rated roof'",
+      "quotes": [
+        {
+          "quote": "Stormwater drains in ground floor slab separating the carpark are within 3 m of discharge paths fire isolated stairs",
+          "page": 14
+        },
+        {
+          "quote": "To permit occupants discharging from Fire Stair 3 of the RAC building to pass through a non fire rated roof.",
+          "page": 82
+        }
+      ]
+    },
+    {
+      "item": "PS7: booster described as adjacent to the site entrance in section 2.4 but as remote from the principal vehicular access for Stage 1 in section 4.7",
+      "quotes": [
+        {
+          "quote": "The fire brigade booster asssembly serving the entire site is located adjacent to the site entrance and is remote from all of the buildings it is serving.",
+          "page": 24
+        },
+        {
+          "quote": "This location, while logical for site-wide coverage, is remote from the principal vehicle access point for fire brigade pumping appliances attending Stage 1 via Lorien Way.",
+          "page": 85
+        }
+      ]
+    },
+    {
+      "item": "PS8: DtS clauses and performance requirements differ between Table 5 and Table 24",
+      "quotes": [
+        {
+          "quote": "C2D2, S5C11, E1D4, E2D11, E2D21 C1P1, E1P4, E2P2 In RAC Building",
+          "page": 14
+        },
+        {
+          "quote": "C2D2, S5C11, E1D4, E1D10",
+          "page": 88
+        }
+      ]
+    },
+    {
+      "item": "PS8: generator referred to as 'Issue Number 9' in section 3.2 and as item 9 in Appendix A, while it is Performance Solution 8 in Table 5 / section 4.8 (Appendix A item 8 is the sprinkler control valves, PS15)",
+      "quotes": [
+        {
+          "quote": "The container generator enclosure on the roof of RAC building is permitted be non-fire rated, subjected to a Performance Solution detailed in Issue Number 9",
+          "page": 35
+        },
+        {
+          "quote": "8. Site Wide Sprinkler control valves in basement pump room do not have direct access to open space.",
+          "page": 125
+        }
+      ]
+    },
+    {
+      "item": "PS8 roof FRL: Spec 5 roof FRL quoted as 120/60/30 but the requirement is stated as 120 minutes",
+      "quotes": [
+        {
+          "quote": "Table S5C11g of the NCC states that the roofs of Class 9 buildings are required to achieve an FRL of 120/60/30.",
+          "page": 88
+        },
+        {
+          "quote": "The roof of RAC building shall be provided with fire rating in accordance with Spec 5 for Class 9c buildings requiring Type A Construction (120 minutes).",
+          "page": 90
+        }
+      ]
+    },
+    {
+      "item": "PS9 table lists areas omitted from sprinklers without the roof generator, while section 3.5 adds the generator (covered separately by PS8); the PS9 summary has no condition for the generator",
+      "quotes": [
+        {
+          "quote": "> The container generator located on the roof of RAC building",
+          "page": 43
+        }
+      ]
+    },
+    {
+      "item": "PS11: Table 5 refers to 'an additional on floor fire hydrant'; section 4.11.3 refers to additional hydrants 'including the three provided as part of the Stage 1 development'",
+      "quotes": [
+        {
+          "quote": "Permitting the inclusion of an additional on floor fire hydrant within the basement to be located within 25 m of the hydrant located in the fire isolated stairs",
+          "page": 15
+        },
+        {
+          "quote": "Additional internal fire hydrants, including the three provided as part of the Stage 1 development (refer to Figure 62), are installed throughout the Basement Level.",
+          "page": 102
+        }
+      ]
+    },
+    {
+      "item": "PS12: text refers to Table 31 but the table is numbered Table 29",
+      "quotes": [
+        {
+          "quote": "A summary of the Performance Solution is provided in Table 31. Table 29 Summary of Performance Solution 12",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "item": "PS13: Table 30 gives DtS clause C3D15 and repeats the PS12 description, while Table 5 and section 4.13.1 give C4D15 (electrical penetrations)",
+      "quotes": [
+        {
+          "quote": "NCC DtS Clause C3D15 Relevant Performance Requirement(s) C1P2 Spread of fire Performance Solution Description Permitting a Performance Based protection method between the floor slabs, internal fire rated walls and the external façade.",
+          "page": 109
+        },
+        {
+          "quote": "C4D15 C1P2 Site Wide Permitting Performance Based electrical conduit cables cast into the concrete slab to travel horizontally through a concrete floor.",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "item": "PS13: report states further verification is still to come",
+      "quotes": [
+        {
+          "quote": "Suitable ad hoc testing as well as the verification of the design by the structural engineer will be included in later revisions of the FER.",
+          "page": 111
+        }
+      ]
+    },
+    {
+      "item": "PS15: table titled 'Performance Solution 14' and referenced as Table 31; Table 5 gives section '[4.15][4.14]'; figure caption repeats the PS14 hydrant figure title",
+      "quotes": [
+        {
+          "quote": "A summary of the Performance Solution is provided in Table 31. Table 32 Summary of Performance Solution 14",
+          "page": 116
+        },
+        {
+          "quote": "Figure 68 Location of Internal Hydrant and Reduced Egress Width Within Fire Isolated Stair",
+          "page": 116
+        }
+      ]
+    },
+    {
+      "item": "PS15: intent quotes Clause E1D3 (hydrants) and smoke lobby compared against D3D7(a), whereas the departure is from S17C6 / E1D4",
+      "quotes": [
+        {
+          "quote": "The Guide to the BCA (2022) indicates that the intent of NCC Clause E1D3 is to “require the installation of suitable fire hydrant systems to facilitate the fire brigade’s firefighting operations”.",
+          "page": 116
+        }
+      ]
+    },
+    {
+      "item": "Implementation responsibility names a council other than the one for the site's location (Kingscliff NSW)",
+      "quotes": [
+        {
+          "quote": "It is the responsibility of Western Downs Regional Council to ensure the design solution in this report is implemented in the design documentation and constructed accordingly.",
+          "page": 15
+        },
+        {
+          "quote": "24A Kingscliff St, Kingscliff NSW, 2487",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "item": "Document list: the documents the assessment relies on are said to be listed in Section 6, but they are in Section 5.1; the BCA report author differs between Table 33 and the reference list",
+      "quotes": [
+        {
+          "quote": "The findings and opinions expressed within this document are based on the information available at the date of issue of this document, listed in Section 6.",
+          "page": 16
+        },
+        {
+          "quote": "BCA Assessment Report 02 Building Certification Consultants 10.10.2025",
+          "page": 119
+        },
+        {
+          "quote": "Steve Watson & Partners. (2025). Uniting Kingscliff - 24A Kingscliff Street BCA Assessment Report.",
+          "page": 120
+        }
+      ]
+    },
+    {
+      "item": "Based-on drawings: Rev 02 (29/07/2026) was issued to incorporate additional Performance Solutions, but the only drawing set listed is the 50% architectural set B2 dated 23.01.2026",
+      "quotes": [
+        {
+          "quote": "Updated FER Incorporating additional performance solutions",
+          "page": 2
+        },
+        {
+          "quote": "50% Architectural Drawing Set B2 Plus Architects 23.01.2026",
+          "page": 119
+        }
+      ]
+    }
+  ],
+  "extraction_notes": "Text extracted with pymupdf from the PDF text layer. Quotes have PDF line-wrap breaks joined and runs of spaces collapsed; table cells read across are joined with single spaces. Figures (travel distance plans, stair discharge plans, hydrant layouts) are images and were not read. Appendix A (p.123-125) numbers the solutions differently from Table 5; Table 5 numbering is used throughout."
+}

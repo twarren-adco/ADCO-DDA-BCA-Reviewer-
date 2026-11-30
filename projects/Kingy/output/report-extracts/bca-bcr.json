@@ -1,0 +1,895 @@
+{
+ "report": {
+  "file": "SWP BCA Report (Buildings B, C & RACF) R2.1",
+  "author_firm": "Steve Watson and Partners",
+  "ref": "2022/1111.2 R2.1",
+  "date": "Thursday, August 6, 2026 (R2.1, \"Finalised 85% tender report\"); cover: August 2026",
+  "ncc": "BCA 2022 Amendment 2",
+  "note": "Section 10 tables print no requirement quote or status column: requirement_quote and status are blank there; comment_quote holds the \"Requirement to Satisfy BCA\" (10.1) or \"Description\" (10.2) column. Section 14 requirement_quote is the Description column below the clause title."
+ },
+ "issues_amend": [
+  {
+   "ref": "1",
+   "page": 10,
+   "buildings": "not stated",
+   "dts_clause": "C3D6",
+   "clause_title": "Class 9 buildings",
+   "requirement_quote": "",
+   "comment_quote": "Smoke doors within fire compartments not provided with a zone pressurisation system must provide a smoke reservoir of at least 400mm. General section details/elevations of doorways illustrating compliance should be provided for review.",
+   "status": ""
+  },
+  {
+   "ref": "2",
+   "page": 11,
+   "buildings": "B, C",
+   "dts_clause": "S5C11",
+   "clause_title": "Type A fire-resisting construction – fire-resistance of building elements",
+   "requirement_quote": "",
+   "comment_quote": "Riser shafts within apartments throughout Buildings B & C are typically not fire separated. Horizontal fire separation for services at slab level will need to be appropriately documented as part of the construction certificate.",
+   "status": ""
+  },
+  {
+   "ref": "3",
+   "page": 11,
+   "buildings": "B (per the \"Building B:\" label on the mark-up)",
+   "dts_clause": "D2D12",
+   "clause_title": "Travel via fire-isolated exits",
+   "requirement_quote": "",
+   "comment_quote": "The fire compartment drawings and wall types should illustrate an FRL of at least 60min and -/60/30 self-closing fire doors for the parts of the external walls clouded below, which are located within 6m of external egress paths leading from fire stairs. Building B:",
+   "status": "",
+   "parse_note": "Item is illustrated with drawing mark-ups (images) that are not captured as text."
+  },
+  {
+   "ref": "4",
+   "page": 11,
+   "buildings": "RACF",
+   "dts_clause": "D2D13",
+   "clause_title": "External stairways or ramps in lieu of fire-isolated exits",
+   "requirement_quote": "",
+   "comment_quote": "The open air side of the following RAC fire stairs must extend to the ground floor/throughout the stair enclosure: - FS RAC1 - FS RAC3 - FS RAC4",
+   "status": ""
+  },
+  {
+   "ref": "5",
+   "page": 11,
+   "buildings": "RACF",
+   "dts_clause": "D2D15",
+   "clause_title": "Discharge from exits",
+   "requirement_quote": "",
+   "comment_quote": "Bollards separating the pedestrian access and egress path between the RACF port cochere and main entry sliding doors and fire stair FS RAC4 discharge door should be illustrated.",
+   "status": ""
+  },
+  {
+   "ref": "6",
+   "page": 11,
+   "buildings": "RACF",
+   "dts_clause": "D2D16",
+   "clause_title": "Horizontal exits",
+   "requirement_quote": "",
+   "comment_quote": "The wall types that comprise the fire wall serving as a horizontal exit strategy in the RAC building do not all achieve a 120/120/120 FRL and should be revised.",
+   "status": ""
+  },
+  {
+   "ref": "7",
+   "page": 12,
+   "buildings": "C, RACF (via stair names FS C2 and FS RAC4)",
+   "dts_clause": "D3D18",
+   "clause_title": "Height of barriers",
+   "requirement_quote": "",
+   "comment_quote": "Fire stair balustrades along the top landings must generally less than the required 1m. Note this also applies where a landing exceeds 500mm in length (see FS C2 – Basement and FS RAC4 – Level 3 mark-ups below).",
+   "status": "",
+   "parse_note": "Item is illustrated with drawing mark-ups (images) that are not captured as text."
+  },
+  {
+   "ref": "8",
+   "page": 13,
+   "buildings": "RACF",
+   "dts_clause": "E1D3",
+   "clause_title": "Fire hose reels",
+   "requirement_quote": "",
+   "comment_quote": "The hydraulic engineer must ensure that compliant coverage is provided throughout the basement and ground floor of the RACF and must provide design certification to accompany the drawings certifying the design complies with Clause E1D3 of the BCA and AS2441 - 2005. The following should also be resolved: - Fire hose reels cannot be passed through fire doors separating the fire passage serving the basement pumproom and cold water tank room. - Fire hose reels serving the Class 5 office portion of the RAC ground floor are not required and should be removed. - Fire hose reels serving the Class 9b assembly portion of the RAC ground floor should be relocated within 4m of an exit and cannot be passed through a fire door (FS RAC 1 fire passage enclosure).",
+   "status": ""
+  },
+  {
+   "ref": "9",
+   "page": 15,
+   "buildings": "not stated",
+   "dts_clause": "E2D8",
+   "clause_title": "Buildings not more than 25 m in effective height: Class 2 and 3 buildings and Class 4 part of a building",
+   "requirement_quote": "",
+   "comment_quote": "The buildings must be provided with an automatic smoke detection and alarm system complying with Specification 20. Smoke detectors must generally be relocated between the kitchen/living areas and bedrooms as exemplified below for each building:",
+   "status": "",
+   "parse_note": "Item is illustrated with drawing mark-ups (images) that are not captured as text."
+  },
+  {
+   "ref": "10",
+   "page": 16,
+   "buildings": "RACF",
+   "dts_clause": "E4D2",
+   "clause_title": "Emergency lighting requirements",
+   "requirement_quote": "",
+   "comment_quote": "Emergency lighting is required in every class 9b room and space with public access on the ground floor of the RACF, including the enclosed bathroom airlock and cinema room below.",
+   "status": ""
+  },
+  {
+   "ref": "11",
+   "page": 16,
+   "buildings": "not stated",
+   "dts_clause": "F4D11",
+   "clause_title": "Waste management",
+   "requirement_quote": "",
+   "comment_quote": "For every 60 beds or part thereof on each storey containing resident use areas, the following are required: - One slop-hopper or other device other than a water closet pan or urinal for the safe handling and disposal of liquid and solid wastes with a flushing apparatus, tap and grating; and - An appliance for the disinfection of pans or an adequate means to dispose of receptacles. Compliance should be confirmed.",
+   "status": ""
+  },
+  {
+   "ref": "12",
+   "page": 17,
+   "buildings": "RACF",
+   "dts_clause": "G6D8",
+   "clause_title": "Visibility in an emergency, exit signs and warning systems",
+   "requirement_quote": "",
+   "comment_quote": "Exit signs serving balconies in the RAC building should be illustrated for review.",
+   "status": ""
+  }
+ ],
+ "performance_solutions": [
+  {
+   "ref": "1",
+   "page": 17,
+   "buildings": "not stated",
+   "non_compliance": "Type of construction required",
+   "dts_clause": "C2D2 & S5C11",
+   "performance_requirement": "C1P1 & C1P2",
+   "requirement_quote": "",
+   "comment_quote": "A performance solution is needed to omit the required FRLs for structural elements that comprise the rooftop container generator.",
+   "status": ""
+  },
+  {
+   "ref": "2",
+   "page": 17,
+   "buildings": "not stated",
+   "non_compliance": "Fire-resisting construction",
+   "dts_clause": "C2D2 & S5C11",
+   "performance_requirement": "C1P2",
+   "requirement_quote": "",
+   "comment_quote": "A performance solution is needed to permit performance based cavity barriers between the external walls and floor slabs and the façade",
+   "status": ""
+  },
+  {
+   "ref": "3",
+   "page": 17,
+   "buildings": "B",
+   "non_compliance": "Public corridors in Class 2 & 3 buildings",
+   "dts_clause": "C3D15",
+   "performance_requirement": "C1P2 & E2P2",
+   "requirement_quote": "",
+   "comment_quote": "A performance solution is needed to permit the public corridor on the ground floor of Building B to exceed a length of 40m without smoke separation, being approximately 44m.",
+   "status": ""
+  },
+  {
+   "ref": "4",
+   "page": 17,
+   "buildings": "RACF",
+   "non_compliance": "Separation of external walls and associated openings in different fire compartments",
+   "dts_clause": "C4D4",
+   "performance_requirement": "C1P8",
+   "requirement_quote": "",
+   "comment_quote": "A horizontal exit strategy is proposed on the above ground floor of the RACF building, which results in exposure between the adjacent unprotected openings in the external walls of separate fire compartments highlighted below.",
+   "status": "",
+   "parse_note": "Item is illustrated with drawing mark-ups (images) that are not captured as text."
+  },
+  {
+   "ref": "5",
+   "page": 18,
+   "buildings": "B (Units 402 & 403); basement not attributed to a building",
+   "non_compliance": "Exit travel distances",
+   "dts_clause": "D2D5",
+   "performance_requirement": "D1P4 & E2P2",
+   "requirement_quote": "",
+   "comment_quote": "The nominated exits in the building are listed in Appendix D2D5 of the report. The following basement extended travel distances have been identified: - Up to 30m to a point of choice in lieu of 20m. - Up to 45m to the nearest exit in lieu of 40m. The following residential extended travel distances have been identified: - Building B Units 402 & 403 – Up to 14m to a point of choice in lieu of 12m.",
+   "status": ""
+  },
+  {
+   "ref": "6",
+   "page": 19,
+   "buildings": "B, C, RACF",
+   "non_compliance": "Travel via fire-isolated exits",
+   "dts_clause": "D2D12",
+   "performance_requirement": "D1P5 & E2P2",
+   "requirement_quote": "",
+   "comment_quote": "The following fire stairs discharge to covered areas with inadequate perimeter openings and require a performance solution: Building B: - Fire Stair B2. Building C: - Fire Stair C1. - Fire Stair C2. RACF: - Fire Stair FS RAC1. - Fire Stair FS RAC3.",
+   "status": "",
+   "parse_note": "Item is illustrated with drawing mark-ups (images) that are not captured as text."
+  },
+  {
+   "ref": "7",
+   "page": 20,
+   "buildings": "RACF",
+   "non_compliance": "Travel via fire-isolated exits",
+   "dts_clause": "D2D12",
+   "performance_requirement": "D1P5 & E2P2",
+   "requirement_quote": "",
+   "comment_quote": "RACF fire stair FS RAC4 discharges to a covered area that is open for at least 1/3 of its perimeter but involves a distance of travel to open space of approximately 12m in lieu of 6m.",
+   "status": ""
+  },
+  {
+   "ref": "8",
+   "page": 20,
+   "buildings": "B, C",
+   "non_compliance": "Travel via fire-isolated exits",
+   "dts_clause": "D2D12",
+   "performance_requirement": "D1P5 & E2P2",
+   "requirement_quote": "",
+   "comment_quote": "A performance solution will be required to permit unprotected external wall openings exposed to the discharge path from the following fire stairs: - Building B – FS.B.01 discharge paths exposed to lobby main entry door glazing. - Building C – FS.C.01 & FS.C.02 discharge paths exposed to lobby entry door glazing and SOU bedroom window.",
+   "status": "",
+   "parse_note": "Item is illustrated with drawing mark-ups (images) that are not captured as text."
+  },
+  {
+   "ref": "9",
+   "page": 22,
+   "buildings": "RACF",
+   "non_compliance": "Roof as open space",
+   "dts_clause": "D3D13",
+   "performance_requirement": "C1P8",
+   "requirement_quote": "",
+   "comment_quote": "The stormwater drains in the ground floor slab separating the carpark marked in red below are located within 3m of the discharge paths of RACF fire stairs FS RAC2 & FS RAC3 and require a performance solution.",
+   "status": "",
+   "parse_note": "Item is illustrated with drawing mark-ups (images) that are not captured as text."
+  },
+  {
+   "ref": "10",
+   "page": 22,
+   "buildings": "not stated",
+   "non_compliance": "Fire hydrants",
+   "dts_clause": "E1D2",
+   "performance_requirement": "E1P3",
+   "requirement_quote": "",
+   "comment_quote": "The remote fire hydrant booster assembly at the boundary of the site cannot be located within sight of the main entry of every building served, which will require a performance solution.",
+   "status": ""
+  },
+  {
+   "ref": "11",
+   "page": 22,
+   "buildings": "not stated",
+   "non_compliance": "Fire hydrants",
+   "dts_clause": "E1D2",
+   "performance_requirement": "E1P3",
+   "requirement_quote": "",
+   "comment_quote": "To permit the inclusion of an additional on floor fire hydrant within the basement to be located within 25m of the hydrant located in the fire isolated stairs.",
+   "status": ""
+  },
+  {
+   "ref": "12",
+   "page": 22,
+   "buildings": "not stated",
+   "non_compliance": "Fire hydrants",
+   "dts_clause": "E1D2",
+   "performance_requirement": "D1P6",
+   "requirement_quote": "",
+   "comment_quote": "A performance solution is proposed to permit reduced egress width and clearance around internal hydrants within fire-isolated stairs being 800mm in lieu of 1000mm.",
+   "status": ""
+  },
+  {
+   "ref": "13",
+   "page": 22,
+   "buildings": "not stated",
+   "non_compliance": "Sprinklers",
+   "dts_clause": "E1D4",
+   "performance_requirement": "E1P4",
+   "requirement_quote": "",
+   "comment_quote": "Locating the sprinkler control valves in the basement pumproom will not meet the direct access requirements to open space under this clause and requires a performance solution.",
+   "status": ""
+  },
+  {
+   "ref": "14",
+   "page": 22,
+   "buildings": "not stated",
+   "non_compliance": "Sprinklers",
+   "dts_clause": "E1D4",
+   "performance_requirement": "E1P4",
+   "requirement_quote": "",
+   "comment_quote": "A performance solution is needed to omit sprinkler protection throughout the rooftop container generator.",
+   "status": ""
+  },
+  {
+   "ref": "15",
+   "page": 23,
+   "buildings": "not stated",
+   "non_compliance": "Sprinklers",
+   "dts_clause": "E1D4",
+   "performance_requirement": "E1P4",
+   "requirement_quote": "",
+   "comment_quote": "A performance solution is proposed to omit localised sprinkler protection from the following areas: • Top of lift shafts • Main Switch Room (MSB) • Main Comms Room and Comms Cupboards • Shower Cubicles • Electrical Services Cupboards",
+   "status": ""
+  },
+  {
+   "ref": "16",
+   "page": 23,
+   "buildings": "not stated",
+   "non_compliance": "Smoke hazard management",
+   "dts_clause": "E2D11",
+   "performance_requirement": "E2P2",
+   "requirement_quote": "",
+   "comment_quote": "A performance solution is needed to omit smoke detection throughout the rooftop container generator.",
+   "status": ""
+  },
+  {
+   "ref": "17",
+   "page": 23,
+   "buildings": "not stated",
+   "non_compliance": "External waterproofing membranes",
+   "dts_clause": "F1D5",
+   "performance_requirement": "F1P2",
+   "requirement_quote": "",
+   "comment_quote": "The typical balcony set down detail utilises the graded structural slab level as the drainage fall rather than the finished floor level and compliance with this clause must therefore be demonstrated on a performance basis.",
+   "status": ""
+  },
+  {
+   "ref": "18",
+   "page": 23,
+   "buildings": "not stated",
+   "non_compliance": "Swimming pools",
+   "dts_clause": "G1D2",
+   "performance_requirement": "G1P1",
+   "requirement_quote": "",
+   "comment_quote": "A performance solution is required to address the requirements of G1P1, which has no deemed-to-satisfy provisions.",
+   "status": ""
+  }
+ ],
+ "clauses": [
+  {
+   "ref": "D2D4",
+   "page": 36,
+   "part": "Part D2 - Provision for Escape",
+   "buildings": "not stated",
+   "clause_title": "When fire-isolated stairways and ramps are required",
+   "requirement_quote": "Every stair in a Class 5 to 9 building must be fire isolated unless it does not connect or pass through more than 3 consecutive floors in a sprinkler protected building, or 2 storeys in a non-sprinkler protected building. Required stairs in a Class 9b early childhood centre and Class 9c building must be fire-isolated.",
+   "comment_quote": "-",
+   "status": "Complies"
+  },
+  {
+   "ref": "D2D7",
+   "page": 38,
+   "part": "Part D2 - Provision for Escape",
+   "buildings": "not stated",
+   "clause_title": "Height of exits, paths of travel to exits and doorways",
+   "requirement_quote": "Except for doorways, paths of travel must have a clear height of at least 2m.",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D2D9",
+   "page": 38,
+   "part": "Part D2 - Provision for Escape",
+   "buildings": "not stated",
+   "clause_title": "Width of doorways in exits or paths of travel to exits",
+   "requirement_quote": "(NSW variation for Access and egress)",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D2D13",
+   "page": 41,
+   "part": "Part D2 - Provision for Escape",
+   "buildings": "RACF",
+   "clause_title": "External stairways or ramps in lieu of fire-isolated exits",
+   "requirement_quote": "External stairs or ramps may be used instead of fire-isolated stairs to a building under 25m in effective height, subject to: • The stair being of non-combustible construction. • Exit doors into the stair to be 1-hour fire rated. • Exit paths via the stair being shielded if within 6m of openings in external wall of building.",
+   "comment_quote": "The open air side of the following RAC fire stairs must extend to the ground floor/throughout the stair enclosure: - FS RAC1 - FS RAC3 - FS RAC4",
+   "status": "Does Not Comply"
+  },
+  {
+   "ref": "D2D14",
+   "page": 41,
+   "part": "Part D2 - Provision for Escape",
+   "buildings": "not stated",
+   "clause_title": "Travel by non-fire-isolated stairways or ramps",
+   "requirement_quote": "",
+   "comment_quote": "-",
+   "status": "N/A"
+  },
+  {
+   "ref": "D2D17",
+   "page": 42,
+   "part": "Part D2 - Provision for Escape",
+   "buildings": "not stated",
+   "clause_title": "Non-required stairways, ramps or escalators",
+   "requirement_quote": "Non-required stairs are permitted to connect up to 3 consecutive levels in a sprinklered building if one of the levels has direct access to open space",
+   "comment_quote": "-",
+   "status": "N/A"
+  },
+  {
+   "ref": "D3D3",
+   "page": 43,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Fire-isolated stairways and ramps",
+   "requirement_quote": "Fire resisting shafts must be constructed of non-combustible materials and so that if there is local failure it will not cause structural damage or impair the fire resistance of the shaft.",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D4",
+   "page": 43,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Non-fire-isolated stairways and ramps",
+   "requirement_quote": "Required stairs in a building having a rise in storeys of more than 2 must be constructed only of reinforced or prestressed concrete, or steel not less than 6mm thick, or timber that has a finished thickness of not less than 44mm and an average density of not less than 800 kg/m3 at a moisture content of 12%.",
+   "comment_quote": "-",
+   "status": "N/A"
+  },
+  {
+   "ref": "D3D5",
+   "page": 43,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Separation of rising and descending stair flights",
+   "requirement_quote": "",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D6",
+   "page": 43,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Open access ramps and balconies",
+   "requirement_quote": "",
+   "comment_quote": "-",
+   "status": "N/A"
+  },
+  {
+   "ref": "D3D9",
+   "page": 43,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Enclosure of space beneath stairs and ramps",
+   "requirement_quote": "If the space below a fire-isolated stairway is within the fire isolated shaft it must not be enclosed to form a cupboard or similar enclosed space. The space below non fire-isolated stairs must not be enclosed to form a cupboard or similar enclosed space unless the enclosing walls have an FRL of not less than 60/60/60 and any doorway to the enclosed space is fitted with a self-closing -/60/30 fire door.",
+   "comment_quote": "-",
+   "status": "N/A"
+  },
+  {
+   "ref": "D3D10",
+   "page": 43,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Width of required stairways and ramps",
+   "requirement_quote": "A stairway or ramp more than 2m in width is only counted as having a width of 2m unless it is divided by a continuous handrail or balustrade between landings and each division is less than 2m wide.",
+   "comment_quote": "-",
+   "status": "Noted"
+  },
+  {
+   "ref": "D3D11",
+   "page": 43,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Pedestrian ramps",
+   "requirement_quote": "Ramps serving as required exit must have a gradient not less steep than 1:8. If the ramp is required for disabled access under Part D4 it must comply with AS1428.1. The surface of the ramp must have a non-slip finish.",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D14",
+   "page": 44,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Going and risers",
+   "requirement_quote": "(NSW variation for Entertainment Venues) To provide safe passage, stairways must comply with the following: • minimum 2 risers / maximum 18 in each flight • risers 115mm min 190 mm max - going 250mm min 355mm max - 2R+G 550mm min 700mm max. • Adjacent risers, or between adjacent goings a variation no greater than 5mm is permitted and the largest and smallest riser within the flight or the largest and smallest going within a flight is not to exceed a variation of 10mm. • Under the requirements of AS1428.1-2009 open riser are not permitted. • All treads to be fitted with non-slip finish or non-skid strips. • Treads are required to have a surface or nosing strip with a slip-resistance classification not less than listed in Table D3D15 when tested in accordance with AS 4586",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D15",
+   "page": 45,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Landings",
+   "requirement_quote": "Ramps Surfaces, stair tread surfaces or nosing strips, and stair landing surfaces, or landing nosing strips to a flight below, must achieve slip-resistance classifications to AS4586-2013 as follows: Application Dry Wet Surface Surface Condition Conditions 1:14 or steeper P4 or R11 P5 or R12 ramps Ramps of 1:14 P3 or R10 P4 or R11 to 1:20 Tread or P3 or R10 P4 or R10 Landing Surface Nosing Strip or P3 P4 Landing Strip",
+   "comment_quote": "A finishes schedule specifying ramp and stairway finishes and corresponding slip resistance certification/test reports are to be provided with the construction certificate application.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D16",
+   "page": 45,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Thresholds",
+   "requirement_quote": "(NSW variation for Entertainment Venues) Steps should not occur at doorways without a threshold landing except as follows: • In patient care areas in a Class 9a, the door sill is not more than 25mm above the finished floor level to which the door way opens, • In a Class 9c building, a ramp is provide with a maximum gradient of 1:8 for a maximum height of 25mm over the threshold • In a building required to be accessible and the doorway opens to a road or open space and is provided with a threshold ramp or step ramp in accordance with AS1428.1, • Or in any other case a single 190mm step is permitted at doors leading to the exterior.",
+   "comment_quote": "Note that where access for people with disabilities is required it is not permitted to have a step at the threshold of a doorway.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D17",
+   "page": 45,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Barriers to prevent falls",
+   "requirement_quote": "",
+   "comment_quote": "-",
+   "status": ""
+  },
+  {
+   "ref": "D3D18",
+   "page": 45,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "C, RACF (via stair names FS C2 and FS RAC4)",
+   "clause_title": "Height of barriers",
+   "requirement_quote": "(NSW variation for Entertainment Venues) Barriers must generally not be less than 865mm for stairways and ramps and 1m in all other cases. A 700mm balustrade is permitted in front of fixed seating in an auditorium.",
+   "comment_quote": "Fire stair balustrades along the top landings must generally less than the required 1m. Note this also applies where a landing exceeds 500mm in length (see FS C2 – Basement and FS RAC4 – Level 3 mark-ups below).",
+   "status": "Does Not Comply",
+   "parse_note": "Drawing mark-ups (images) referenced in the comment are not captured as text."
+  },
+  {
+   "ref": "D3D19",
+   "page": 46,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Openings in barriers",
+   "requirement_quote": "Openings in a required barrier must not allow a 125mm sphere to pass through, except for concessions applying to fire-isolated stairs or other emergency use areas excluding Class 9b early childhood centres. Where a barrier is fixes to the face of a landing, balcony or the like, the opening between the barrier and the face must not permit a 40mm sphere to pass through.",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D20",
+   "page": 47,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Barrier climbability",
+   "requirement_quote": "Where the level of the surface below is 4m or more, a balustrade or other barrier must not facilitate climbing of horizontal elements between 150mm and 760mm above the floor.",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D21",
+   "page": 47,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Wire barriers",
+   "requirement_quote": "",
+   "comment_quote": "-",
+   "status": "N/A"
+  },
+  {
+   "ref": "D3D22",
+   "page": 47,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Handrails",
+   "requirement_quote": "Handrails to exits including parts of fire isolated exit serving an area required to be accessible to people with disabilities must comply with Clause 12 of AS1428.1, viz: • Handrails not to obstruct circulation space • 30-50mm diameter • 865-1000mm above nosing line of stairs • 865-1000mm above ramps and landings • Consistent height throughout • 50mm grip clearance and no obstructions to handhold • Continuous at internal (return) landings • Provided with handrail extensions and 180 degree curled ends Ramps Stairways Handrail Profile",
+   "comment_quote": "Large scale handrail details and elevations are needed for review. Handrail compliance should also be confirmed by the access consultant. Handrails are to be provided in compliance with Clause D4D4, which includes the following-Non-Fire Isolated Stairways and Ramps All stairs and ramps not used as an emergency exit are to have handrails installed on both sides that comply with Clause 10 & 11 of AS1428.1-2009 Fire Isolated Stairways and Ramps In Fire Isolated Stairways & Ramps a handrail is required to be installed to at least one side of stair flights and located not less than 865mm above the nosing’s of stair treads and the floor surfaces of landings Consistent Handrail Heights for all stairways The height of the top of the handrail, measured at a height of between 865mm - 1000mm vertically from the stair nosing shall be consistent throughout the ramp (or stairs) and any landings. All stairs including fire stairs are required to be designed to comply with Clause 12 of AS1428.1 - 2009",
+   "status": "Compliance Readily Achievable",
+   "parse_note": "requirement_quote ends with figure labels (\"Ramps Stairways Handrail Profile\") from diagrams in the cell; \"following-Non-Fire\" may be a line break after a hyphen in the original."
+  },
+  {
+   "ref": "D3D23",
+   "page": 49,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Fixed platforms, walkways, stairways and ladders",
+   "requirement_quote": "Platforms, walkways, stairs, ladders and the like that give access to and around plant and equipment, machine rooms, attic spaces and other low use areas of the building are permitted provided that construction details are to AS1657.",
+   "comment_quote": "Certification to AS1657 is to be provided with the construction certificate application.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D24",
+   "page": 49,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Doorways and doors",
+   "requirement_quote": "(NSW variation for Entertainment Venues) Must not be revolving door, roller shutter or tilt door. Can be fitted with a sliding door if it leads directly to open space and can be opened manually under a force of not more than 110N and be fitted with a fail-safe device if the door is power operated.",
+   "comment_quote": "Auto sliding doors at the entries into the buildings must comply with these requirements and open automatically upon activation of a fire alarm anywhere in the compartment served by the door. Compliance or alternatively any security concerns should be confirmed as part of the construction certificate and non-compliances addressed on a performance basis.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D25",
+   "page": 49,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Swinging doors",
+   "requirement_quote": "Defined exit doors that serve a part of a building with a floor area over 200m2 must swing outward in the direction of exit travel. Exit doors must not encroach more than 500mm into the required width of the stair or 100mm when fully open and must swing in the direction of travel.",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D26",
+   "page": 49,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "RACF",
+   "clause_title": "Operation of latch",
+   "requirement_quote": "(NSW variation for Entertainment Venues) Exit doors should be provided with “free handle” egress via a downward or pushing action and, if serving an area accessible to people with disabilities, must have non-slip “D” pull handles with 35-45mm hand clearances. • Where the latch operation device is not located on the door leaf itself-• manual controls to power-operated doors must be at least 25 mm wide, proud of the surrounding surface and located not less than 500 mm from an internal corner; and • for a hinged door, between 1 m and 2 m from the door leaf in any position; • and for a sliding door, within 2 m of the doorway and clear of a surface mounted door in the open position. • braille and tactile signage complying with Clause 3 and 6 of Specification D3.6 must identify the latch operation device. Doors in a Class 9b building (other than schools or early childhood centres) serving a storey or room accommodating more than 100 people must be provided with a panic bar.",
+   "comment_quote": "Any requirement for intumescent fire bolts on this project necessitated by AS1530.4 testing requirements, particularly for double fire doors, should be confirmed and will require a peer reviewed performance solution to address the requirement for doorways to be ‘readily openable’ under this clause. Whilst not accessed by the general public, the Class 9b use areas on the ground floor of the RACF accommodate more than 100 people and swinging exit doors serving those areas require panic bars unless omitted under a performance solution. The method of compliance should be confirmed.",
+   "status": "Compliance Readily Achievable / Compliance Readily Achievable",
+   "comment_parts": [
+    {
+     "comment_quote": "Any requirement for intumescent fire bolts on this project necessitated by AS1530.4 testing requirements, particularly for double fire doors, should be confirmed and will require a peer reviewed performance solution to address the requirement for doorways to be ‘readily openable’ under this clause.",
+     "status": "Compliance Readily Achievable"
+    },
+    {
+     "comment_quote": "Whilst not accessed by the general public, the Class 9b use areas on the ground floor of the RACF accommodate more than 100 people and swinging exit doors serving those areas require panic bars unless omitted under a performance solution. The method of compliance should be confirmed.",
+     "status": "Compliance Readily Achievable"
+    }
+   ],
+   "parse_note": "The report prints a separate status against each comment paragraph; see comment_parts."
+  },
+  {
+   "ref": "D3D27",
+   "page": 50,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "RACF",
+   "clause_title": "Re-Entry from Fire-Isolated Exits",
+   "requirement_quote": "Fire isolated stair doors must facilitate re-entry from within the stair back onto the floor on every 4th level at all times and on all levels in the event of a fire alarm, where the exit stair serves a storey above 25m in effective height, a Class 9a building, a Class 9b early childhood centre or a Class 9c building Doors of fire-isolated exits must not be locked from the inside of a fire-isolated exit, unless: Option 1 • All doors are fitted with a fail-safe device that automatically unlocks the door upon activation of a fire alarm; AND • On at least every fourth storey, the doors are not able to be locked at all and are sign posted stating re-entry is available at that level. Option 2 • All doors are fitted with a fail-safe device that automatically unlocks the door upon activation of a fire alarm; AND • An intercommunication or audible/visual alarm system is provided within the stair to assist persons who may accidentally be locked within the stair. Note: A door serving an early childhood centre need only be fitted with a fail-safe device that automatically unlocks the door upon activation of an alarm.",
+   "comment_quote": "Doors opening into fire stairs throughout the RAC must not be locked from the inside unless provided with fail safe devices and intercommunication systems per this clause or otherwise address on a performance basis. The method of compliance should be confirmed.",
+   "status": "Additional Details Required"
+  },
+  {
+   "ref": "D3D28",
+   "page": 51,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Signs on doors",
+   "requirement_quote": "Signage in capital letters not less than 20mm high to be provided on doors as follows i. An automatic door held open by an automatic hold-open device: FIRE SAFETY DOOR - DO NOT OBSTRUCT ii. for a self-closing door FIRE SAFETY DOOR DO NOT OBSTRUCT DO NOT KEEP OPEN iii. for a door discharging from a fire-isolated exit FIRE SAFETY DOOR - DO NOT OBSTRUCT",
+   "comment_quote": "Under Section 108 of the Environmental Planning and Assessment (Development Certification and Fire Safety) Regulation 2021 a notice is to be displayed in a conspicuous location adjacent to a doorway providing access to but not within a fire isolated stairway, passageway or ramp. The words “OFFENCES RELATING TO FIRE EXITS” are to be provided in letters at least 8mm high and the remaining words are to be at least 2.5mm high. The notice is to state the following:",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D29",
+   "page": 51,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Protection of openable windows",
+   "requirement_quote": "Windows serving a residential bedroom or serving an early childhood centre must be protected where the floor is 2m or more above the external surface below. Window openings must be provided with protection if the floor below the window is 2m or more above the surface beneath in the bedrooms of Class 2 or 3 buildings or Class 9b early childhood centre. Where the window sill is below 1.7m above the floor level, the openable portion of the window must be protected with • a device to restrict the window opening or • a screen with secure fittings A device or screen required must: • not permit a 125mm sphere to pass through the window opening or screen; and • resist an outward horizontal action of 250N against the window restrained by a device or screen protecting the opening and have a child resistant release mechanism if the screen or device is able to be removed, unlocked or overridden. Where the fall distance from the floor to the surface below is 4m or more or where a release device occurs to a required screen, an additional barrier at 865mm above floor level is required and must be non-climbable with gaps no greater than 125mm between elements.",
+   "comment_quote": "125mm restricting devices per the requirements of this clause should be architecturally documented as part of the construction certificate.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D3D30",
+   "page": 52,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Timber stairways: Concession",
+   "requirement_quote": "",
+   "comment_quote": "-",
+   "status": "N/A"
+  },
+  {
+   "ref": "NSW D3D31",
+   "page": 52,
+   "part": "Part D3 - Construction of Exits",
+   "buildings": "not stated",
+   "clause_title": "Doors in the path of travel in an Entertainment Venue",
+   "requirement_quote": "",
+   "comment_quote": "-",
+   "status": "N/A"
+  },
+  {
+   "ref": "D4D2",
+   "page": 52,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "General building access requirements",
+   "requirement_quote": "Access is generally required for persons with a disability throughout all areas unless specifically exempted.",
+   "comment_quote": "Access is required throughout. Consultation with the access consultant is required and their report provided with the construction certificate application.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D3",
+   "page": 52,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Access to buildings",
+   "requirement_quote": "External access to the building for people with a disability must be provided: • From main pedestrian entry points at the allotment boundary. • Through the principle pedestrian entrance. • Through at least 50% of all pedestrian entries. • From accessible car parking spaces. • For buildings over 500m², so that an accessible entry occurs within 50m of any non-accessible entry. • From any another accessible building on the site.",
+   "comment_quote": "Refer to access consultant’s report.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D4",
+   "page": 52,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Parts of the building to be accessible",
+   "requirement_quote": "All parts of the building must be accessible to people with a disability except for areas where access would be inappropriate due to the particular use or areas that would pose a health or safety risk to people with a disability. Every ramp, except a fire isolated ramp, must comply with Clause 10 if AS 1428.1. Every stairway, except a fire isolated stairway, must comply with Clause 11 of AS 1428.1. A fire isolated stairway must comply with Clause 11(f) and (g) of AS 1428.1. Every passenger lift must comply with Clause E3D7. Access ways must have passing spaces and turning spaces complying with AS 1428.1. A ramp or passenger lift need not be provided to serve a storey or level other than the entrance storey of a class 5, 6, 7b or 8 building containing not more than 3 storeys and with a floor area of each storey, excluding the entrance floor, of not more than 200m2. Pile height or pile thickness of carpets shall comply with the requirements of this Clause and AS 1428.1.",
+   "comment_quote": "Refer to access consultant’s report.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D5",
+   "page": 53,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Exemptions",
+   "requirement_quote": "Certain areas may not need to be accessible if the area is deemed inappropriate because of the particular use or the area would pose a health or safety risk for people with disabilities.",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D6",
+   "page": 53,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Accessible carparking",
+   "requirement_quote": "The accessible parking spaces must comply with AS/NZS 2890.6 - 2009. General requirements are: • 2.4m x 5.4m. • 2.2m head clearance for access and egress routes to and from accessible car spaces. • 2.5m head clearances over accessible car spaces. • Flat even surfaces. • Designated and sign posted for disabled users.",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D7",
+   "page": 53,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Signage",
+   "requirement_quote": "Braille and tactile signage complying with Specification 15 and incorporating the international symbol of access or deafness in accordance with AS1428.1 must identify every accessible sanitary facility and space with a hearing augmentation system. Every doorway required to be provided with an exit sign under Clause E4D5 is to be provided with braille and tactile signage that states “EXIT” and identify the floor level “LEVEL #”. Signage must be provided within a room containing hearing augmentation identifying the type of hearing augmentation, the area covered in the room and if receivers are being used and where the receivers can be obtained. Signage identifying ambulant accessible sanitary facilities in accordance with AS 1428.1 must be located on the door of the facility. Where the pedestrian entrance is not accessible, directional signage in accordance with AS 1428.1 must be provided to direct a person to the location of the nearest accessible pedestrian entrance. Where a bank of sanitary facilities is not provided with an accessible unisex sanitary facility, directional signage must be placed at the location of the sanitary facilities that are not accessible, to direct a person to the location of the nearest accessible unisex sanitary facility.",
+   "comment_quote": "Signage details must be in accordance with AS1428.1 - 2009 and Specification 15 of the BCA.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D8",
+   "page": 54,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Hearing augmentation",
+   "requirement_quote": "A hearing augmentation system must be provided where an inbuilt amplification system, other than one used only for emergency warning, is installed— i. in a room in a Class 9b building; or ii. in an auditorium, conference room, meeting room or room for judicatory purposes; or iii. at any ticket office, teller's booth, reception area or the like, where the public is screened from the service provider An induction loop must be provided to not less than 80% of the floor area of the room or space served by the inbuilt amplification system; or A system requiring the use of receivers or the like, it must be available to not less than 95% of the floor area of the room or space served by the inbuilt amplification system, and the number of receivers provided must not be less than— a) if the room or space accommodates up to 500 persons, 1 receiver for every 25 persons or part thereof, or 2 receivers, whichever is the greater; and b) if the room or space accommodates more than 500 persons but not more than 1000 persons, 20 receivers plus 1 receiver for every 33 persons or part thereof in excess of 500 persons; and c) if the room or space accommodates more than 1000 persons but not more than 2000 persons, 35 receivers plus 1 receiver for every 50 persons or part thereof in excess of 1000 persons; and d) if the room or space accommodates more than 2000 persons, 55 receivers plus 1 receiver for every 100 persons or part thereof in excess of 2000 persons.",
+   "comment_quote": "Refer to access consultant’s report.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D9",
+   "page": 55,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Tactile indicators (TGSIs)",
+   "requirement_quote": "Tactile indicators are to be provided to all stairways, ramps and escalators must be provided to warn people who are blind or have a vision impairment that they are approaching: • a stairway, other than a fire-isolated stairway, • an escalator, passenger conveyor or moving walk, • a ramp other than a fire-isolated ramp, step ramp, kerb ramp or swimming pool ramp, or • in the absence of a suitable barrier an overhead: o obstruction less than 2 m above floor level, other than a doorway o an access way meeting a vehicular way adjacent to any pedestrian entrance to a building, excluding a pedestrian entrance serving an area referred to in D4D5, if there is no kerb or kerb ramp at that point Tactile ground surface indicators must comply with sections 1 and 2 of AS/NZS 1428.4.1",
+   "comment_quote": "Refer to access consultant’s report.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D10",
+   "page": 56,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Wheelchair seating spaces in Class 9b assembly buildings",
+   "requirement_quote": "Where fixed seating is provided in a Class 9b assembly building, wheelchair seating spaces comply with AS 1428.1 must be provided in accordance with Table D4D10.",
+   "comment_quote": "Refer to access consultant’s report.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D11",
+   "page": 56,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Swimming pools",
+   "requirement_quote": "Not less than 1 means of accessible water entry/exit in accordance with Specification 16 must be provided. An accessible entry/exit must be by means of— i. a fixed or movable ramp and an aquatic wheelchair; or ii. a zero depth entry and an aquatic wheelchair; or iii. a platform swimming pool lift and an aquatic wheelchair; or iv. a sling-style swimming pool lift. v. Latching devices on gates and doors forming part of a swimming pool safety barrier need not comply with AS 1428.1.",
+   "comment_quote": "-",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D12",
+   "page": 56,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Ramps",
+   "requirement_quote": "On an access way a series of connected ramps must not have a combined vertical rise of more than 3.6m. A landing for a step ramp must not overlap a landing of another step ramp or ramp.",
+   "comment_quote": "Refer to access consultant’s report.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "D4D13",
+   "page": 56,
+   "part": "Part D4 - Access for People with Disabilities",
+   "buildings": "not stated",
+   "clause_title": "Glazing on an accessway",
+   "requirement_quote": "On an accessway, where there is no chair rail, handrail or transom, all frameless or fully glazed doors, sidelights and any glazing capable of being mistaken for a doorway or opening, must be clearly marked in accordance with AS 1428.1.",
+   "comment_quote": "Refer to access consultant’s report.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "F4D2",
+   "page": 69,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "not stated",
+   "clause_title": "Facilities in residential buildings",
+   "requirement_quote": "",
+   "comment_quote": "-",
+   "status": "Complies"
+  },
+  {
+   "ref": "F4D3",
+   "page": 69,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "not stated",
+   "clause_title": "Calculation of number of occupants and fixtures",
+   "requirement_quote": "",
+   "comment_quote": "-",
+   "status": "Noted"
+  },
+  {
+   "ref": "F4D4",
+   "page": 69,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "RACF",
+   "clause_title": "Facilities in Class 3 to 9 buildings",
+   "requirement_quote": "Toilet facilities are required in appropriate numbers based on the number of persons accommodated.",
+   "comment_quote": "Refer to appendix F4D4 of this report. Counting only a portion of the ground floor bathrooms in the RACF building, the following populations can be accommodated within the building at any one time: - 80 staff. - 1100 assembly building patrons. It is also noted that as residents, occupants using the ground floor communal areas of the RACF are expected to have access to the bathrooms with their own rooms and apartments in the building.",
+   "status": "Complies"
+  },
+  {
+   "ref": "F4D5",
+   "page": 69,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "not stated",
+   "clause_title": "Accessible sanitary facilities",
+   "requirement_quote": "Facilities should be constructed to AS1428.1 - 2009 although an existing WC facility that fully complies with AS1428.1 - 2001 may substitute as a concession. Separate male and female ambulant facilities are required at each bank of toilets that contains one or more toilets in addition to an accessible unisex facility.",
+   "comment_quote": "Refer to access consultant’s report.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "F4D6",
+   "page": 69,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "not stated",
+   "clause_title": "Accessible unisex sanitary compartments",
+   "requirement_quote": "Accessible unisex toilets for people with a disability are required on each storey and at 50% of toilet banks on any storey.",
+   "comment_quote": "Refer to access consultant’s report.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "F4D7",
+   "page": 69,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "not stated",
+   "clause_title": "Accessible unisex showers",
+   "requirement_quote": "",
+   "comment_quote": "Refer to access consultant’s report.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "F4D8",
+   "page": 69,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "not stated",
+   "clause_title": "Construction of sanitary compartments",
+   "requirement_quote": "Where clear space between closet pan and doorway is less than 1.2m, doors must open outwards, slide or be readily removable from outside.",
+   "comment_quote": "All hinged doors that swing inward to sanitary facilities and do not comply with achieving a 1200mm clearance to pan are required to be installed with lift-off hinges. There do not appear to be any doorways that are required to comply with the requirements of this clause.",
+   "status": "Compliance Readily Achievable"
+  },
+  {
+   "ref": "F4D9",
+   "page": 69,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "not stated",
+   "clause_title": "Interpretation: Urinals and washbasins",
+   "requirement_quote": "",
+   "comment_quote": "Each 600mm length of a continuous urinal trough is counted as 1 urinal.",
+   "status": "N/A"
+  },
+  {
+   "ref": "F4D10",
+   "page": 70,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "not stated",
+   "clause_title": "",
+   "requirement_quote": "(NSW variation - This clause has deliberately been left blank.)",
+   "comment_quote": "-",
+   "status": "-",
+   "parse_note": "No clause title printed (NSW variation, clause left blank)."
+  },
+  {
+   "ref": "F4D11",
+   "page": 70,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "RACF",
+   "clause_title": "Waste management",
+   "requirement_quote": "",
+   "comment_quote": "For every 60 beds or part thereof on each storey containing resident use areas in the RACF, the following are required: - One slop-hopper or other device other than a water closet pan or urinal for the safe handling and disposal of liquid and solid wastes with a flushing apparatus, tap and grating; and - An appliance for the disinfection of pans or an adequate means to dispose of receptacles. Compliance should be confirmed.",
+   "status": "Additional Details Required"
+  },
+  {
+   "ref": "F4D12",
+   "page": 70,
+   "part": "Part F4 - Sanitary and other facilities",
+   "buildings": "not stated",
+   "clause_title": "Accessible adult change facilities",
+   "requirement_quote": "",
+   "comment_quote": "-",
+   "status": "N/A"
+  }
+ ]
+}
