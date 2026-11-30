@@ -14,7 +14,7 @@ Items live at registers/<job>/items/<id>; the header at registers/<job>.
 Compliant rows are left out, as in the register. Items in the hub that are no
 longer in findings.json are listed so they can be deleted in the same batch.
 """
-import argparse, datetime, json, pathlib, sys
+import argparse, datetime, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -90,11 +90,12 @@ def cmd_sheets(a):
     rows = []
     for r in sorted(idx, key=lambda r: r["sheet"]):
         c = cal.get(r["sheet"], {}); v = c.get("verdict") or ""
+        src = re.sub(r" \[p[\d,-]+\](\.pdf)$", r"\1", pathlib.Path(r["file"]).name)   # chunk -> the file as uploaded
         rows.append([r["sheet"], r.get("drawing") or "", (r.get("title") or "")[:70], kind(v),
-                     int(c["calibrated_scale"]) if c.get("calibrated_scale") else None])
+                     int(c["calibrated_scale"]) if c.get("calibrated_scale") else None, src])
     out = ROOT / ".tmp" / "hubsync" / a.job; out.mkdir(parents=True, exist_ok=True)
     p = out / "sheets.json"
-    p.write_text(json.dumps({"cols": ["sheet", "drawing", "title", "kind", "scale"], "rows": rows,
+    p.write_text(json.dumps({"cols": ["sheet", "drawing", "title", "kind", "scale", "file"], "rows": rows,
                              "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}, separators=(",", ":")))
     print(f"{len(rows)} sheets, {p.stat().st_size // 1024} KB -> {p}")
     print(json.dumps({"op": "set", "collection": f"jobs/{a.job}/files", "doc_id": "_sheets", "file_path": str(p)}))
