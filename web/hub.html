@@ -425,6 +425,10 @@ body { background: var(--ground) }
 .vw-stage.zoom img { max-width: none; max-height: none; width: 250%; cursor: zoom-out }
 .vw-stage iframe { width: 100%; height: 100%; border: 0; background: #fff }
 .vw-hint { margin: 0; padding: 6px 16px 10px; color: #c9d2e3; font-size: 12px; text-align: center }
+
+.delconf { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.delconf[hidden] { display: none }
+.delq { font: 700 13px var(--sans); color: #C0262D }
 </style>
 
 <div class="app">
@@ -1741,6 +1745,28 @@ function addDocButtons(head, view) {
   if (view.sheets.length || view.pdf) { const v = el("button", "btn btn-line btn-sm", view.sheets.length ? `View drawings (${view.sheets.length})` : "View PDF"); v.type = "button"; v.onclick = () => openViewer(view, 0); head.append(v); }
   if (view.pdf) { const d = el("button", "btn btn-line btn-sm", "Download PDF"); d.type = "button"; d.onclick = () => saveAsset(view.pdf.asset, view.pdf.filename, d); head.append(d); }
 }
+function addDelete(head, o) {
+  if (!db) return;
+  const del = el("button", "btn btn-danger btn-sm", "Delete"); del.type = "button";
+  const box = el("span", "delconf"); box.hidden = true;
+  const yes = el("button", "btn btn-danger btn-sm", "Delete for good"); yes.type = "button";
+  const no = el("button", "btn btn-line btn-sm", "Cancel"); no.type = "button";
+  box.append(el("span", "delq", `Delete this ${o.what} and its drawings?`), yes, no);
+  del.onclick = () => { del.hidden = true; box.hidden = false; no.focus(); };
+  no.onclick = () => { box.hidden = true; del.hidden = false; del.focus(); };
+  yes.onclick = async () => {
+    yes.disabled = no.disabled = true; yes.textContent = "Deleting…";
+    try {
+      await db.doc(o.path).delete();   // the list updates from the live subscription
+      if (state.assets) for (const id of o.assets.filter(Boolean)) await state.assets.delete(id).catch(() => {});
+      refreshUsage && refreshUsage().catch(() => {});
+    } catch (e) {
+      yes.disabled = no.disabled = false; yes.textContent = "Delete for good";
+      box.querySelector(".delq").textContent = e && (e.code === "not_granted" || e.code === "permission_denied") ? "You don't have permission to delete this." : "Couldn't delete. Try again.";
+    }
+  };
+  head.append(del, box);
+}
 function thumb(sh, label, view) {
   const b = el("button", "thumb"); b.type = "button";
   if (sh.image_asset) {
@@ -1822,6 +1848,7 @@ function renderTakeoffs() {
     const toSheets = (t.sheets || []).filter((sh) => sh.image_asset).map((sh) => ({ asset: sh.image_asset, label: `${sh.drawing || "Sheet " + sh.sheet} · ${fmt(sh.length_m)} m`, filename: fileSafe(`${current}-${t.key || t.id}-${sh.drawing || "sheet-" + sh.sheet}.png`) }));
     const toView = { title: `${t.key || t.id} · ${t.name || ""}`, sheets: toSheets, pdf: t.pdf_asset ? { asset: t.pdf_asset, filename: fileSafe(`${current}-${t.key || t.id}-marked-up.pdf`) } : null };
     addDocButtons(head, toView);
+    addDelete(head, { what: "take-off " + (t.key || t.id), path: `takeoffs/${current}/items/${t.id}`, assets: [t.pdf_asset, ...(t.sheets || []).map((x) => x.image_asset)] });
     const body = el("div", "tobody");
     body.hidden = !cardOpen.has("to:" + (t.key || t.id));
     if (t.notes) body.append(el("p", "lede", t.notes));
@@ -2032,6 +2059,7 @@ function renderMarkups() {
     const mkView = { title: m.name || m.id, sheets: (m.sheets || []).filter((sh) => sh.image_asset).map((sh) => ({ asset: sh.image_asset, label: sh.drawing || "Sheet " + sh.sheet, filename: fileSafe(`${current}-${m.name || m.id}-${sh.drawing || "sheet-" + sh.sheet}.png`) })),
       pdf: m.pdf_asset ? { asset: m.pdf_asset, filename: fileSafe(`${current}-${m.name || m.id}-marked-up.pdf`) } : null };
     addDocButtons(head, mkView);
+    addDelete(head, { what: "mark-up " + (m.name || m.id), path: `markups/${current}/items/${m.id}`, assets: [m.pdf_asset, ...(m.sheets || []).map((x) => x.image_asset)] });
     const body = el("div", "tobody");
     body.hidden = !cardOpen.has("mk:" + m.id);
     if (m.notes) body.append(el("p", "lede", m.notes));
