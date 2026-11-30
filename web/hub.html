@@ -436,6 +436,54 @@ body { background: var(--ground) }
 .tsw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.15) }
 tr.tot td { font-weight: 700 }
 .subh { margin: 4px 0 0; font: 700 13px var(--sans); color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em }
+
+.ed { position: fixed; inset: 0; z-index: 90; background: var(--ground); display: flex; flex-direction: column }
+.ed[hidden] { display: none !important }
+.ed-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; background: var(--paper); border-bottom: 1px solid var(--line) }
+.ed-title { display: grid; gap: 1px; flex: 1 1 260px; min-width: 0 }
+.ed-eyebrow { font: 700 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--adco) }
+.ed-title b { font: 700 15px var(--narrow); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ed-name { font: 700 13px var(--sans) }
+#ed-name { font: 14px var(--sans); padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; width: 220px; max-width: 40vw; background: var(--field); color: var(--ink) }
+.ed-st { font: 700 13px var(--sans); color: var(--ink-2) } .ed-st.ok { color: var(--ok) } .ed-st.err { color: #C0262D } .ed-st.warn { color: var(--warn) }
+.ed-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr) 300px }
+.ed-tools { display: flex; flex-direction: column; gap: 4px; padding: 8px 6px; background: var(--paper); border-right: 1px solid var(--line); overflow-y: auto }
+.ed-tool { display: grid; justify-items: center; gap: 2px; padding: 7px 4px; border: 1.5px solid transparent; border-radius: 8px; background: none; color: var(--ink); font: 700 11px var(--sans); cursor: pointer; position: relative }
+.ed-tool:hover { background: var(--adco-10) }
+.ed-tool[aria-pressed="true"] { background: var(--adco); color: #fff }
+.ed-tool kbd { position: absolute; top: 3px; right: 5px; font: 700 9px var(--sans); opacity: .6 }
+.ed-tool:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px }
+.ed-sep { height: 1px; background: var(--line); margin: 4px 6px }
+.ed-zoom { text-align: center; font: 700 12px var(--sans); color: var(--ink-2); padding-top: 4px }
+.ed-stage { position: relative; overflow: auto; background: #8C939E; padding: 12px }
+.ed-paper { position: relative; box-shadow: 0 4px 24px rgba(0,0,0,.35); background: #fff }
+.ed-paper canvas, .ed-paper svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.ed-paper svg { touch-action: none }
+.ed-shape { cursor: pointer }
+.ed-shape.sel { filter: drop-shadow(0 0 2px rgba(0,0,0,.45)) }
+.ed-load { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 700 15px var(--sans); text-align: center; padding: 20px }
+.ed-load[hidden] { display: none }
+.ed-side { background: var(--paper); border-left: 1px solid var(--line); padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px }
+.ed-scale { border-radius: 10px; padding: 10px 12px; display: grid; gap: 3px; font-size: 12.5px; line-height: 1.4 }
+.ed-scale b { font: 700 14px var(--sans) }
+.ed-scale.ok { background: var(--ok-bg); color: var(--ink) } .ed-scale.ok b { color: var(--ok) }
+.ed-scale.warn { background: var(--warn-bg); color: var(--ink) } .ed-scale.warn b { color: var(--warn) }
+.ed-cur { display: grid; gap: 8px }
+.ed-cur input { font: 14px var(--sans); padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--field); color: var(--ink); width: 100% }
+.ed-lab { font: 700 12.5px var(--sans) }
+.ed-q { margin: 0; font: 700 16px var(--narrow); color: var(--ink) }
+.ed-sw { display: flex; gap: 6px; flex-wrap: wrap }
+.ed-sw button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer }
+.ed-sw button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--ink) }
+.ed-h { margin: 4px 0 0; font: 700 13px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2) }
+.ed-items { display: grid; gap: 4px }
+.ed-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; text-align: left; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: 13px var(--sans); cursor: pointer }
+.ed-item.sel { border-color: var(--adco); background: var(--adco-10) }
+.ed-il { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700 }
+.ed-iq { color: var(--ink-2); font-size: 12px; white-space: nowrap }
+.ed-tot { margin-top: 8px }
+.ed-hint { margin: auto 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2) }
+@media (max-width: 900px) { .ed-main { grid-template-columns: 70px minmax(0, 1fr) } .ed-side { display: none } .ed-tool span { display: none } }
 </style>
 
 <div class="app">
@@ -714,16 +762,22 @@ tr.tot td { font-weight: 700 }
     </div>
 
     <div class="panel" id="tab-mk" role="tabpanel" aria-labelledby="t-mk" hidden>
-      <p class="lede">Mark up a drawing: site compounds, perimeter fencing, hoardings, crane zones, laydown areas. Lengths and areas come from the drawing's confirmed scale. Describe it below and Claude draws it on the sheet; drawing it yourself on the page is coming next.</p>
+      <p class="lede">Mark up a drawing: site compounds, perimeter fencing, hoardings, crane zones, laydown areas. Lengths and areas come from the drawing's confirmed scale. Draw it yourself in the editor, or describe it and ask Claude to draw it.</p>
       <div class="block">
-        <h3>Request a mark-up</h3>
+        <h3>Drawing to mark up</h3>
+        <div class="picker" id="mk-pick"></div>
+        <div class="row"><button class="btn btn-primary" id="mk-edit" type="button">Open in the editor</button>
+          <span class="muted">Pick one sheet, then draw lengths, areas, counts and notes on it.</span></div>
+        <div class="dz-status" id="mk-edit-status" role="status" aria-live="polite"></div>
+      </div>
+      <div class="block">
+        <h3>Or ask Claude to draw it</h3>
         <div class="grid">
           <div class="f wide"><label for="mk-what">What to mark up</label>
             <textarea id="mk-what" placeholder="e.g. Site compound 20 x 30 m off Lorien Way near the north-east corner; perimeter fencing around the Stage 1 boundary with gates at Lorien Way"></textarea></div>
           <div class="f"><label for="mk-key">Name for this mark-up</label>
             <input type="text" id="mk-key" placeholder="e.g. Site establishment" maxlength="40"></div>
-          <div class="f wide"><span class="lab">Drawing(s) to mark up</span>
-            <div class="picker" id="mk-pick"></div></div>
+          <div class="f wide"><span class="hint">Uses the drawing picked above.</span></div>
         </div>
         <div class="row"><button class="btn btn-primary" id="mk-go" type="button">Start mark-up</button></div>
         <div class="dz-status" id="mk-status" role="status" aria-live="polite"></div>
@@ -739,6 +793,36 @@ tr.tot td { font-weight: 700 }
   </main>
 </div>
 
+<div class="ed" id="ed" role="dialog" aria-modal="true" aria-labelledby="ed-t" hidden>
+  <div class="ed-bar">
+    <div class="ed-title"><span class="ed-eyebrow">Mark-up editor</span><b id="ed-t"></b></div>
+    <label class="ed-name" for="ed-name">Name</label><input id="ed-name" type="text" maxlength="60" placeholder="e.g. Site establishment">
+    <span id="ed-st" class="ed-st" role="status" aria-live="polite"></span>
+    <button class="btn btn-primary btn-sm" id="ed-save" type="button">Save</button>
+    <button class="btn btn-line btn-sm" id="ed-close" type="button">Close</button>
+  </div>
+  <div class="ed-main">
+    <div class="ed-tools" id="ed-tools" role="toolbar" aria-label="Drawing tools"><button type="button" class="ed-tool" data-tool="select" aria-pressed="false" title="Select (V)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg><span>Select</span><kbd>V</kbd></button><button type="button" class="ed-tool" data-tool="line" aria-pressed="false" title="Length (L)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l6-8 4 4 6-8"/></svg><span>Length</span><kbd>L</kbd></button><button type="button" class="ed-tool" data-tool="area" aria-pressed="false" title="Area (A)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6l12-2 3 11-9 5-7-6z"/></svg><span>Area</span><kbd>A</kbd></button><button type="button" class="ed-tool" data-tool="rect" aria-pressed="false" title="Rectangle (R)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="12"/></svg><span>Rectangle</span><kbd>R</kbd></button><button type="button" class="ed-tool" data-tool="count" aria-pressed="false" title="Count (C)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="17" r="2.5"/></svg><span>Count</span><kbd>C</kbd></button><button type="button" class="ed-tool" data-tool="text" aria-pressed="false" title="Note (T)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13"/></svg><span>Note</span><kbd>T</kbd></button><button type="button" class="ed-tool" data-tool="calibrate" aria-pressed="false" title="Set scale (K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>Set scale</span><kbd>K</kbd></button>
+      <span class="ed-sep" aria-hidden="true"></span>
+      <button type="button" class="ed-tool" id="ed-undo" title="Undo (Ctrl+Z)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg><span>Undo</span></button>
+      <button type="button" class="ed-tool" id="ed-del" title="Delete selected (Delete)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Delete</span></button>
+      <span class="ed-sep" aria-hidden="true"></span>
+      <button type="button" class="ed-tool" id="ed-zin" title="Zoom in (+)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M21 21l-5-5"/></svg><span>Zoom in</span></button>
+      <button type="button" class="ed-tool" id="ed-zout" title="Zoom out (−)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M21 21l-5-5"/></svg><span>Zoom out</span></button>
+      <button type="button" class="ed-tool" id="ed-fit" title="Fit sheet (0)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Fit</span></button>
+      <span class="ed-zoom" id="ed-zoom">100%</span>
+    </div>
+    <div class="ed-stage" id="ed-stage"><div class="ed-paper" id="ed-paper"><canvas id="ed-canvas"></canvas><svg id="ed-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg></div>
+      <div class="ed-load" id="ed-load" role="status">Loading the drawing…</div></div>
+    <aside class="ed-side" aria-label="Mark-up details">
+      <div class="ed-scale" id="ed-scale"></div>
+      <div class="ed-cur" id="ed-cur"></div>
+      <h4 class="ed-h">Items</h4>
+      <div class="ed-items" id="ed-items"></div>
+      <p class="ed-hint" id="ed-hint"></p>
+    </aside>
+  </div>
+</div>
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden>
   <div class="vw-bar">
     <div class="vw-title"><b id="vw-t"></b><span id="vw-n"></span></div>
@@ -2162,6 +2246,7 @@ function makePicker(id, opts) {
   return {
     render, clear: () => { st.sel.clear(); st.files.clear(); q.value = ""; st.q = ""; render(); },
     empty: () => !st.files.size && !loose().length,
+    sheets: () => st.files.size ? [] : loose().filter((r) => r[3] !== "file"),
     describe: () => [
       ...[...st.files].map((f) => `the whole file "${f}" (${sheetsDoc.rows.filter((r) => r[5] === f).length} sheets)`),
       ...loose().map((r) => r[3] === "file" ? `the file "${r[1]}"` : `sheet ${r[0]} (${r[1] || "no number"} ${r[2]})`),
@@ -2189,6 +2274,7 @@ function renderMarkups() {
     head.append(cardToggle("mk:" + m.id, [el("h4", null, m.name || m.id)]));
     const mkView = { title: m.name || m.id, sheets: (m.sheets || []).filter((sh) => sh.image_asset).map((sh) => ({ asset: sh.image_asset, label: sh.drawing || "Sheet " + sh.sheet, filename: fileSafe(`${current}-${m.name || m.id}-${sh.drawing || "sheet-" + sh.sheet}.png`) })),
       pdf: m.pdf_asset ? { asset: m.pdf_asset, filename: fileSafe(`${current}-${m.name || m.id}-marked-up.pdf`) } : null };
+    if (m.editor) { const o = el("button", "btn btn-primary btn-sm", "Open in editor"); o.type = "button"; o.onclick = () => openEditor({ saved: m }); head.append(o); }
     addDocButtons(head, mkView);
     addDelete(head, { what: "mark-up " + (m.name || m.id), path: `markups/${current}/items/${m.id}`, assets: [m.pdf_asset, ...(m.sheets || []).map((x) => x.image_asset)] });
     const body = el("div", "tobody");
@@ -2196,9 +2282,10 @@ function renderMarkups() {
     if (m.notes) body.append(el("p", "lede", m.notes));
     if ((m.items || []).length) {
       const wrap = el("div", "tablewrap"), tb = el("table", "t");
-      tb.innerHTML = "<thead><tr><th>Item</th><th class='num'>Length (m)</th><th class='num'>Area (m²)</th></tr></thead>";
+      const hasC = m.items.some((it) => it.count != null);
+      tb.innerHTML = "<thead><tr><th>Item</th><th class='num'>Length (m)</th><th class='num'>Area (m²)</th>" + (hasC ? "<th class='num'>Count</th>" : "") + "</tr></thead>";
       const tbody = el("tbody");
-      for (const it of m.items) { const tr = el("tr"); [it.label, it.length_m != null ? fmt(it.length_m) : "", it.area_m2 != null ? fmt(it.area_m2, 0) : ""].forEach((v, k) => tr.append(el("td", k ? "num" : null, v))); tbody.append(tr); }
+      for (const it of m.items) { const tr = el("tr"); [it.label, it.length_m != null ? fmt(it.length_m) : "", it.area_m2 != null ? fmt(it.area_m2, 1) : "", ...(hasC ? [it.count != null ? String(it.count) : ""] : [])].forEach((v, k) => tr.append(el("td", k ? "num" : null, v))); tbody.append(tr); }
       tb.append(tbody); wrap.append(tb); body.append(wrap);
     }
     if ((m.sheets || []).length) {
@@ -2290,6 +2377,400 @@ function renderOverview() {
   $("ov-mk-big").innerHTML = ""; $("ov-mk-big").append(document.createTextNode(mk.length ? String(mk.length) : "–"), el("small", null, mk.length ? " mark-up(s)" : ""));
   setPill("ov-mk-pill", mk.length ? "ok" : "idle", mk.length ? "Ready" : "None yet");
 }
+/* ---------- mark-up editor: draw on a stored sheet, measure at its confirmed scale, save to the hub ---------- */
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+const ED_COLOURS = ["#D9480F", "#1C7ED6", "#2B8A3E", "#C2255C", "#7B3FBF", "#E67700", "#0B7285", "#212529"];
+const ED_TOOLS = { select: "Select and move", line: "Length (polyline)", area: "Area (polygon)", rect: "Rectangle", count: "Count", text: "Text note", calibrate: "Set the scale" };
+const ED_KEYS = { v: "select", l: "line", a: "area", r: "rect", c: "count", t: "text", k: "calibrate" };
+const ed = { open: false, shapes: [], undo: [], sel: null, tool: "select", draft: null, z: 1, docs: new Map() };
+let pdfjsReady = null;
+function loadPdfjs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return pdfjsReady ||= new Promise((res, rej) => {
+    const s = document.createElement("script"); s.src = PDFJS + "pdf.min.js";
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js"; res(window.pdfjsLib); };
+    s.onerror = () => { pdfjsReady = null; rej(new Error("The drawing viewer didn't load. Check your connection and try again.")); };
+    document.head.append(s);
+  });
+}
+const mmPerPt = () => ed.scale ? 25.4 / 72 * ed.scale : null;
+const polyLen = (p) => p.slice(1).reduce((t, q, i) => t + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
+const polyArea = (p) => Math.abs(p.reduce((t, q, i) => { const n = p[(i + 1) % p.length]; return t + q[0] * n[1] - n[0] * q[1]; }, 0)) / 2;
+const rectPts = (s) => { const [[x0, y0], [x1, y1]] = s.pts; return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; };
+function qty(s) {
+  const k = mmPerPt();
+  if (s.type === "count") return { count: s.pts.length };
+  if (!k) return {};
+  if (s.type === "line") return { length_m: polyLen(s.pts) * k / 1000 };
+  if (s.type === "area" || s.type === "rect") { const p = s.type === "rect" ? rectPts(s) : s.pts; return { area_m2: polyArea(p) * k * k / 1e6, length_m: polyLen([...p, p[0]]) * k / 1000 }; }
+  return {};
+}
+const qtyText = (q) => [q.length_m != null && `${fmt(q.length_m)} m`, q.area_m2 != null && `${fmt(q.area_m2, 1)} m²`, q.count != null && `${q.count} no.`].filter(Boolean).join(" · ");
+const svgEl = (tag, attrs) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+function edPush() { ed.undo.push(JSON.stringify(ed.shapes)); if (ed.undo.length > 60) ed.undo.shift(); ed.dirty = true; ed.closeArmed = false; edStatus(""); }
+function edStatus(t, kind) { const s = $("ed-st"); s.textContent = t; s.className = "ed-st" + (kind ? " " + kind : ""); }
+function edHint() {
+  const h = { select: "Click a mark-up to select it, then drag to move it or press Delete. Drag empty space to pan.",
+    line: "Click each point. Double-click or press Enter to finish. Hold Shift for straight lines. Backspace removes the last point.",
+    area: "Click each corner. Double-click or press Enter to close the area. Hold Shift for straight lines.",
+    rect: "Click one corner, then the opposite corner.",
+    count: "Click each item to count it. Press Enter or pick another tool to finish this count.",
+    text: "Click where the note goes, then type it in the panel on the right.",
+    calibrate: "Click two points a known distance apart, then type that distance." }[ed.tool];
+  $("ed-hint").textContent = h + " Zoom with Ctrl + scroll or the + and − buttons.";
+}
+function setTool(t) {
+  if (ed.draft && ed.draft.type === "count" && ed.draft.pts.length) finishDraft();
+  ed.draft = null; ed.tool = t;
+  document.querySelectorAll("#ed-tools [data-tool]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tool === t)));
+  $("ed-svg").style.cursor = t === "select" ? "default" : "crosshair";
+  edHint(); drawSvg();
+}
+
+async function openEditor(opts) {
+  // opts: { row } for a new mark-up on a sheet, or { saved } to reopen one
+  const saved = opts.saved, e = saved ? saved.editor : null;
+  const row = opts.row || sheetsDoc.rows.find((r) => r[0] === e.sheet) || [e.sheet, e.drawing, e.title, "scale", e.scale, e.file, e.page];
+  Object.assign(ed, { open: true, row, docId: saved ? saved.id : null, shapes: e ? JSON.parse(JSON.stringify(e.shapes || [])) : [], undo: [], sel: null, draft: null, dirty: false,
+    scale: e ? e.scale : (row[3] === "scale" && row[4] ? row[4] : null),
+    scaleBasis: e ? e.scale_basis : (row[3] === "scale" && row[4] ? `Confirmed scale 1:${row[4]}` + (row[7] === "viewport" ? " (checked for the main drawing area; check anything outside it)" : "") : ""),
+    oldImage: saved ? (saved.sheets || [])[0]?.image_asset : null, colour: ED_COLOURS[0] });
+  $("ed-name").value = saved ? saved.name || "" : "";
+  $("ed-t").textContent = `${row[1] || "Sheet " + row[0]} ${row[2] || ""}`.trim();
+  $("ed").hidden = false; document.body.style.overflow = "hidden";
+  edStatus(""); paintScale(); setTool("select"); paintSide();
+  $("ed-load").hidden = false; $("ed-load").textContent = "Loading the drawing…";
+  try {
+    const page = await loadSheetPage(row);
+    ed.W = page.view[2] - page.view[0]; ed.H = page.view[3] - page.view[1];
+    const R = Math.min(2.5, 5200 / Math.max(ed.W, ed.H));
+    const vp = page.getViewport({ scale: R });
+    const cv = $("ed-canvas"); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+    const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    $("ed-svg").setAttribute("viewBox", `0 0 ${ed.W} ${ed.H}`);
+    $("ed-load").hidden = true; fitView(); drawSvg();
+  } catch (err) {
+    $("ed-load").textContent = (err && err.message) || "The drawing couldn't be opened.";
+  }
+  $("ed-name").focus();
+}
+async function loadSheetPage(row) {
+  const files = (state.index && state.index.files) || [];
+  const f = files.find((x) => x.path === "drawings/" + row[5]) || files.find((x) => x.path.endsWith("/" + row[5]));
+  const pageNo = row[6] || row[0];
+  const ch = f && (f.chunks || []).find((c) => Array.isArray(c.pages) && c.pages.includes(pageNo));
+  if (!ch) throw new Error("This sheet's file isn't stored in a form the editor can open. Upload it again on the Drawings tab, or ask Claude for the mark-up instead.");
+  const lib = await loadPdfjs();
+  let doc = ed.docs.get(ch.asset_id);
+  if (!doc) {
+    $("ed-load").textContent = `Loading the drawing (${human(ch.size || 0)})…`;
+    const r = await fetch("/_blob/" + encodeURIComponent(ch.asset_id)); if (!r.ok) throw new Error("The stored drawing couldn't be fetched (" + r.status + ").");
+    doc = await lib.getDocument({ data: new Uint8Array(await r.arrayBuffer()), isEvalSupported: false }).promise;
+    if (ed.docs.size >= 2) { const k = ed.docs.keys().next().value; try { ed.docs.get(k).destroy(); } catch {} ed.docs.delete(k); }
+    ed.docs.set(ch.asset_id, doc);
+  }
+  return doc.getPage(ch.pages.indexOf(pageNo) + 1);
+}
+function paintScale() {
+  const b = $("ed-scale");
+  b.textContent = ""; b.className = "ed-scale " + (ed.scale ? "ok" : "warn");
+  b.append(el("b", null, ed.scale ? `Scale 1:${+ed.scale.toFixed(ed.scale < 10 ? 2 : 0)}` : "No confirmed scale"),
+    el("span", null, ed.scale ? ed.scaleBasis : "Lengths and areas need a scale. Use Set the scale (K): click two points a known distance apart."));
+}
+function closeEditor(force) {
+  if (ed.dirty && !force) { edStatus("Unsaved changes. Save, or press Close again to discard them.", "warn"); ed.closeArmed = true; return; }
+  ed.open = false; $("ed").hidden = true; document.body.style.overflow = "";
+}
+
+/* view: the paper is sized in CSS pixels = points × zoom; the stage scrolls */
+function setZoom(z, cx, cy) {
+  const st = $("ed-stage"), r = st.getBoundingClientRect();
+  cx ??= r.width / 2; cy ??= r.height / 2;
+  const px = (st.scrollLeft + cx) / ed.z, py = (st.scrollTop + cy) / ed.z;
+  ed.z = Math.max(0.05, Math.min(8, z));
+  const p = $("ed-paper"); p.style.width = ed.W * ed.z + "px"; p.style.height = ed.H * ed.z + "px";
+  st.scrollLeft = px * ed.z - cx; st.scrollTop = py * ed.z - cy;
+  $("ed-zoom").textContent = Math.round(ed.z * 100) + "%";
+  drawSvg();
+}
+function fitView() { const st = $("ed-stage"); setZoom(Math.min((st.clientWidth - 24) / ed.W, (st.clientHeight - 24) / ed.H)); st.scrollLeft = st.scrollTop = 0; }
+function ptFrom(ev) {
+  const svg = $("ed-svg"), m = svg.getScreenCTM(); if (!m) return [0, 0];
+  const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()); return [p.x, p.y];
+}
+function snap(p, prev, shift) {
+  if (!shift || !prev) return p;
+  const dx = p[0] - prev[0], dy = p[1] - prev[1], a = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4), L = Math.hypot(dx, dy);
+  return [prev[0] + L * Math.cos(a), prev[1] + L * Math.sin(a)];
+}
+
+/* drawing the overlay */
+function drawSvg() {
+  const svg = $("ed-svg"); if (!svg || !ed.W) return;
+  svg.textContent = "";
+  const sw = 2 / ed.z, fs = 12 / ed.z;
+  const label = (x, y, t, col) => {
+    const g = svgEl("text", { x, y, "font-size": fs, fill: col, "font-family": "Arial, sans-serif", "font-weight": 700, "paint-order": "stroke", stroke: "#fff", "stroke-width": 3 / ed.z });
+    g.textContent = t; svg.append(g);
+  };
+  for (const s of ed.shapes) {
+    const sel = ed.sel === s.id, col = s.colour || "#D9480F";
+    const common = { "data-id": s.id, stroke: col, "stroke-width": sel ? sw * 2 : sw * 1.4, fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round", class: "ed-shape" + (sel ? " sel" : "") };
+    const q = qtyText(qty(s));
+    if (s.type === "line") {
+      svg.append(svgEl("polyline", { ...common, points: s.pts.map((p) => p.join(",")).join(" ") }));
+      const m = s.pts[Math.floor((s.pts.length - 1) / 2)]; label(m[0] + 6 / ed.z, m[1] - 6 / ed.z, `${s.label || "Length"}${q ? " · " + q : ""}`, col);
+    } else if (s.type === "area" || s.type === "rect") {
+      const p = s.type === "rect" ? rectPts(s) : s.pts;
+      svg.append(svgEl("polygon", { ...common, fill: col, "fill-opacity": 0.18, points: p.map((x) => x.join(",")).join(" ") }));
+      const cx = p.reduce((t, x) => t + x[0], 0) / p.length, cy = p.reduce((t, x) => t + x[1], 0) / p.length;
+      label(cx, cy, `${s.label || "Area"}${q ? " · " + q : ""}`, col);
+    } else if (s.type === "count") {
+      s.pts.forEach((p, i) => {
+        svg.append(svgEl("circle", { ...common, cx: p[0], cy: p[1], r: 7 / ed.z, fill: col, "fill-opacity": 0.85 }));
+        const n = svgEl("text", { x: p[0], y: p[1] + 4 / ed.z, "font-size": 10 / ed.z, fill: "#fff", "text-anchor": "middle", "font-family": "Arial", "font-weight": 700, "pointer-events": "none" }); n.textContent = i + 1; svg.append(n);
+      });
+      const p = s.pts[s.pts.length - 1]; if (p) label(p[0] + 10 / ed.z, p[1] - 8 / ed.z, `${s.label || "Count"} · ${s.pts.length} no.`, col);
+    } else if (s.type === "text") {
+      const p = s.pts[0];
+      svg.append(svgEl("circle", { ...common, cx: p[0], cy: p[1], r: 4 / ed.z, fill: col }));
+      label(p[0] + 8 / ed.z, p[1] + 4 / ed.z, s.label || "Note", col);
+    } else if (s.type === "calib") {
+      svg.append(svgEl("polyline", { ...common, "stroke-dasharray": `${6 / ed.z} ${4 / ed.z}`, points: s.pts.map((p) => p.join(",")).join(" ") }));
+    }
+  }
+  const d = ed.draft;
+  if (d && d.pts.length) {
+    const pts = d.hover ? [...d.pts, d.hover] : d.pts, col = d.type === "calibrate" ? "#0047BB" : ed.colour;
+    if (d.type === "rect" && pts.length === 2) svg.append(svgEl("polygon", { stroke: col, "stroke-width": sw, fill: col, "fill-opacity": 0.12, "stroke-dasharray": `${5 / ed.z} ${4 / ed.z}`, points: rectPts({ pts }).map((x) => x.join(",")).join(" "), "pointer-events": "none" }));
+    else if (d.type !== "count") svg.append(svgEl(d.type === "area" ? "polygon" : "polyline", { stroke: col, "stroke-width": sw, fill: d.type === "area" ? col : "none", "fill-opacity": 0.12, "stroke-dasharray": `${5 / ed.z} ${4 / ed.z}`, points: pts.map((p) => p.join(",")).join(" "), "pointer-events": "none" }));
+    pts.forEach((p) => svg.append(svgEl("circle", { cx: p[0], cy: p[1], r: 3 / ed.z, fill: col, "pointer-events": "none" })));
+    if (d.type === "count") d.pts.forEach((p) => svg.append(svgEl("circle", { cx: p[0], cy: p[1], r: 7 / ed.z, fill: col, "fill-opacity": 0.85, "pointer-events": "none" })));
+    const k = mmPerPt();
+    if (k && d.hover && d.type !== "count") {
+      const live = d.type === "rect" ? qtyText(qty({ type: "rect", pts })) : d.type === "area" && pts.length > 2 ? qtyText(qty({ type: "area", pts })) : `${fmt(polyLen(pts) * k / 1000)} m`;
+      label(d.hover[0] + 10 / ed.z, d.hover[1] + 16 / ed.z, live, col);
+    }
+  }
+}
+
+/* side panel: the selected item's label and colour, the item list and totals */
+function paintSide() {
+  const s = ed.shapes.find((x) => x.id === ed.sel);
+  const cur = $("ed-cur"); cur.textContent = "";
+  if (s) {
+    const lab = el("label", "ed-lab", s.type === "text" ? "Note text" : "Label"); const inp = el("input"); inp.type = "text"; inp.maxLength = 80; inp.value = s.label || ""; inp.id = "ed-label";
+    inp.placeholder = s.type === "text" ? "Type the note" : "e.g. Site fencing, Compound, Bins";
+    lab.htmlFor = "ed-label";
+    inp.oninput = () => { if (!ed.labelEdit) { edPush(); ed.labelEdit = true; } s.label = inp.value; drawSvg(); paintList(); };
+    inp.onblur = () => { ed.labelEdit = false; };
+    cur.append(lab, inp, swatches(s.colour, (c) => { edPush(); s.colour = c; drawSvg(); paintList(); }));
+    const q = qtyText(qty(s)); if (q) cur.append(el("p", "ed-q", q));
+  } else {
+    cur.append(el("span", "ed-lab", "Colour for new mark-ups"), swatches(ed.colour, (c) => { ed.colour = c; }));
+  }
+  paintList();
+}
+function swatches(active, onPick) {
+  const w = el("div", "ed-sw"); w.setAttribute("role", "radiogroup"); w.setAttribute("aria-label", "Colour");
+  for (const c of ED_COLOURS) {
+    const b = el("button"); b.type = "button"; b.style.background = c; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(c === active)); b.setAttribute("aria-label", "Colour " + c);
+    b.onclick = () => { onPick(c); w.querySelectorAll("button").forEach((x) => x.setAttribute("aria-checked", String(x === b))); };
+    w.append(b);
+  }
+  return w;
+}
+function summary() {   // one row per label and kind, for the item list and the saved quantities
+  const rows = new Map();
+  for (const s of ed.shapes) {
+    if (s.type === "calib") continue;
+    const kind = s.type === "rect" ? "area" : s.type, key = kind + "|" + (s.label || "");
+    const r = rows.get(key) || { label: s.label || ({ line: "Length", area: "Area", count: "Count", text: "Note" })[kind], kind, colour: s.colour, n: 0, length_m: 0, area_m2: 0, count: 0 };
+    const q = qty(s); r.n++; r.length_m += q.length_m || 0; r.area_m2 += q.area_m2 || 0; r.count += q.count || 0;
+    rows.set(key, r);
+  }
+  return [...rows.values()];
+}
+function paintList() {
+  const box = $("ed-items"); box.textContent = "";
+  if (!ed.shapes.filter((s) => s.type !== "calib").length) { box.append(el("p", "muted", "Nothing drawn yet. Pick a tool on the left.")); return; }
+  for (const s of ed.shapes) {
+    if (s.type === "calib") continue;
+    const b = el("button", "ed-item" + (ed.sel === s.id ? " sel" : "")); b.type = "button";
+    const sw = el("span", "tsw"); sw.style.background = s.colour; b.append(sw, el("span", "ed-il", s.label || ED_TOOLS[s.type]), el("span", "ed-iq", qtyText(qty(s))));
+    b.onclick = () => { ed.sel = s.id; setTool("select"); paintSide(); };
+    box.append(b);
+  }
+  const sum = summary().filter((r) => r.kind !== "text");
+  if (sum.length) {
+    const t = el("table", "t ed-tot"); t.innerHTML = "<thead><tr><th>Totals</th><th class='num'>Quantity</th></tr></thead>";
+    const tb = el("tbody");
+    for (const r of sum) { const tr = el("tr"); tr.append(el("td", null, r.label), el("td", "num", r.kind === "count" ? `${r.count} no.` : r.kind === "area" ? (mmPerPt() ? `${fmt(r.area_m2, 1)} m²` : "needs scale") : (mmPerPt() ? `${fmt(r.length_m)} m` : "needs scale"))); tb.append(tr); }
+    t.append(tb); box.append(t);
+  }
+}
+
+/* pointer handling */
+function finishDraft() {
+  const d = ed.draft; if (!d) return;
+  const need = { line: 2, area: 3, rect: 2, count: 1 }[d.type] || 1;
+  if (d.pts.length >= need) {
+    edPush();
+    const s = { id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), type: d.type, pts: d.pts.map((p) => p.map((v) => Math.round(v * 100) / 100)), colour: ed.colour, label: "" };
+    ed.shapes.push(s); ed.sel = s.id;
+  }
+  ed.draft = null; drawSvg(); paintSide();
+  if (ed.sel && d.pts.length >= need) setTimeout(() => $("ed-label") && $("ed-label").focus(), 0);
+}
+function onDown(ev) {
+  if (ev.button === 1 || ev.button === 2 || (ev.button === 0 && ed.space)) return startPan(ev);
+  if (ev.button !== 0) return;
+  const p = ptFrom(ev), t = ed.tool;
+  if (t === "select") {
+    const id = ev.target.closest && ev.target.closest("[data-id]") && ev.target.closest("[data-id]").dataset.id;
+    ed.sel = id || null; paintSide(); drawSvg();
+    if (id) { const s = ed.shapes.find((x) => x.id === id); ed.drag = { s, from: p, orig: JSON.stringify(s.pts), moved: false }; }
+    else startPan(ev);
+    return;
+  }
+  if (t === "text") { ed.draft = { type: "text", pts: [p] }; finishDraft(); return; }
+  if (ed.draft && ed.draft.type === "calibrate" && ed.draft.pts.length >= 2) return;   // waiting for the distance
+  if (!ed.draft) ed.draft = { type: t, pts: [] };
+  const d = ed.draft, q = snap(p, d.pts[d.pts.length - 1], ev.shiftKey);
+  if (t === "count") { d.pts.push(p); drawSvg(); return; }
+  d.pts.push(q);
+  if (t === "rect" && d.pts.length === 2) return finishDraft();
+  if (t === "calibrate" && d.pts.length === 2) { askCalibration(d.pts); return; }
+  drawSvg();
+}
+function onMove(ev) {
+  if (ed.pan) { const st = $("ed-stage"); st.scrollLeft = ed.pan.sl - (ev.clientX - ed.pan.x); st.scrollTop = ed.pan.st - (ev.clientY - ed.pan.y); return; }
+  if (ed.drag) {
+    const p = ptFrom(ev), dx = p[0] - ed.drag.from[0], dy = p[1] - ed.drag.from[1];
+    if (!ed.drag.moved && Math.hypot(dx, dy) * ed.z < 3) return;
+    if (!ed.drag.moved) { edPush(); ed.drag.moved = true; }
+    ed.drag.s.pts = JSON.parse(ed.drag.orig).map(([x, y]) => [x + dx, y + dy]); drawSvg(); return;
+  }
+  if (ed.draft && ed.draft.pts.length) { ed.draft.hover = snap(ptFrom(ev), ed.draft.pts[ed.draft.pts.length - 1], ev.shiftKey); drawSvg(); }
+}
+function onUp() { if (ed.drag && ed.drag.moved) paintSide(); ed.drag = null; ed.pan = null; }
+function startPan(ev) { const st = $("ed-stage"); ed.pan = { x: ev.clientX, y: ev.clientY, sl: st.scrollLeft, st: st.scrollTop }; ev.preventDefault(); }
+function askCalibration(pts) {
+  const cur = $("ed-cur"); cur.textContent = "";
+  const lab = el("label", "ed-lab", "Real distance between the two points (mm)"); lab.htmlFor = "ed-cal";
+  const inp = el("input"); inp.type = "number"; inp.min = "1"; inp.step = "1"; inp.id = "ed-cal"; inp.placeholder = "e.g. 8000 between grid lines";
+  const ok = el("button", "btn btn-primary btn-sm", "Set scale"); ok.type = "button";
+  const no = el("button", "btn btn-line btn-sm", "Cancel"); no.type = "button";
+  const go = () => {
+    const mm = parseFloat(inp.value), L = polyLen(pts);
+    if (!(mm > 0) || !(L > 0)) { inp.focus(); return; }
+    edPush(); ed.scale = mm / (L * 25.4 / 72);
+    ed.scaleBasis = `Set on screen: ${fmt(mm, 0)} mm between two points (check against a printed dimension)`;
+    ed.shapes = ed.shapes.filter((s) => s.type !== "calib"); ed.shapes.push({ id: "calib", type: "calib", pts, colour: "#0047BB" });
+    ed.draft = null; paintScale(); setTool("select"); paintSide();
+  };
+  ok.onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
+  no.onclick = () => { ed.draft = null; drawSvg(); paintSide(); };
+  cur.append(lab, inp, el("div", "row", null)); cur.lastChild.append(ok, no);
+  setTimeout(() => inp.focus(), 0);
+}
+
+/* saving: the shapes and quantities go to markups/<job>/items/<id>; a picture of the sheet goes to the file store */
+async function snapshot() {
+  const cv = $("ed-canvas"), W = 1600, H = Math.round(W * ed.H / ed.W);
+  const out = document.createElement("canvas"); out.width = W; out.height = H;
+  const ctx = out.getContext("2d"); ctx.drawImage(cv, 0, 0, W, H);
+  const keepZ = ed.z, keepSel = ed.sel; ed.z = W / ed.W; ed.sel = null; drawSvg();
+  const xml = new XMLSerializer().serializeToString($("ed-svg")).replace("<svg", `<svg width="${W}" height="${H}"`);
+  ed.z = keepZ; ed.sel = keepSel; drawSvg();
+  const img = new Image(); const url = URL.createObjectURL(new Blob([xml], { type: "image/svg+xml" }));
+  await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+  ctx.drawImage(img, 0, 0, W, H); URL.revokeObjectURL(url);
+  return await new Promise((res) => out.toBlob(res, "image/png"));
+}
+async function saveEditor() {
+  const name = $("ed-name").value.trim();
+  if (!name) { edStatus("Give the mark-up a name first.", "err"); $("ed-name").focus(); return; }
+  if (!db || !current) { edStatus("Saving isn't available in this view.", "err"); return; }
+  if (!ed.shapes.some((s) => s.type !== "calib")) { edStatus("Draw something first.", "err"); return; }
+  const btn = $("ed-save"); btn.disabled = true; edStatus("Saving…");
+  try {
+    const id = ed.docId || (name.replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "markup") + "-" + Date.now().toString(36);
+    let image = ed.oldImage || null, imageNote = "";
+    if (state.assets) {
+      try { const blob = await snapshot(); const up = await state.assets.upload(blob); image = up.id;
+        if (ed.oldImage && ed.oldImage !== image) state.assets.delete(ed.oldImage).catch(() => {}); ed.oldImage = image; }
+      catch { imageNote = " The picture of the sheet couldn't be saved; the mark-up itself is saved."; }
+    }
+    const r = ed.row, sum = summary().filter((x) => x.kind !== "text");
+    const doc = {
+      name, updatedAt: new Date().toISOString(),
+      notes: `Drawn in the hub mark-up editor on ${r[1] || "sheet " + r[0]}. ${ed.scale ? ed.scaleBasis + "." : "No scale set, so no lengths or areas."} A planning sketch for discussion, not a set-out drawing.`,
+      items: sum.map((x) => ({ label: x.label, ...(x.kind === "line" && ed.scale ? { length_m: +x.length_m.toFixed(2) } : {}), ...(x.kind === "area" && ed.scale ? { area_m2: +x.area_m2.toFixed(1), length_m: +x.length_m.toFixed(2) } : {}), ...(x.kind === "count" ? { count: x.count } : {}) })),
+      sheets: [{ sheet: r[0], drawing: r[1] || "", ...(image ? { image_asset: image } : {}) }],
+      editor: { sheet: r[0], drawing: r[1] || "", title: r[2] || "", file: r[5] || "", page: r[6] || r[0], scale: ed.scale || null, scale_basis: ed.scaleBasis || "", page_w: ed.W, page_h: ed.H, shapes: ed.shapes },
+    };
+    await db.doc(`markups/${current}/items/${id}`).set(doc);
+    ed.docId = id; ed.dirty = false; ed.closeArmed = false;
+    edStatus("Saved." + imageNote, imageNote ? "warn" : "ok");
+  } catch (e) {
+    edStatus(e && (e.code === "not_granted" || e.code === "permission_denied") ? "You don't have permission to save mark-ups on this page." : "Couldn't save: " + ((e && e.message) || "unknown error"), "err");
+  } finally { btn.disabled = false; }
+}
+
+/* wiring */
+(function wireEditor() {
+  const svg = $("ed-svg");
+  svg.addEventListener("pointerdown", (e) => { svg.setPointerCapture(e.pointerId); onDown(e); });
+  svg.addEventListener("pointermove", onMove);
+  svg.addEventListener("pointerup", onUp);
+  svg.addEventListener("dblclick", (e) => { if (ed.draft && (ed.draft.type === "line" || ed.draft.type === "area")) { ed.draft.pts.pop(); finishDraft(); e.preventDefault(); } });
+  svg.addEventListener("contextmenu", (e) => e.preventDefault());
+  $("ed-stage").addEventListener("wheel", (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault(); const r = $("ed-stage").getBoundingClientRect();
+    setZoom(ed.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  document.querySelectorAll("#ed-tools [data-tool]").forEach((b) => b.addEventListener("click", () => setTool(b.dataset.tool)));
+  $("ed-undo").onclick = () => { if (!ed.undo.length) return; ed.shapes = JSON.parse(ed.undo.pop()); ed.sel = null; ed.dirty = true; drawSvg(); paintSide(); };
+  $("ed-del").onclick = () => { if (!ed.sel) return; edPush(); ed.shapes = ed.shapes.filter((s) => s.id !== ed.sel); ed.sel = null; drawSvg(); paintSide(); };
+  $("ed-zin").onclick = () => setZoom(ed.z * 1.25);
+  $("ed-zout").onclick = () => setZoom(ed.z / 1.25);
+  $("ed-fit").onclick = fitView;
+  $("ed-save").onclick = saveEditor;
+  $("ed-close").onclick = () => closeEditor(ed.closeArmed);
+  $("ed-name").addEventListener("input", () => { ed.dirty = true; ed.closeArmed = false; });
+  document.addEventListener("keydown", (e) => {
+    if (!ed.open) return;
+    if (e.key === " " && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { ed.space = true; e.preventDefault(); return; }
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { if (e.key === "Escape") document.activeElement.blur(); return; }
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); $("ed-undo").click(); return; }
+    if ((e.ctrlKey || e.metaKey) && k === "s") { e.preventDefault(); saveEditor(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (ED_KEYS[k]) { setTool(ED_KEYS[k]); return; }
+    if (e.key === "Escape") { if (ed.draft) { ed.draft = null; drawSvg(); } else if (ed.sel) { ed.sel = null; drawSvg(); paintSide(); } else closeEditor(ed.closeArmed); return; }
+    if (e.key === "Enter" && ed.draft) { finishDraft(); return; }
+    if (e.key === "Backspace" && ed.draft) { ed.draft.pts.pop(); drawSvg(); e.preventDefault(); return; }
+    if ((e.key === "Delete" || e.key === "Backspace") && ed.sel) { e.preventDefault(); $("ed-del").click(); return; }
+    if (e.key === "+" || e.key === "=") setZoom(ed.z * 1.25);
+    else if (e.key === "-") setZoom(ed.z / 1.25);
+    else if (e.key === "0") fitView();
+  });
+  document.addEventListener("keyup", (e) => { if (e.key === " ") ed.space = false; });
+  window.addEventListener("resize", () => { if (ed.open && ed.W) drawSvg(); });
+})();
+$("mk-edit").addEventListener("click", () => {
+  const st = $("mk-edit-status");
+  if (!current) { st.textContent = "Choose or save a project first."; st.className = "dz-status err"; return; }
+  const rows = pickers[1].sheets();
+  if (rows.length !== 1) { st.textContent = rows.length ? "Pick just one sheet to open in the editor." : "Pick the sheet to mark up in the list above (one sheet, not a whole file)."; st.className = "dz-status err"; return; }
+  st.textContent = ""; st.className = "dz-status";
+  openEditor({ row: rows[0] });
+});
+
 window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 
 renderAll(); paintControls();

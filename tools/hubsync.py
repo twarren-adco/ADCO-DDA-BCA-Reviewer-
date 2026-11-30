@@ -91,11 +91,19 @@ def cmd_sheets(a):
     for r in sorted(idx, key=lambda r: r["sheet"]):
         c = cal.get(r["sheet"], {}); v = c.get("verdict") or ""
         src = re.sub(r" \[p[\d,-]+\](\.pdf)$", r"\1", pathlib.Path(r["file"]).name)   # chunk -> the file as uploaded
-        rows.append([r["sheet"], r.get("drawing") or "", (r.get("title") or "")[:70], kind(v),
-                     int(c["calibrated_scale"]) if c.get("calibrated_scale") else None, src])
+        m = re.search(r" \[p([\d,-]+)\]\.pdf$", r["file"])
+        pages = []
+        for part in (m.group(1).split(",") if m else []):
+            x, _, y = part.partition("-"); pages += list(range(int(x), int(y or x) + 1))
+        orig = pages[r["page_in_file"] - 1] if pages and r.get("page_in_file", 0) <= len(pages) else r.get("page_in_file")
+        sc = int(c["calibrated_scale"]) if c.get("calibrated_scale") else None
+        if not sc and (c.get("verdict") or "").startswith("CALIBRATED BY VIEWPORT") and len(c.get("viewports") or []) == 1:
+            sc = c["viewports"][0]["scale"]       # one checked viewport: the editor says so
+        rows.append([r["sheet"], r.get("drawing") or "", (r.get("title") or "")[:70], kind(v), sc, src, orig,
+                     "viewport" if "VIEWPORT" in v else ""])
     out = ROOT / ".tmp" / "hubsync" / a.job; out.mkdir(parents=True, exist_ok=True)
     p = out / "sheets.json"
-    p.write_text(json.dumps({"cols": ["sheet", "drawing", "title", "kind", "scale", "file"], "rows": rows,
+    p.write_text(json.dumps({"cols": ["sheet", "drawing", "title", "kind", "scale", "file", "page", "scale_note"], "rows": rows,
                              "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}, separators=(",", ":")))
     print(f"{len(rows)} sheets, {p.stat().st_size // 1024} KB -> {p}")
     print(json.dumps({"op": "set", "collection": f"jobs/{a.job}/files", "doc_id": "_sheets", "file_path": str(p)}))

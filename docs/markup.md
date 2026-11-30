@@ -6,8 +6,25 @@ lengths and areas from the sheet's confirmed scale. It is separate from
 **Measure** (take-offs, `docs/takeoff.md`), which finds and counts what the
 drawings already show.
 
-Status: request-driven prototype. The user describes the mark-up; a Claude
-session draws it. Drawing directly on the page is the next step.
+Two ways in:
+
+- **The editor (on the hub).** The user picks one sheet and draws on it: lengths
+  (polylines), areas (polygons and rectangles), counts and notes, each with a
+  label and colour. Quantities use the sheet's confirmed scale from the sheet list
+  (`hubsync.py sheets` publishes it, with each sheet's original page); with no
+  confirmed scale the user sets one on screen from a known distance, and the basis
+  is saved. Saving writes `markups/<job>/items/<id>` with `items` (totals per
+  label), `sheets` (with a PNG of the marked-up sheet in the file store) and
+  `editor` (`sheet`, `file`, `page`, `scale`, `scale_basis`, `page_w`, `page_h` and
+  `shapes`: `{type: line|area|rect|count|text|calib, pts: [[x, y] ...] in PDF points
+  from the top-left of the original page, label, colour}`). The editor reads the
+  stored PDF chunk in the browser (pdf.js), so nothing needs a Claude session.
+- **A request to Claude**, described below, for mark-ups worked out from the
+  drawing (e.g. "fence the Stage 1 boundary with gates at Lorien Way").
+
+To turn an editor mark-up into a marked-up PDF, read the `editor` block and draw
+the shapes on a copy of the page with PyMuPDF (same coordinates), then publish as
+in step 5.
 
 ## When a request comes in
 
