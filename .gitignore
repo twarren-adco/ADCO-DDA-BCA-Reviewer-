@@ -17,3 +17,8 @@ projects/*/output/takeoffs/*/*.pdf
 projects/*/output/takeoffs/*/hub.json
 projects/*/output/markups/*/sheets/
 projects/*/output/markups/*/*.pdf
+
+# Licensed standards are never committed
+standards/*.pdf
+standards/*.PDF
+standards/.index*
