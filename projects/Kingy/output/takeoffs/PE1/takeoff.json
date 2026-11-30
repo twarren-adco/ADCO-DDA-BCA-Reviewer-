@@ -1,0 +1,468 @@
+{
+ "key": "PE1",
+ "name": "Precast edge extrusions",
+ "legend": "PRECAST",
+ "colour": "#7B3FBF",
+ "sheets": [
+  {
+   "sheet": 81,
+   "drawing": "PLA-AR-A-1301",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 01",
+   "building": "Building A",
+   "level": "Level 1",
+   "scale": 100,
+   "walls": 50,
+   "length_m": 51.3,
+   "untagged": 50,
+   "types": {
+    "Untagged": 50
+   },
+   "scale_basis": "one checked viewport at 1:100 (8/8 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/81.png",
+   "image_asset": "26d2035ef1080abac0d50f8dadcdf711"
+  },
+  {
+   "sheet": 138,
+   "drawing": "PLA-AR-B-1300",
+   "title": "CONCRETE PROFILE PLANS - GROUND",
+   "building": "Building B",
+   "level": "Ground",
+   "scale": 100,
+   "walls": 4,
+   "length_m": 9.7,
+   "untagged": 4,
+   "types": {
+    "Untagged": 4
+   },
+   "scale_basis": "inside the checked viewport only, 1:100 (8/9 dimensions agree)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/138.png",
+   "image_asset": "0a167076f973c0b074cd8cfe56baeb3b"
+  },
+  {
+   "sheet": 140,
+   "drawing": "PLA-AR-B-1301",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 01",
+   "building": "Building B",
+   "level": "Level 1",
+   "scale": 100,
+   "walls": 24,
+   "length_m": 102.2,
+   "untagged": 24,
+   "types": {
+    "Untagged": 24
+   },
+   "scale_basis": null,
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/140.png",
+   "image_asset": "42203dbada12e720d5882c548040d6ea"
+  },
+  {
+   "sheet": 141,
+   "drawing": "PLA-AR-B-1302",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 02",
+   "building": "Building B",
+   "level": "Level 2",
+   "scale": 100,
+   "walls": 32,
+   "length_m": 130.1,
+   "untagged": 32,
+   "types": {
+    "Untagged": 32
+   },
+   "scale_basis": null,
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/141.png",
+   "image_asset": "999e2234a6b04dc5299b10f0a340e2ae"
+  },
+  {
+   "sheet": 142,
+   "drawing": "PLA-AR-B-1303",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 03",
+   "building": "Building B",
+   "level": "Level 3",
+   "scale": 100,
+   "walls": 25,
+   "length_m": 132.9,
+   "untagged": 23,
+   "types": {
+    "Untagged": 23,
+    "PU3.B": 2
+   },
+   "scale_basis": "one checked viewport at 1:100 (8/8 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/142.png",
+   "image_asset": "73ba0f324a8865dce371af066520fb4a"
+  },
+  {
+   "sheet": 223,
+   "drawing": "PLA-AR-C-1301",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 01",
+   "building": "Building C",
+   "level": "Level 1",
+   "scale": 100,
+   "walls": 34,
+   "length_m": 139.0,
+   "untagged": 2,
+   "types": {
+    "PU4.A": 18,
+    "PU5.A": 14,
+    "Untagged": 2
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/223.png",
+   "image_asset": "f81192b2d36b435c6891b0baa7088ddd"
+  },
+  {
+   "sheet": 224,
+   "drawing": "PLA-AR-C-1303",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 03",
+   "building": "Building C",
+   "level": "Level 3",
+   "scale": 100,
+   "walls": 38,
+   "length_m": 121.6,
+   "untagged": 38,
+   "types": {
+    "Untagged": 38
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/224.png",
+   "image_asset": "545ccf3e38f799d04276f820b419e2e7"
+  },
+  {
+   "sheet": 225,
+   "drawing": "PLA-AR-C-1304",
+   "title": "CONCRETE PROFILE PLANS - ROOF",
+   "building": "Building C",
+   "level": "Roof",
+   "scale": 100,
+   "walls": 34,
+   "length_m": 112.3,
+   "untagged": 8,
+   "types": {
+    "PU5.A": 26,
+    "Untagged": 8
+   },
+   "scale_basis": null,
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/225.png",
+   "image_asset": "92d95ed230864e3513049ccb280dda95"
+  },
+  {
+   "sheet": 364,
+   "drawing": "PLA-AR-RAC-1352",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 01 - ZONE A",
+   "building": "RAC",
+   "level": "Level 1 Zone A",
+   "scale": 100,
+   "walls": 23,
+   "length_m": 148.2,
+   "untagged": 23,
+   "types": {
+    "Untagged": 23
+   },
+   "scale_basis": null,
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/364.png",
+   "image_asset": "af9478bfde8b784d00c13b13521c1e0c"
+  },
+  {
+   "sheet": 365,
+   "drawing": "PLA-AR-RAC-1353",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 01 - ZONE B",
+   "building": "RAC",
+   "level": "Level 1 Zone B",
+   "scale": 100,
+   "walls": 9,
+   "length_m": 69.2,
+   "untagged": 9,
+   "types": {
+    "Untagged": 9
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/365.png",
+   "image_asset": "51986d514d53a5d0d142448b3c7096fe"
+  },
+  {
+   "sheet": 366,
+   "drawing": "PLA-AR-RAC-1354",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 02 - ZONE A",
+   "building": "RAC",
+   "level": "Level 2 Zone A",
+   "scale": 100,
+   "walls": 21,
+   "length_m": 134.8,
+   "untagged": 21,
+   "types": {
+    "Untagged": 21
+   },
+   "scale_basis": "inside the checked viewport only, 1:100 (23/25 dimensions agree)",
+   "outside_viewport": 4,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/366.png",
+   "image_asset": "2644ecd5afdce4d986f419a057f9680e"
+  },
+  {
+   "sheet": 367,
+   "drawing": "PLA-AR-RAC-1355",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 02 - ZONE B",
+   "building": "RAC",
+   "level": "Level 2 Zone B",
+   "scale": 100,
+   "walls": 18,
+   "length_m": 111.2,
+   "untagged": 18,
+   "types": {
+    "Untagged": 18
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/367.png",
+   "image_asset": "9cf7ae13ff5e5327e008261afac3a6bb"
+  },
+  {
+   "sheet": 368,
+   "drawing": "PLA-AR-RAC-1356",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 03 - ZONE A",
+   "building": "RAC",
+   "level": "Level 3 Zone A",
+   "scale": 100,
+   "walls": 21,
+   "length_m": 134.9,
+   "untagged": 21,
+   "types": {
+    "Untagged": 21
+   },
+   "scale_basis": "inside the checked viewport only, 1:100 (23/25 dimensions agree)",
+   "outside_viewport": 4,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/368.png",
+   "image_asset": "974afecab4e07db0f0feeae90bc52478"
+  },
+  {
+   "sheet": 369,
+   "drawing": "PLA-AR-RAC-1357",
+   "title": "CONCRETE PROFILE PLANS - LEVEL 03 - ZONE B",
+   "building": "RAC",
+   "level": "Level 3 Zone B",
+   "scale": 100,
+   "walls": 18,
+   "length_m": 111.2,
+   "untagged": 18,
+   "types": {
+    "Untagged": 18
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/369.png",
+   "image_asset": "cfcd60833ed42a3da53e309adbd73d4d"
+  },
+  {
+   "sheet": 370,
+   "drawing": "PLA-AR-RAC-1358",
+   "title": "CONCRETE PROFILE PLANS - ROOF - ZONE A",
+   "building": "RAC",
+   "level": "Roof Zone A",
+   "scale": 100,
+   "walls": 22,
+   "length_m": 136.8,
+   "untagged": 22,
+   "types": {
+    "Untagged": 22
+   },
+   "scale_basis": "inside the checked viewport only, 1:100 (22/29 dimensions agree)",
+   "outside_viewport": 5,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/370.png",
+   "image_asset": "7aa86d0d735ccfd46d123fa7f55ac41d"
+  },
+  {
+   "sheet": 371,
+   "drawing": "PLA-AR-RAC-1359",
+   "title": "CONCRETE PROFILE PLANS - ROOF - ZONE B",
+   "building": "RAC",
+   "level": "Roof Zone B",
+   "scale": 100,
+   "walls": 18,
+   "length_m": 112.4,
+   "untagged": 18,
+   "types": {
+    "Untagged": 18
+   },
+   "scale_basis": "one checked viewport at 1:100 (12/12 dimensions agree, same as the title block)",
+   "outside_viewport": 0,
+   "png": "projects/Kingy/output/takeoffs/PE1/sheets/371.png",
+   "image_asset": "1cdcfa866b8e18dfd9a7eb23b2364615"
+  }
+ ],
+ "skipped": [
+  {
+   "sheet": 27,
+   "drawing": "PLA-AR-OA-1300B",
+   "why": "no legend swatch for 'PRECAST'"
+  },
+  {
+   "sheet": 80,
+   "drawing": "PLA-AR-A-1300",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 139,
+   "drawing": "PLA-AR-B-1300B",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 222,
+   "drawing": "PLA-AR-C-1300B",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 360,
+   "drawing": "PLA-AR-RAC-1350",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 361,
+   "drawing": "",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 362,
+   "drawing": "",
+   "why": "no precast shown"
+  },
+  {
+   "sheet": 363,
+   "drawing": "PLA-AR-RAC-1351",
+   "why": "no precast shown"
+  }
+ ],
+ "groups": [
+  {
+   "group": "Building A \u00b7 Level 1",
+   "type": "Untagged",
+   "length_m": 51.3,
+   "count": 50
+  },
+  {
+   "group": "Building B \u00b7 Ground",
+   "type": "Untagged",
+   "length_m": 9.7,
+   "count": 4
+  },
+  {
+   "group": "Building B \u00b7 Level 1",
+   "type": "Untagged",
+   "length_m": 102.2,
+   "count": 24
+  },
+  {
+   "group": "Building B \u00b7 Level 2",
+   "type": "Untagged",
+   "length_m": 130.1,
+   "count": 32
+  },
+  {
+   "group": "Building B \u00b7 Level 3",
+   "type": "PU3.B",
+   "length_m": 20.0,
+   "count": 2
+  },
+  {
+   "group": "Building B \u00b7 Level 3",
+   "type": "Untagged",
+   "length_m": 112.9,
+   "count": 23
+  },
+  {
+   "group": "Building C \u00b7 Level 1",
+   "type": "PU4.A",
+   "length_m": 90.3,
+   "count": 18
+  },
+  {
+   "group": "Building C \u00b7 Level 1",
+   "type": "PU5.A",
+   "length_m": 42.6,
+   "count": 14
+  },
+  {
+   "group": "Building C \u00b7 Level 1",
+   "type": "Untagged",
+   "length_m": 6.1,
+   "count": 2
+  },
+  {
+   "group": "Building C \u00b7 Level 3",
+   "type": "Untagged",
+   "length_m": 121.6,
+   "count": 38
+  },
+  {
+   "group": "Building C \u00b7 Roof",
+   "type": "PU5.A",
+   "length_m": 103.5,
+   "count": 26
+  },
+  {
+   "group": "Building C \u00b7 Roof",
+   "type": "Untagged",
+   "length_m": 8.8,
+   "count": 8
+  },
+  {
+   "group": "RAC \u00b7 Level 1 Zone A",
+   "type": "Untagged",
+   "length_m": 148.2,
+   "count": 23
+  },
+  {
+   "group": "RAC \u00b7 Level 1 Zone B",
+   "type": "Untagged",
+   "length_m": 69.2,
+   "count": 9
+  },
+  {
+   "group": "RAC \u00b7 Level 2 Zone A",
+   "type": "Untagged",
+   "length_m": 134.8,
+   "count": 21
+  },
+  {
+   "group": "RAC \u00b7 Level 2 Zone B",
+   "type": "Untagged",
+   "length_m": 111.2,
+   "count": 18
+  },
+  {
+   "group": "RAC \u00b7 Level 3 Zone A",
+   "type": "Untagged",
+   "length_m": 134.9,
+   "count": 21
+  },
+  {
+   "group": "RAC \u00b7 Level 3 Zone B",
+   "type": "Untagged",
+   "length_m": 111.2,
+   "count": 18
+  },
+  {
+   "group": "RAC \u00b7 Roof Zone A",
+   "type": "Untagged",
+   "length_m": 136.8,
+   "count": 22
+  },
+  {
+   "group": "RAC \u00b7 Roof Zone B",
+   "type": "Untagged",
+   "length_m": 112.4,
+   "count": 18
+  }
+ ],
+ "total_length_m": 1757.7,
+ "notes": "Precast edge extrusions (legend 'PC-# PRECAST PROFILE', schedule PLA-AR-OA-0008/0009, types PU1.A to PU10.A) measured along each slab edge on the concrete profile plans, one sheet per level and zone, at 1:100. Overall sheets left out so nothing is counted twice. Only the main 320 mm precast band is counted; the thin 50 mm strip drawn along the same edge is not. Building C and RAC zone sheets whose other ratios are fall gradients (1:50, 1:75, 1:80) were measured at the 1:100 that all their dimensions confirm. RAC Zone A Levels 2, 3 and Roof: measured inside the checked area only; about 21.4 m per sheet (64 m in all, indicative) lies just outside it and is NOT counted. Cross-check: RAC Level 1 zones A+B 217.4 m vs 219.1 m on the 1:200 overall plan. No concrete profile sheet in the pack for Building A Roof, Building B Roof or Building C Level 2: those levels are not measured. Most edges carry no type tag on plan (tags only on Building B L3 and Building C), so lengths are by building and level, not by PU type. Lengths only; no rates. Estimates to check before use.",
+ "pdf": "projects/Kingy/output/takeoffs/PE1/Kingy-PE1-marked-up.pdf",
+ "pdf_asset": "f760e664c9e5030c66552009ae948762"
+}

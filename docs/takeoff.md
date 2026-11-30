@@ -48,6 +48,18 @@ Scope: <sheets>". Then:
    ArtifactData (`collection: takeoffs/<job>/items`, `doc_id: <key>`).
 8. **Commit** `output/takeoffs/<key>/takeoff.json` (not the PNGs or PDF).
 
+## Other elements (example: precast edge extrusions, PE1)
+
+`takeoff.py run` takes options for elements other than blockwork:
+`--sheets "CONCRETE PROFILE PLAN"` (a title pattern; overall sheets are left out),
+`--min-t/--max-t` (the width range kept, mm), `--tag 'PU\d+\.[A-Z]'` (the type tags,
+matched to the nearest edge), `--unit lengths` and `--notes`. `--accept-viewport`
+uses a sheet calibrated by one viewport when every dimension agrees and the scale
+matches the title block (other ratios on the sheet were fall gradients); otherwise
+only the checked viewport is measured and what lies outside is reported, not counted.
+Kingy PE1: `--legend PRECAST --min-t 150 --max-t 700` keeps the 320 mm precast band
+and drops the 50 mm strip drawn along the same edge.
+
 ## How the measuring works
 
 Each piece of the element is a closed filled shape. From its area A and
