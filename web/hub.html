@@ -400,6 +400,17 @@ body { background: var(--ground) }
 .rep-c input { width: 17px; height: 17px; accent-color: var(--adco); margin: 0 }
 .rep-none { color: var(--ink-2) }
 .hint.warn { color: var(--warn); font-weight: 700 }
+
+.facts-dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 18px }
+.facts-dl .ovf { min-width: 0 }
+.facts-dl dt { font: 700 11.5px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 3px }
+.facts-dl dd { margin: 0; font: 400 14px/1.4 var(--sans); color: var(--ink); overflow-wrap: anywhere }
+.facts-dl .ovf.none dd { color: var(--ink-2); font-style: italic }
+#ov-fa-long { display: grid; gap: 6px }
+.fact-long { border-top: 1px solid var(--line); padding-top: 8px }
+.fact-long summary { cursor: pointer; font: 700 13.5px var(--sans); color: var(--ink) }
+.fact-long p { margin: 6px 0 0; font: 400 14px/1.55 var(--sans); color: var(--ink); white-space: pre-wrap; max-width: 90ch }
+@media (max-width: 900px) { .facts-dl { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 </style>
 
 <div class="app">
@@ -452,6 +463,10 @@ body { background: var(--ground) }
           <div class="big teal" id="ov-mk-big">–</div><p class="muted" id="ov-mk-text">Site compounds, fencing and other mark-ups on the drawings.</p>
           <button class="linkbtn" id="goto-mk" type="button">Open mark-ups</button></section>
       </div>
+      <section class="card wide" id="ov-facts"><div class="card-top"><h2>Project facts</h2><span class="pill idle" id="ov-fa-pill">Not saved</span></div>
+        <dl class="facts-dl" id="ov-fa-list"></dl>
+        <div id="ov-fa-long"></div>
+        <button class="linkbtn" id="goto-facts" type="button">Edit project facts</button></section>
       <section class="card wide"><h2>Progress</h2><ol class="pipe" id="pipe" aria-label="Review progress"></ol></section>
     </div>
 
@@ -1242,7 +1257,7 @@ function open(id) {
   $("save-status").textContent = projects[id]?.updatedAt ? "Saved " + new Date(projects[id].updatedAt).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" }) : "Not saved yet";
   renderAll();
 }
-function renderAll() { renderReady(); renderPipe(); renderList(); renderPrompt(); }
+function renderAll() { renderReady(); renderPipe(); renderList(); renderPrompt(); if (typeof renderFactsCard === "function") try { renderFactsCard(); } catch {} }
 
 form.addEventListener("input", () => { dirty = true; $("save-status").textContent = "Unsaved changes"; renderReady(); renderPipe(); });
 $("new-btn").addEventListener("click", () => { current = null; fillForm({}); dirty = false; $("save-status").textContent = "Not saved yet"; projectChanged(); renderAll(); showTab("facts", true); $("jobCode").focus(); });
@@ -1988,9 +2003,38 @@ document.addEventListener("click", (e) => { if (!$("proj-pop").hidden && !$("pro
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("proj-pop").hidden) { closeProj(); $("proj-btn").focus(); } });
 $("goto-issues").addEventListener("click", () => showTab("issues", true));
 $("goto-mk").addEventListener("click", () => showTab("mk", true));
+$("goto-facts").addEventListener("click", () => showTab("facts", true));
+const OV_FACTS = [["projectName", "Project"], ["location", "Location"], ["state", "State"], ["classes", "Building class(es)"],
+  ["storeys", "Rise in storeys"], ["effHeight", "Effective height (m)"], ["construction", "Type of construction"], ["works", "Nature of works"],
+  ["ncc", "NCC edition"], ["pathway", "Approval pathway"], ["approvalDate", "Approval / lodgement date"], ["efsg", "EFSG applies"],
+  ["packIssue", "Drawing pack issue"], ["packDate", "Pack date"], ["reports", "Consultant reports"], ["briefs", "Other briefs or standards"]];
+const OV_LONG = [["description", "Description"], ["scope", "Scope of this review"], ["perfSolutions", "Known Performance Solutions"], ["areas", "Priority areas"], ["notes", "Notes for the reviewer"]];
+function renderFactsCard() {
+  const dl = $("ov-fa-list"), long = $("ov-fa-long"); if (!dl) return;
+  dl.textContent = ""; long.textContent = "";
+  const f = (current && projects[current]) || null;
+  const pill = $("ov-fa-pill");
+  if (!f) { pill.className = "pill idle"; pill.textContent = "Not saved"; dl.append(el("dd", "muted", "Choose a project or save its facts first.")); return; }
+  const miss = missing(f);
+  pill.className = "pill " + (miss.length ? "warn" : "ok"); pill.textContent = miss.length ? "Missing " + miss.map((k) => LABEL[k]).join(", ") : "Complete";
+  const val = (v) => Array.isArray(v) ? v.join(", ") : (v == null ? "" : String(v)).trim();
+  for (const [k, lab] of OV_FACTS) {
+    const v = val(f[k]);
+    const box = el("div", "ovf" + (v ? "" : " none"));
+    box.append(el("dt", null, lab), el("dd", null, v || "Not given"));
+    dl.append(box);
+  }
+  for (const [k, lab] of OV_LONG) {
+    const v = val(f[k]); if (!v) continue;
+    const d = el("details", "fact-long"); if (k === "scope") d.open = true;
+    d.append(el("summary", null, lab), el("p", null, v));
+    long.append(d);
+  }
+}
 /* overview */
 function renderOverview() {
   if (!$("ov-dr-big")) return;
+  try { renderFactsCard(); } catch {}
   const files = (state.index && state.index.files) || [];
   const sheets = files.filter((f) => f.path.startsWith("drawings/")).reduce((t, f) => t + (f.pages_selected || f.pages_total || 0), 0);
   const reps = files.filter((f) => f.path.startsWith("reports/")).length;
