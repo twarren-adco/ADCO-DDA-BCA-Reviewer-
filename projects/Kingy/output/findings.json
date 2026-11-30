@@ -280,10 +280,10 @@
    "source": "Access Report (purple apple access) Rev 4, 5 Nov 2024, item 8.24, p.37",
    "clause": "AS 1428.1 (as cited)",
    "requirement": "Designated fire egress stairs are not considered public access stairs and therefore are not subject to the requirements of AS1428.1 with the exception of contrasting nosing strips and handrail requirements. These are required per AS1428.1. [Test run: requirement as quoted in the consultant report; not yet checked against the NCC / AS 1428.1 library.]",
-   "drawing_shows": "No nosing strip, contrast or nosing detail is noted on the four RAC stair sheets. SWP D3D14 (p.44) also requires tread or nosing strips with a slip-resistance classification.",
+   "drawing_shows": "None of the RAC sheets (301 to 529, including the stair sheets PLA-AR-RAC-3000 to 3003) mentions nosings. The Building B and C stair sheets do carry the note \"ALL FIRE STAIRS TO BE PROVIDED WITH CONTRASTING NOSING STRIPS TO EACH TREAD ...\". SWP D3D14 (p.44) also requires tread or nosing strips with a slip-resistance classification.",
    "basis": "Document text",
    "status": "Not shown on drawings",
-   "action": "Note or detail contrasting, slip-resistant nosing strips on the RAC fire stairs (reference the finishes schedule).",
+   "action": "Add the same contrasting nosing note used on the Building B and C stair sheets to the RAC stair sheets (FS RAC 1 to 4), and reference the slip-resistance classification in the finishes schedule.",
    "rfi_to": "Architect"
   },
   {
