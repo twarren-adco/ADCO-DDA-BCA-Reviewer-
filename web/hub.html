@@ -1733,11 +1733,7 @@ $("run-go").addEventListener("click", async () => {
     go.textContent = "Started";
     if (db) db.doc("progress/" + job).get().then((d) => d.exists ? db.doc("progress/" + job).update({ review: { state: "active", note: "Review running" } }) : null).catch(() => {});
   } catch (e) {
-    const c = e && e.code;
-    if (c === "not_granted" || c === "consent_required") return fail("You declined the Claude Code connection, so the review wasn't started.");
-    if (c === "server_not_connected" || c === "server_not_found") return fail("The Claude Code connector isn't connected to your account.");
-    if (c === "blocked_by_policy") return fail("Your organisation doesn't allow starting sessions from a page.");
-    fail("The review couldn't be started" + (e && e.message ? ": " + e.message : "."));
+    mcpFail(e, fail, st, "The review");
   }
 });
 
@@ -1930,6 +1926,23 @@ async function downloadTakeoff(t, btn) {
     if (!(e && (e.code === "dismissed" || e.code === "denied" || e.code === "not_granted"))) { $("to-status").textContent = "Couldn't build the take-off workbook: " + ((e && e.message) || "unknown error"); $("to-status").className = "dz-status err"; }
   } finally { btn.disabled = false; }
 }
+// Explain a failed Claude Code connector call in plain words, with a way to fix it where there is one.
+function mcpFail(e, fail, st, what) {
+  const c = e && e.code;
+  const permsBtn = () => {
+    const b = el("button", "linkbtn", "Open this page's permissions"); b.type = "button";
+    b.onclick = async () => { try { const p = await window.claude.use("permissions"); if (!p) throw 0; await p.manage(); } catch { b.replaceWith(document.createTextNode("Use the Permissions menu at the top of this page.")); } };
+    st.append(document.createTextNode(" "), b);
+  };
+  if (c === "upstream_error" && e.retryable) { fail(`${what} wasn't started: the page needs your OK to use the Claude Code connector, and the request closed before you answered. Press the button again and choose Allow when claude.ai asks.`); return; }
+  if (c === "approval_required") { fail(`${what} wasn't started: it needs your approval. Press the button again and choose Allow when asked.`); return; }
+  if (c === "not_in_manifest" || c === "not_granted" || c === "consent_required") { fail(`${what} wasn't started: the Claude Code connector is turned off for this page.`); permsBtn(); return; }
+  if (c === "server_not_connected" || c === "server_not_found" || c === "needs_reauth") { fail(`${what} wasn't started: the Claude Code connector isn't connected to your account. Connect it in claude.ai Settings, Connectors, then try again.`); return; }
+  if (c === "selection_required") { fail(`${what} wasn't started: choose which Claude Code connector to use when claude.ai asks, then try again.`); return; }
+  if (c === "server_unavailable") { fail(`${what} wasn't started: Claude Code didn't answer. Wait a minute and try again.`); return; }
+  if (c === "blocked_by_policy") { fail("Your organisation doesn't allow starting sessions from a page."); return; }
+  fail(`${what} couldn't be started` + (e && e.message ? ": " + e.message : "."));
+}
 async function startSession(title, prompt, st, fb, go) {
   const fail = (msg) => { st.textContent = msg; st.className = "dz-status err"; fb.hidden = false; go.disabled = false; };
   go.disabled = true; st.className = "dz-status"; st.textContent = "Connecting to Claude Code…";
@@ -1947,11 +1960,7 @@ async function startSession(title, prompt, st, fb, go) {
     if (id && /^session_[A-Za-z0-9]+$/.test(id)) { const a = el("a", null, "Watch the session"); a.href = "https://claude.ai/code/" + id; a.target = "_blank"; a.rel = "noopener"; st.append(a); }
     go.textContent = "Started"; return true;
   } catch (e) {
-    const c = e && e.code;
-    if (c === "not_granted" || c === "consent_required") return fail("You declined the Claude Code connection, so nothing was started.");
-    if (c === "server_not_connected" || c === "server_not_found") return fail("The Claude Code connector isn't connected to your account.");
-    if (c === "blocked_by_policy") return fail("Your organisation doesn't allow starting sessions from a page.");
-    fail("The session couldn't be started" + (e && e.message ? ": " + e.message : "."));
+    mcpFail(e, fail, st, "The session");
   }
 }
 /* ---------- auto-fill project facts from reports ---------- */
