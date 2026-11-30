@@ -4,11 +4,16 @@ A pre-check of the drawings, not a compliance assessment or certification.
 
 ## How this run differs from a full review
 
-The standards library (NCC 2022 A2, AS 1428.1) is not connected yet, so no
-requirement was taken from the library. Requirements in the register are quoted
-word for word from the consultant reports, with report, item and page, and each
-is marked "test run: not yet checked against the library". Where no report
-quotes the requirement, the item is "NOT IN LIBRARY" / Unable to verify.
+Online check (owner's direction 30/11/26): NCC 2022 Volume One was downloaded
+from the ABCB (official PDF, CC BY 4.0, print dated 1 May 2023) and indexed in
+`standards/` (not committed). NCC requirements in the register are quoted from it,
+with NSW variations where they apply. The reports and project facts cite "NCC 2022
+Amendment 2": confirm that the 1 May 2023 text is the edition that applies; the
+clauses used here (D2D9, D3D14, D3D18, D3D22) should be re-checked if not.
+AS 1428.1-2009 is not legitimately available online, and the 2021 copy uploaded
+to the hub is the wrong edition, encrypted and licence-restricted (removed from
+this session). AS 1428.1 requirements therefore remain as quoted in the access
+and BCA reports, marked so.
 
 ## Scope
 
@@ -28,6 +33,7 @@ quotes the requirement, the item is "NOT IN LIBRARY" / Unable to verify.
   is resolved on the tender set.
 - RAC bedroom entry doors: type D52.C, 1210 clear (access report cites 1070).
   D52.A (870 clear) serves utility / linen / clinical rooms, not bedrooms.
+- Resident corridor handrails: shown on the HHF09 resident hallway sheet ("HANDRAILS, TR-304", "CLEAR BETWEEN HANDRAILS"), meeting D3D22(3)(b)'s both-sides requirement on the face of it.
 - Stair handrails noted 900 (within 865 to 1000 quoted by SWP D3D22, outside the
   20 mm margin). 2R + G = 629 (550 to 700). Flights at most 16 risers (max 18).
 - Stair riser counts agree with the floor-to-floor heights (e.g. 19 x 189.5 = 3600).
@@ -42,7 +48,8 @@ quotes the requirement, the item is "NOT IN LIBRARY" / Unable to verify.
   of FER Performance Solution 4.
 - STR-002 / STR-003 No construction tolerance: risers up to 189.5 (limit 190) and
   goings at 250 (limit 250).
-- DOR-001: accessible WC doors 865 clear; confirm 850 vs 870 minimum.
+- DOR-001: WC doors 865 clear; D2D9(d)(i) requires 870 in resident use areas (Unable to verify which doors it covers).
+- DOR-003 No construction tolerance: fire egress doors 880 clear vs 870.
 - GEN-002: the FER assessed the 50% set of 23/01/2026, not the tender set, and has
   internal inconsistencies (22 noted in `performance-solutions.json`).
 
