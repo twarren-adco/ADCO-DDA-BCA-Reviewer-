@@ -375,6 +375,18 @@ body { background: var(--ground) }
 .pk-file .pk-dn { color: var(--adco) }
 .pk-row input:disabled { opacity: .6 }
 .pk-more, .pk-empty { padding: 10px 12px; font-size: 12.5px; color: var(--ink-2) }
+
+.pk-file { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); background: var(--adco-10); padding-right: 12px }
+.pk-tog { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 11px 12px; font: 700 14px var(--sans); color: var(--ink); text-align: left; cursor: pointer }
+.pk-tog svg { flex: none; color: var(--adco); transition: transform .15s }
+.pk-tog[aria-expanded="true"] svg { transform: rotate(90deg) }
+.pk-tog:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px }
+.pk-fn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.pk-fc { margin-left: auto; font: 400 12.5px var(--sans); color: var(--ink-2); white-space: nowrap }
+.pk-whole { display: flex; align-items: center; gap: 6px; font: 700 12.5px var(--sans); color: var(--adco); white-space: nowrap; cursor: pointer }
+.pk-whole input { width: 16px; height: 16px; accent-color: var(--adco) }
+.pk-group .pk-row { padding-left: 34px }
+.pk-list { max-height: 380px }
 </style>
 
 <div class="app">
@@ -1718,7 +1730,7 @@ $("to-copy").addEventListener("click", async () => { try { await navigator.clipb
 var sheetsDoc = { rows: [], unsub: null };
 const KIND = { scale: "", text: "Read as text", image: "Image", noscale: "No scale" };
 function makePicker(id, opts) {
-  const root = $(id), st = { sel: new Map(), files: new Set(), q: "", only: opts.only !== false };
+  const root = $(id), st = { sel: new Map(), files: new Set(), open: new Set(), q: "", only: opts.only !== false };
   root.innerHTML = "";
   const tools = el("div", "pk-tools");
   const q = el("input"); q.type = "search"; q.placeholder = "Search drawing number or title, e.g. wall setout"; q.setAttribute("aria-label", "Search drawings");
@@ -1734,35 +1746,53 @@ function makePicker(id, opts) {
   const fallback = () => ((state.index && state.index.files) || []).filter((f) => f.path.startsWith("drawings/"))
     .map((f) => [f.path, f.path.split("/").pop(), (f.pages_total ? f.pages_total + " sheets" : "whole file") + " · sheet titles appear once Claude has indexed the drawings", "file", null, f.path.split("/").pop()]);
   const inFile = (r) => r[5] && st.files.has(r[5]);
+  function sheetRow(r, isFiles) {
+    const lab = el("label", "pk-row pk-sheet"); const cb = el("input"); cb.type = "checkbox";
+    const covered = inFile(r); cb.checked = covered || st.sel.has(String(r[0])); cb.disabled = covered;
+    cb.onchange = () => { cb.checked ? st.sel.set(String(r[0]), r) : st.sel.delete(String(r[0])); render(); };
+    const badge = r[3] === "file" ? el("span", "pk-b text", "File") : el("span", "pk-b " + r[3], r[3] === "scale" ? "1:" + r[4] : KIND[r[3]]);
+    lab.append(cb, el("span", "pk-dn", r[1] || "Sheet " + r[0]), el("span", "pk-t", r[2] + (isFiles ? "" : " · sheet " + r[0])), badge);
+    return lab;
+  }
   function render() {
     const rows = sheetsDoc.rows.length ? sheetsDoc.rows : fallback();
     const isFiles = !sheetsDoc.rows.length;
-    only.hidden = isFiles;
-    // whole-file choices
-    filesBox.textContent = "";
-    const byFile = new Map();
-    if (!isFiles) for (const r of rows) if (r[5]) byFile.set(r[5], (byFile.get(r[5]) || 0) + 1);
-    filesBox.hidden = !byFile.size;
-    for (const [name, n] of byFile) {
-      const lab = el("label", "pk-row pk-file"); const cb = el("input"); cb.type = "checkbox"; cb.checked = st.files.has(name);
-      cb.onchange = () => { cb.checked ? st.files.add(name) : st.files.delete(name); render(); };
-      lab.append(cb, el("span", "pk-dn", "Whole file"), el("span", "pk-t", name), el("span", "pk-b text", n + " sheets"));
-      filesBox.append(lab);
-    }
+    only.hidden = isFiles; filesBox.hidden = true;
     const t = st.q.toLowerCase();
     shown = rows.filter((r) => (isFiles || !st.only || r[3] === "scale") && (!t || (r[1] + " " + r[2] + " " + r[0]).toLowerCase().includes(t)));
     list.textContent = "";
-    if (!rows.length) { list.append(el("div", "pk-empty", current ? "No drawings stored yet. Upload them in Drawings first." : "Choose a project first.")); }
-    else if (!shown.length) list.append(el("div", "pk-empty", "No drawings match."));
-    for (const r of shown.slice(0, 250)) {
-      const lab = el("label", "pk-row"); const cb = el("input"); cb.type = "checkbox";
-      const covered = inFile(r); cb.checked = covered || st.sel.has(String(r[0])); cb.disabled = covered;
-      cb.onchange = () => { cb.checked ? st.sel.set(String(r[0]), r) : st.sel.delete(String(r[0])); upd(); };
-      const badge = r[3] === "file" ? el("span", "pk-b text", "File") : el("span", "pk-b " + r[3], r[3] === "scale" ? "1:" + r[4] : KIND[r[3]]);
-      lab.append(cb, el("span", "pk-dn", r[1] || "Sheet " + r[0]), el("span", "pk-t", r[2] + (isFiles ? "" : " · sheet " + r[0])), badge);
-      list.append(lab);
+    if (!rows.length) { list.append(el("div", "pk-empty", current ? "No drawings stored yet. Upload them in Drawings first." : "Choose a project first.")); upd(); return; }
+    if (isFiles) {   // no sheet index yet: the uploaded files are the choices
+      for (const r of shown) list.append(sheetRow(r, true));
+      upd(); return;
     }
-    if (shown.length > 250) list.append(el("div", "pk-more", `Showing 250 of ${shown.length}. Narrow the search to see the rest.`));
+    // group by the file each sheet came from; a file opens to show its sheets
+    const groups = new Map();
+    for (const r of rows) { const f = r[5] || "Other drawings"; if (!groups.has(f)) groups.set(f, { all: 0, hits: [] }); groups.get(f).all++; }
+    for (const r of shown) groups.get(r[5] || "Other drawings").hits.push(r);
+    let any = false, budget = 400;
+    for (const [name, g] of groups) {
+      if (t && !g.hits.length) continue;
+      any = true;
+      const isOpen = st.open.has(name) || (!!t && g.hits.length > 0);
+      const head = el("div", "pk-file");
+      const tog = el("button", "pk-tog"); tog.type = "button"; tog.setAttribute("aria-expanded", String(isOpen));
+      tog.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+      tog.append(el("span", "pk-fn", name), el("span", "pk-fc", t || st.only ? `${g.hits.length} of ${g.all} sheets` : `${g.all} sheets`));
+      tog.onclick = () => { st.open.has(name) ? st.open.delete(name) : st.open.add(name); if (t && isOpen) { st.q = ""; q.value = ""; st.open.delete(name); } render(); };
+      const whole = el("label", "pk-whole"); const cb = el("input"); cb.type = "checkbox"; cb.checked = st.files.has(name);
+      cb.onchange = () => { cb.checked ? st.files.add(name) : st.files.delete(name); render(); };
+      whole.append(cb, document.createTextNode("Whole file"));
+      head.append(tog, whole); list.append(head);
+      if (isOpen) {
+        const box = el("div", "pk-group");
+        if (!g.hits.length) box.append(el("div", "pk-empty", st.only ? "No measurable sheets in this file. Untick \u201cMeasurable sheets only\u201d to see the rest." : "No sheets match."));
+        for (const r of g.hits.slice(0, budget)) box.append(sheetRow(r, false));
+        if (g.hits.length > budget) box.append(el("div", "pk-more", `Showing ${budget} of ${g.hits.length}. Search to narrow it down.`));
+        list.append(box);
+      }
+    }
+    if (!any) list.append(el("div", "pk-empty", "No drawings match."));
     upd();
   }
   const loose = () => [...st.sel.values()].filter((r) => !inFile(r));
@@ -1773,6 +1803,7 @@ function makePicker(id, opts) {
   q.oninput = () => { st.q = q.value; render(); };
   oc.onchange = () => { st.only = oc.checked; render(); };
   all.onclick = () => { shown.forEach((r) => st.sel.set(String(r[0]), r)); render(); };
+  all.textContent = "Select all matching";
   clr.onclick = () => { st.sel.clear(); st.files.clear(); render(); };
   return {
     render, clear: () => { st.sel.clear(); st.files.clear(); q.value = ""; st.q = ""; render(); },
