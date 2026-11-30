@@ -263,51 +263,207 @@ input.pages { width: 100%; max-width: 22ch; font: 14px var(--sans); padding: 7px
 .runbox a { color: var(--adco); font-weight: 700 }
 :root[data-theme="dark"] .runbox a { color: var(--adco-40) }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .runbox a { color: var(--adco-40) } }
+
+/* ---------- option A: sidebar workspace ---------- */
+body { background: var(--ground) }
+.app { display: flex; min-height: 100vh; align-items: stretch }
+.side { width: 256px; flex: none; background: var(--adco); color: #fff; display: flex; flex-direction: column; gap: 22px;
+  padding: calc(env(safe-area-inset-top, 0px) + 22px) 16px 22px max(16px, env(safe-area-inset-left, 0px));
+  position: sticky; top: 0; height: 100vh; box-sizing: border-box; overflow-y: auto }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 6px }
+.brand img { height: 52px; width: auto }
+.brand span { font: 700 17px/1.15 var(--narrow) }
+.projsw { position: relative }
+.projbtn { width: 100%; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 10px; padding: 11px 14px; font: inherit; cursor: pointer }
+.projbtn .pl { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .85 }
+.projbtn .pn { font-weight: 700; font-size: 14.5px; grid-row: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.projbtn svg { grid-row: 1 / span 2; grid-column: 2 }
+.projbtn:hover { background: rgba(255,255,255,.2) }
+.projbtn:focus-visible, .navbtn:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
+.projpop { position: absolute; left: 0; right: -60px; top: calc(100% + 8px); z-index: 20; background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 12px; padding: 12px; display: grid; gap: 10px; box-shadow: 0 16px 40px rgba(14,26,46,.25); max-height: 60vh; overflow-y: auto }
+.navlist { display: grid; gap: 4px }
+.navbtn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border-radius: 8px; border: 0; background: transparent; color: #fff;
+  font: 400 14.5px var(--sans); cursor: pointer; text-align: left }
+.navbtn:hover { background: rgba(255,255,255,.12) }
+.navbtn[aria-selected="true"] { background: #fff; color: var(--adco); font-weight: 700 }
+.navbtn .count { margin-left: auto; font: 700 11px/1 var(--sans); background: #fff; color: var(--adco); border-radius: 999px; padding: 4px 8px }
+.navbtn[aria-selected="true"] .count { background: var(--adco); color: #fff }
+.sidenote { margin: auto 0 0; font-size: 12px; line-height: 1.5; opacity: .85; padding: 0 6px }
+.main { flex: 1; min-width: 0; padding-block: 32px 120px; padding-left: max(24px, 3vw); padding-right: max(16px, 3vw, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; align-content: start }
+.main.no-bar { padding-bottom: 48px }
+.pagehead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap }
+.ph-text { display: grid; gap: 6px; min-width: 0 }
+.pagehead h1 { margin: 0; font: 700 clamp(24px, 2.6vw, 32px)/1.15 var(--narrow) }
+.pagehead .sub { color: var(--ink-2); font-size: 14px }
+.panel { background: transparent; padding: 0 }
+.panel.flush, #tab-drawings, #tab-markup, #tab-mk { display: grid; gap: 18px }
+#tab-facts form { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+.block { background: var(--paper) }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+@media (max-width: 1180px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 560px) { .cards { grid-template-columns: minmax(0, 1fr) } }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+.card h2 { margin: 0; font: 700 17px/1.2 var(--narrow) }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
+.big { font: 700 32px/1.05 var(--narrow); color: var(--adco) }
+.big small { font: 400 14px var(--sans); color: var(--ink-2) }
+.big.red { color: #A1161F } .big.orange { color: #C25E05 } .big.teal { color: #0E7C7B }
+:root[data-theme="dark"] .big { color: var(--adco-40) } :root[data-theme="dark"] .big.red { color: #FF8A8F } :root[data-theme="dark"] .big.orange { color: #F7A35C } :root[data-theme="dark"] .big.teal { color: #5FD0CE }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .big { color: var(--adco-40) } :root:not([data-theme="light"]) .big.red { color: #FF8A8F } :root:not([data-theme="light"]) .big.orange { color: #F7A35C } :root:not([data-theme="light"]) .big.teal { color: #5FD0CE } }
+.muted { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.5 }
+.mix { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--idle-bg) }
+.mix span { display: block; height: 100% }
+.linkbtn { margin-top: auto; align-self: flex-start; background: none; border: 0; padding: 4px 0; font: 700 14px var(--sans); color: var(--adco); cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+:root[data-theme="dark"] .linkbtn { color: var(--adco-40) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .linkbtn { color: var(--adco-40) } }
+.card.wide { gap: 16px }
+.row.between { justify-content: space-between; align-items: flex-end }
+/* compliance: list + detail */
+.idesk { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start }
+@media (max-width: 1180px) { .idesk { grid-template-columns: minmax(0, 1fr) } .ipane { position: static } }
+.itable { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+.ihead, .irow { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px }
+@media (max-width: 760px) { .ihead { display: none } .irow { grid-template-columns: minmax(0, 1fr) auto } .irow .iid { grid-column: 1 / -1 } }
+.ihead { font: 700 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--line) }
+.irow { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; color: var(--ink); text-align: left; cursor: pointer }
+.irow:last-child { border-bottom: 0 }
+.irow:hover { background: var(--ground) }
+.irow[aria-selected="true"] { background: var(--adco-10); box-shadow: inset 4px 0 0 var(--adco) }
+.irow:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px }
+.irow .iid { font: 700 13px/1.2 var(--sans); color: var(--adco); white-space: nowrap }
+.irow .bld { font-size: 13px; color: var(--ink-2) }
+.irow .itm { font-weight: 700; min-width: 0 }
+.irow .itm small { display: block; font-weight: 400; color: var(--ink-2); margin-top: 2px; font-size: 12.5px }
+.ipane { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 12px; position: sticky; top: 16px }
+.ipane h3 { margin: 0; font: 700 18px/1.3 var(--narrow) }
+.ipane .k { font: 700 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2) }
+.ipane .v { font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere }
+.ipane .quote { font-style: italic; color: var(--ink-2); border-left: 3px solid var(--adco-40); padding-left: 10px }
+.ipane img { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff }
+.bar { left: 256px }
+@media (max-width: 900px) {
+  .app { flex-direction: column }
+  .side { width: auto; height: auto; position: static; padding-right: max(16px, env(safe-area-inset-right, 0px)); gap: 14px }
+  .navlist { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .navbtn { flex-direction: column; gap: 4px; font-size: 12.5px; padding: 9px 6px; text-align: center; justify-content: center }
+  .navbtn .count { margin-left: 0 }
+  .sidenote { display: none }
+  .projpop { right: 0 }
+  .bar { left: 0 }
+  .main { padding-left: max(16px, env(safe-area-inset-left, 0px)) }
+}
 </style>
 
-<header class="mast">
-  <svg class="tri" viewBox="0 0 360 300" aria-hidden="true">
-    <path d="M200 30 Q212 12 224 30 L338 226 Q348 244 328 244 L96 244 Q76 244 86 226 Z" fill="#346CC9" opacity=".55"/>
-    <path d="M118 120 Q128 104 138 120 L222 266 Q230 280 214 280 L42 280 Q26 280 34 266 Z" fill="none" stroke="#99B5E4" stroke-opacity=".55" stroke-width="2"/>
-  </svg>
-  <div class="wrap">
-    <img src="data:image/png;base64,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" alt="ADCO Builder of Choice">
-    <span class="divider" aria-hidden="true"></span>
-    <div style="min-width:0">
-      <h1>Drawing Tools</h1>
-      <p>One workspace per project: store the drawings once, then run the BCA / DDA compliance pre-check, or measure and mark up the drawings.</p>
-    </div>
-  </div>
-</header>
-
-<div class="notice"><div class="wrap">
-  <span>ⓘ</span>
-  <span><b>A pre-check, not a certification.</b> It flags issues early and sharpens RFIs. Internal and public information only: use a job code instead of a client name if the name is sensitive, and never enter contract values, commercial terms or personal staff data.</span>
-</div></div>
-
-<main class="wrap work" id="work">
-  <aside class="reg" aria-label="Projects">
-    <div class="reg-head">
-      <span class="eyebrow">Projects</span>
-      <button class="btn btn-primary" id="new-btn" type="button">New project</button>
-    </div>
-    <ul class="plist" id="plist"></ul>
-    <div class="empty" id="plist-empty">Loading projects…</div>
-  </aside>
-
-  <section class="sheet" aria-labelledby="sheet-h">
-    <div class="sheet-head">
-      <span class="eyebrow">Project</span>
-      <div class="sheet-title">
-        <h2 id="sheet-h">New project</h2>
-        <span class="sub" id="sheet-sub">Fill in the facts Claude needs before reviewing</span>
-        <span id="ready-pill" class="pill idle">Facts incomplete</span>
+<div class="app">
+  <nav class="side" aria-label="Drawing Tools">
+    <div class="brand"><img src="data:image/png;base64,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" alt="ADCO Builder of Choice"><span>Drawing<br>Tools</span></div>
+    <div class="projsw">
+      <button class="projbtn" id="proj-btn" type="button" aria-expanded="false" aria-controls="proj-pop">
+        <span class="pl">Project</span><span class="pn" id="proj-name">Choose a project</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="projpop" id="proj-pop" hidden>
+        <ul class="plist" id="plist"></ul>
+        <div class="empty" id="plist-empty">Loading projects…</div>
+        <button class="btn btn-primary" id="new-btn" type="button">New project</button>
       </div>
-      <ol class="pipe" id="pipe" aria-label="Review progress"></ol>
-      <div class="actions">
-        <button class="btn btn-line" id="goto-drawings" type="button">Upload drawings</button>
-        <button class="btn btn-primary" id="run-btn" type="button">Run compliance review</button>
-        <button class="btn btn-line" id="goto-markup" type="button">Measure &amp; mark up</button>
+    </div>
+    <div class="navlist" role="tablist" aria-orientation="vertical" aria-label="Sections">
+      <button class="navbtn" role="tab" id="t-overview" aria-controls="tab-overview" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Overview</span></button>
+      <button class="navbtn" role="tab" id="t-drawings" aria-controls="tab-drawings" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/></svg><span>Drawings</span> <span class="count" id="t-drawings-count" hidden>0</span></button>
+      <button class="navbtn" role="tab" id="t-issues" aria-controls="tab-issues" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg><span>Compliance</span> <span class="count" id="t-issues-count" hidden>0</span></button>
+      <button class="navbtn" role="tab" id="t-markup" aria-controls="tab-markup" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span>Measure</span> <span class="count" id="t-markup-count" hidden>0</span></button>
+      <button class="navbtn" role="tab" id="t-mk" aria-controls="tab-mk" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l3-1 12-12-2-2L4 18z"/><path d="M14 6l4 4"/></svg><span>Mark-up</span> <span class="count" id="t-mk-count" hidden>0</span></button>
+      <button class="navbtn" role="tab" id="t-facts" aria-controls="tab-facts" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Project facts</span></button>
+    </div>
+    <p class="sidenote">A pre-check, not a certification. Public and internal information only: use a job code if a client name is sensitive, and never enter contract values or prices.</p>
+  </nav>
+
+  <main class="main" id="work">
+    <div class="pagehead">
+      <div class="ph-text">
+        <span class="eyebrow" id="pg-eyebrow">Overview</span>
+        <h1 id="sheet-h">New project</h1>
+        <span class="sub" id="sheet-sub">Fill in the facts Claude needs before reviewing</span>
+      </div>
+      <span id="ready-pill" class="pill idle">Facts incomplete</span>
+    </div>
+
+    <div class="panel" id="tab-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="cards">
+        <section class="card"><div class="card-top"><h2>Drawings</h2><span class="pill idle" id="ov-dr-pill">None yet</span></div>
+          <div class="big" id="ov-dr-big">–</div><p class="muted" id="ov-dr-text">Upload the pack once; every tool uses it.</p>
+          <button class="linkbtn" id="goto-drawings" type="button">Manage drawings</button></section>
+        <section class="card"><div class="card-top"><h2>Compliance</h2><span class="pill idle" id="ov-co-pill">Not run</span></div>
+          <div class="big red" id="ov-co-big">–</div><div class="mix" id="ov-co-mix" aria-hidden="true"></div><p class="muted" id="ov-co-text">BCA and DDA pre-check of the drawings.</p>
+          <button class="linkbtn" id="goto-issues" type="button">Open issues</button></section>
+        <section class="card"><div class="card-top"><h2>Measure</h2><span class="pill idle" id="ov-me-pill">No take-offs</span></div>
+          <div class="big orange" id="ov-me-big">–</div><p class="muted" id="ov-me-text">Quantities measured from calibrated drawings.</p>
+          <button class="linkbtn" id="goto-markup" type="button">Open take-offs</button></section>
+        <section class="card"><div class="card-top"><h2>Mark-up</h2><span class="pill idle" id="ov-mk-pill">None yet</span></div>
+          <div class="big teal" id="ov-mk-big">–</div><p class="muted" id="ov-mk-text">Site compounds, fencing and other mark-ups on the drawings.</p>
+          <button class="linkbtn" id="goto-mk" type="button">Open mark-ups</button></section>
+      </div>
+      <section class="card wide"><h2>Progress</h2><ol class="pipe" id="pipe" aria-label="Review progress"></ol></section>
+    </div>
+
+    <div class="panel" id="tab-drawings" role="tabpanel" aria-labelledby="t-drawings" hidden>
+      <div><h3>Drawings and reports</h3>
+        <p class="lede">Store the sheets that need measuring: GA plans, wet areas, sections, stair and ramp details. Reports (BCA, access, fire engineering) go under Consultant reports. Big PDFs are split automatically, and every Claude session for this job restores them from here.</p></div>
+      <div class="block">
+        <div class="check"><input type="checkbox" id="classified"><label for="classified">I've checked these files are <strong>Public or Internal</strong> information under the ICT Information Security Policy, with client commercial details removed if needed.</label></div>
+        <div class="row"><span class="muted">Put files in</span>
+          <div class="seg" role="radiogroup" aria-label="Destination folder">
+            <label class="chip"><input type="radio" name="dest" id="destDrawings" value="drawings" checked><span>Drawings</span></label>
+            <label class="chip"><input type="radio" name="dest" id="destReports" value="reports"><span>Consultant reports</span></label>
+          </div></div>
+        <div class="drop" id="drop" tabindex="0" aria-disabled="true">
+          <strong>Drag PDFs or a folder here</strong>
+          <span class="muted">You choose which sheets to keep before anything is stored.</span>
+          <button class="btn btn-line btn-sm" id="pick" type="button">Choose files</button>
+          <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden>
+        </div>
+        <div id="staging" hidden>
+          <div class="tablewrap"><table class="t">
+            <thead><tr><th>File</th><th class="num">Size</th><th class="num">Sheets</th><th>Sheets to store</th><th class="num">Est. size</th><th></th></tr></thead>
+            <tbody id="stageRows"></tbody></table></div>
+          <p class="muted" style="margin:8px 0 0">Type page numbers and ranges, e.g. <span class="mono">3, 7-12, 40</span>, or <span class="mono">all</span>.</p>
+          <div class="row" style="margin-top:10px">
+            <button class="btn btn-primary" id="storeBtn" type="button">Store selected sheets</button>
+            <button class="btn btn-line" id="cancelStage" type="button">Cancel</button>
+            <span id="stageNote" class="muted"></span></div>
+        </div>
+        <p class="muted tip">Tip: your SharePoint folder synced to your computer? Press <b>Choose files</b>, paste the folder path (e.g. <span class="mono">C:\Users\you\ADCO CONSTRUCTIONS PTY LTD\…\Kingscliff Docs</span>) into the File name box and press Enter to jump straight to it.</p>
+        <div class="progress" aria-hidden="true"><div id="barFill"></div></div>
+        <div class="dz-status" id="status" role="status" aria-live="polite">Save the project facts first; drawings are stored under its job code.</div>
+      </div>
+      <div class="block">
+        <div class="row" style="justify-content:space-between"><h3>Stored for this job</h3>
+          <button class="btn btn-danger btn-sm" id="clearAll" type="button" hidden>Remove all files</button></div>
+        <div id="confirmBox" class="row" hidden><span id="confirmText"></span>
+          <button class="btn btn-danger btn-sm" id="confirmYes" type="button">Remove</button>
+          <button class="btn btn-line btn-sm" id="confirmNo" type="button">Cancel</button></div>
+        <div class="tablewrap"><table class="t">
+          <thead><tr><th>Folder</th><th>File</th><th>Sheets</th><th class="num">Size</th><th>Stored</th><th></th></tr></thead>
+          <tbody id="fileRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div>
+        <p class="muted" id="totals" style="margin:0"></p>
+      </div>
+      <div class="block">
+        <h3>Storage</h3>
+        <div id="spaceText" class="muted">Checking storage…</div>
+        <div class="progress meter" aria-hidden="true"><div id="spaceFill"></div></div>
+        <div class="row"><button class="btn btn-line btn-sm" id="cleanBtn" type="button" disabled>Free space from interrupted uploads</button>
+          <span class="muted">Remove a finished job's files to make room for the next one.</span></div>
+      </div>
+    </div>
+
+
+    <div class="panel" id="tab-issues" role="tabpanel" aria-labelledby="t-issues" hidden>
+      <div class="row between">
+        <p class="lede" id="iss-lede">Issues Claude found in the drawings. Only items that need action are listed.</p>
+        <div class="row"><button class="btn btn-line" id="run-btn" type="button">Run review</button><button class="btn btn-primary" id="xlsx-btn" type="button" disabled>Download Excel</button></div>
       </div>
       <div class="runbox" id="runbox" hidden>
         <h3>Run the compliance review</h3>
@@ -323,15 +479,70 @@ input.pages { width: 100%; max-width: 22ch; font: 14px var(--sans); padding: 7px
           <div class="row"><span class="prompt" id="run-prompt"></span><button class="btn btn-line btn-sm" id="run-copy" type="button">Copy</button></div>
         </div>
       </div>
-      <div class="tabs" role="tablist" aria-label="Project sections">
-        <button class="tab" role="tab" id="t-facts" aria-controls="tab-facts" aria-selected="true" type="button">Project facts</button>
-        <button class="tab" role="tab" id="t-drawings" aria-controls="tab-drawings" aria-selected="false" type="button" tabindex="-1">Drawings</button>
-        <button class="tab" role="tab" id="t-issues" aria-controls="tab-issues" aria-selected="false" type="button" tabindex="-1">Compliance <span class="count" id="t-issues-count" hidden>0</span></button>
-        <button class="tab" role="tab" id="t-markup" aria-controls="tab-markup" aria-selected="false" type="button" tabindex="-1">Mark-up &amp; measure <span class="count" id="t-markup-count" hidden>0</span></button>
+      <div class="dz-status" id="xlsx-status" role="status" aria-live="polite" hidden></div>
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <label class="lab" for="f-bld" style="position:absolute;left:-9999px">Building</label>
+        <select id="f-bld"><option value="">All buildings</option></select>
+        <label class="lab" for="f-cat" style="position:absolute;left:-9999px">Category</label>
+        <select id="f-cat"><option value="">All categories</option></select>
+        <label class="lab" for="f-q" style="position:absolute;left:-9999px">Search issues</label>
+        <input type="search" id="f-q" placeholder="Search item, sheet or action">
       </div>
+      <div class="idesk" id="idesk" hidden><div class="itable" id="ilist"></div><aside class="ipane" id="ipane" aria-label="Selected issue"></aside></div>
+      <div class="empty" id="iempty">Loading issues…</div>
     </div>
 
-    <div id="tab-facts" role="tabpanel" aria-labelledby="t-facts">
+
+
+    <div class="panel" id="tab-markup" role="tabpanel" aria-labelledby="t-markup" hidden>
+      <div><h3>Take-offs</h3>
+        <p class="lede">Ask Claude to find, measure and colour one element across the drawings, for example all blockwork. You get a quantity schedule and marked-up sheets. Quantities are taken from calibrated drawings and are estimates to check before use. Keep rates and prices out of this tool.</p></div>
+      <div class="block">
+        <h3>Request a take-off</h3>
+        <div class="grid">
+          <div class="f wide"><label for="to-what">What to measure</label>
+            <input type="text" id="to-what" placeholder="e.g. All blockwork walls (BW- wall types) on the wall setout plans"></div>
+          <div class="f"><label for="to-key">Key on the drawings</label>
+            <input type="text" id="to-key" placeholder="e.g. BW1" maxlength="20"></div>
+          <div class="f"><label for="to-sheets">Sheets or areas (optional)</label>
+            <input type="text" id="to-sheets" placeholder="e.g. Building RAC, all levels"></div>
+        </div>
+        <div class="row"><button class="btn btn-primary" id="to-go" type="button">Start take-off</button></div>
+        <div class="dz-status" id="to-status" role="status" aria-live="polite"></div>
+        <div id="to-fallback" hidden>
+          <p class="lede">Or start it yourself: open a Claude Code session on the reviewer repository and send this request.</p>
+          <div class="row"><span class="prompt" id="to-prompt"></span><button class="btn btn-line btn-sm" id="to-copy" type="button">Copy</button></div>
+        </div>
+      </div>
+      <div class="tolist" id="tolist"></div>
+      <div class="empty" id="toempty">No take-offs yet.</div>
+    </div>
+
+    <div class="panel" id="tab-mk" role="tabpanel" aria-labelledby="t-mk" hidden>
+      <p class="lede">Mark up a drawing: site compounds, perimeter fencing, hoardings, crane zones, laydown areas. Lengths and areas come from the drawing's confirmed scale. Describe it below and Claude draws it on the sheet; drawing it yourself on the page is coming next.</p>
+      <div class="block">
+        <h3>Request a mark-up</h3>
+        <div class="grid">
+          <div class="f wide"><label for="mk-what">What to mark up</label>
+            <textarea id="mk-what" placeholder="e.g. Site compound 20 x 30 m off Lorien Way near the north-east corner; perimeter fencing around the Stage 1 boundary with gates at Lorien Way"></textarea></div>
+          <div class="f"><label for="mk-sheet">Drawing to mark up</label>
+            <input type="text" id="mk-sheet" placeholder="e.g. Site plan PLA-AR-OA-0002"></div>
+          <div class="f"><label for="mk-key">Name for this mark-up</label>
+            <input type="text" id="mk-key" placeholder="e.g. Site establishment" maxlength="40"></div>
+        </div>
+        <div class="row"><button class="btn btn-primary" id="mk-go" type="button">Start mark-up</button></div>
+        <div class="dz-status" id="mk-status" role="status" aria-live="polite"></div>
+        <div id="mk-fallback" hidden>
+          <p class="lede">Or start it yourself: open a Claude Code session on the reviewer repository and send this request.</p>
+          <div class="row"><span class="prompt" id="mk-prompt"></span><button class="btn btn-line btn-sm" id="mk-copy" type="button">Copy</button></div>
+        </div>
+      </div>
+      <div class="tolist" id="mklist"></div>
+      <div class="empty" id="mkempty">No mark-ups yet.</div>
+    </div>
+
+    <div class="panel flush" id="tab-facts" role="tabpanel" aria-labelledby="t-facts" hidden>
     <form id="facts" autocomplete="off" novalidate>
       <fieldset>
         <legend><div class="sec-label"><h3>Project</h3><p>Who and where. The job code is the key Claude and the Drop Zone use.</p></div></legend>
@@ -420,103 +631,8 @@ input.pages { width: 100%; max-width: 22ch; font: 14px var(--sans); padding: 7px
       </fieldset>
     </form>
     </div>
-    <div class="panel" id="tab-drawings" role="tabpanel" aria-labelledby="t-drawings" hidden>
-      <div><h3>Drawings and reports</h3>
-        <p class="lede">Store the sheets that need measuring: GA plans, wet areas, sections, stair and ramp details. Reports (BCA, access, fire engineering) go under Consultant reports. Big PDFs are split automatically, and every Claude session for this job restores them from here.</p></div>
-      <div class="block">
-        <div class="check"><input type="checkbox" id="classified"><label for="classified">I've checked these files are <strong>Public or Internal</strong> information under the ICT Information Security Policy, with client commercial details removed if needed.</label></div>
-        <div class="row"><span class="muted">Put files in</span>
-          <div class="seg" role="radiogroup" aria-label="Destination folder">
-            <label class="chip"><input type="radio" name="dest" id="destDrawings" value="drawings" checked><span>Drawings</span></label>
-            <label class="chip"><input type="radio" name="dest" id="destReports" value="reports"><span>Consultant reports</span></label>
-          </div></div>
-        <div class="drop" id="drop" tabindex="0" aria-disabled="true">
-          <strong>Drag PDFs or a folder here</strong>
-          <span class="muted">You choose which sheets to keep before anything is stored.</span>
-          <button class="btn btn-line btn-sm" id="pick" type="button">Choose files</button>
-          <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden>
-        </div>
-        <div id="staging" hidden>
-          <div class="tablewrap"><table class="t">
-            <thead><tr><th>File</th><th class="num">Size</th><th class="num">Sheets</th><th>Sheets to store</th><th class="num">Est. size</th><th></th></tr></thead>
-            <tbody id="stageRows"></tbody></table></div>
-          <p class="muted" style="margin:8px 0 0">Type page numbers and ranges, e.g. <span class="mono">3, 7-12, 40</span>, or <span class="mono">all</span>.</p>
-          <div class="row" style="margin-top:10px">
-            <button class="btn btn-primary" id="storeBtn" type="button">Store selected sheets</button>
-            <button class="btn btn-line" id="cancelStage" type="button">Cancel</button>
-            <span id="stageNote" class="muted"></span></div>
-        </div>
-        <p class="muted tip">Tip: your SharePoint folder synced to your computer? Press <b>Choose files</b>, paste the folder path (e.g. <span class="mono">C:\Users\you\ADCO CONSTRUCTIONS PTY LTD\…\Kingscliff Docs</span>) into the File name box and press Enter to jump straight to it.</p>
-        <div class="progress" aria-hidden="true"><div id="barFill"></div></div>
-        <div class="dz-status" id="status" role="status" aria-live="polite">Save the project facts first; drawings are stored under its job code.</div>
-      </div>
-      <div class="block">
-        <div class="row" style="justify-content:space-between"><h3>Stored for this job</h3>
-          <button class="btn btn-danger btn-sm" id="clearAll" type="button" hidden>Remove all files</button></div>
-        <div id="confirmBox" class="row" hidden><span id="confirmText"></span>
-          <button class="btn btn-danger btn-sm" id="confirmYes" type="button">Remove</button>
-          <button class="btn btn-line btn-sm" id="confirmNo" type="button">Cancel</button></div>
-        <div class="tablewrap"><table class="t">
-          <thead><tr><th>Folder</th><th>File</th><th>Sheets</th><th class="num">Size</th><th>Stored</th><th></th></tr></thead>
-          <tbody id="fileRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div>
-        <p class="muted" id="totals" style="margin:0"></p>
-      </div>
-      <div class="block">
-        <h3>Storage</h3>
-        <div id="spaceText" class="muted">Checking storage…</div>
-        <div class="progress meter" aria-hidden="true"><div id="spaceFill"></div></div>
-        <div class="row"><button class="btn btn-line btn-sm" id="cleanBtn" type="button" disabled>Free space from interrupted uploads</button>
-          <span class="muted">Remove a finished job's files to make room for the next one.</span></div>
-      </div>
-    </div>
-
-    <div class="panel" id="tab-issues" role="tabpanel" aria-labelledby="t-issues" hidden>
-      <div class="row" style="justify-content:space-between; align-items:flex-end">
-        <div><h3>Compliance issues</h3>
-          <p class="lede" id="iss-lede">Issues Claude found in the drawings. Only items that need action are listed.</p></div>
-        <button class="btn btn-primary" id="xlsx-btn" type="button" disabled>Download Excel</button>
-      </div>
-      <div class="dz-status" id="xlsx-status" role="status" aria-live="polite" hidden></div>
-      <div class="stats" id="stats"></div>
-      <div class="toolbar">
-        <label class="lab" for="f-bld" style="position:absolute;left:-9999px">Building</label>
-        <select id="f-bld"><option value="">All buildings</option></select>
-        <label class="lab" for="f-cat" style="position:absolute;left:-9999px">Category</label>
-        <select id="f-cat"><option value="">All categories</option></select>
-        <label class="lab" for="f-q" style="position:absolute;left:-9999px">Search issues</label>
-        <input type="search" id="f-q" placeholder="Search item, sheet or action">
-      </div>
-      <div class="ilist" id="ilist"></div>
-      <div class="empty" id="iempty">Loading issues…</div>
-    </div>
-
-
-    <div class="panel" id="tab-markup" role="tabpanel" aria-labelledby="t-markup" hidden>
-      <div><h3>Mark-up and measure</h3>
-        <p class="lede">Ask Claude to find, measure and colour an element across the drawings, for example all blockwork. You get a quantity schedule and marked-up sheets. Quantities are taken from calibrated drawings and are estimates to check before use. Keep rates and prices out of this tool.</p></div>
-      <div class="block">
-        <h3>Request a take-off</h3>
-        <div class="grid">
-          <div class="f wide"><label for="to-what">What to measure</label>
-            <input type="text" id="to-what" placeholder="e.g. All blockwork walls (BW- wall types) on the wall setout plans"></div>
-          <div class="f"><label for="to-key">Key on the drawings</label>
-            <input type="text" id="to-key" placeholder="e.g. BW1" maxlength="20"></div>
-          <div class="f"><label for="to-sheets">Sheets or areas (optional)</label>
-            <input type="text" id="to-sheets" placeholder="e.g. Building RAC, all levels"></div>
-        </div>
-        <div class="row"><button class="btn btn-primary" id="to-go" type="button">Start take-off</button></div>
-        <div class="dz-status" id="to-status" role="status" aria-live="polite"></div>
-        <div id="to-fallback" hidden>
-          <p class="lede">Or start it yourself: open a Claude Code session on the reviewer repository and send this request.</p>
-          <div class="row"><span class="prompt" id="to-prompt"></span><button class="btn btn-line btn-sm" id="to-copy" type="button">Copy</button></div>
-        </div>
-      </div>
-      <div class="tolist" id="tolist"></div>
-      <div class="empty" id="toempty">No take-offs yet.</div>
-      <div class="block soon"><h3>Site plan mark-up</h3><p class="lede" style="margin:0">Draw site compounds, perimeter fencing and other temporary works on a site plan, with lengths and areas from the drawing's scale. Coming next.</p></div>
-    </div>
-  </section>
-</main>
+  </main>
+</div>
 
 <div class="bar" id="bar"><div class="wrap">
   <div class="status"><span id="save-status">Not saved yet</span><span class="prompt" id="prompt" hidden></span></div>
@@ -675,6 +791,7 @@ const freeBytes = () => state.usage ? Math.max(0, state.usage.maxBytes - state.u
 /* ---------- controls ---------- */
 function canUpload() { return !!(state.db && state.assets && state.job && $("classified").checked && !state.busy); }
 function paintControls() {
+  if (typeof renderOverview === "function") try { renderOverview(); } catch {}
   const ok = canUpload();
   $("drop").setAttribute("aria-disabled", ok ? "false" : "true");
   const hint = $("drop").querySelector(".muted");
@@ -1010,6 +1127,8 @@ function renderReady() {
   else { p.className = "pill warn"; p.textContent = "Needs " + m.map(k => LABEL[k]).join(", "); }
   $("sheet-h").textContent = f.jobCode || "New project";
   $("sheet-sub").textContent = f.projectName || "Fill in the facts Claude needs before reviewing";
+  $("proj-name").textContent = current ? (current + (projects[current]?.projectName ? " · " + projects[current].projectName : "")) : "New project";
+  renderOverview();
 }
 function renderPipe() {
   const pr = (current && progress[current]) || {};
@@ -1042,7 +1161,7 @@ function renderList() {
     m.append(pill);
     const done = STEPS.filter(([k]) => progress[id]?.[k]?.state === "done").length;
     if (done) { const s = document.createElement("span"); s.className = "pill idle"; s.textContent = `${done}/${STEPS.length - 1} stages`; m.append(s); }
-    b.append(c, n, m); b.addEventListener("click", () => open(id)); li.append(b); ul.append(li);
+    b.append(c, n, m); b.addEventListener("click", () => { open(id); closeProj(); }); li.append(b); ul.append(li);
   }
 }
 function renderPrompt() {
@@ -1056,6 +1175,7 @@ function projectChanged() {
   if (state.db) loadIndex().catch((err) => setStatus(explain(err), "err")); else { paintFiles(); paintControls(); }
   watchIssues();
   watchTakeoffs();
+  watchMarkups();
 }
 function open(id) {
   const changed = current !== id;
@@ -1148,32 +1268,35 @@ function renderIssues() {
   const list = $("ilist"); list.textContent = "";
   const vis = sorted(items.filter(shown));
   $("iempty").hidden = vis.length > 0;
+  $("idesk").hidden = !vis.length;
   $("iempty").textContent = !current ? "Choose or save a project to see its issues."
-    : !n ? `No issues yet. When the review has run, they appear here. Ask Claude: "Run the review on ${current}".`
+    : !n ? `No issues yet. Press Run review, or ask Claude: "Run the review on ${current}".`
     : "No issues match these filters.";
+  if (!vis.some((f) => f.id === iss.sel)) iss.sel = vis[0]?.id;
+  const head = el("div", "ihead"); ["ID", "Item", "Status"].forEach((h) => head.append(el("span", null, h))); list.append(head);
   for (const f of vis) {
-    const d = el("details", "issue " + (SBY[f.status]?.c || ""));
-    const s = el("summary");
-    const id = el("span", "iid", f.id);
-    if (String(f.id).startsWith("EXAMPLE")) { id.textContent = f.id.replace(/^EXAMPLE-/, ""); id.append(el("span", "ex-flag", "EXAMPLE")); }
-    const it = el("span", "itm", f.item); it.append(el("small", null, [f.category, f.sheet, f.location].filter(Boolean).join(" · ")));
-    s.append(id, el("span", "bld", [f.building, f.level].filter(Boolean).join(" · ")), it, el("span", "spill", f.status));
-    const body = el("div", "idetail"), dl = el("dl");
-    const row = (k, v, cls) => { if (!v) return; dl.append(el("dt", null, k)); const dd = el("dd", cls, v); dl.append(dd); };
-    row("Requirement", f.requirement, "quote");
-    row("Source", [f.source, f.clause].filter((x) => x && x !== "-").join(", "));
-    row("Drawing shows", shownText(f));
-    row("Action / RFI", f.action);
-    row("Addressed to", f.rfi_to);
-    body.append(dl);
-    if (f.evidence_asset) {
-      const fig = el("figure"), img = el("img"); img.alt = "Drawing extract for " + f.id; img.loading = "lazy";
-      img.src = "/_blob/" + encodeURIComponent(f.evidence_asset);
-      fig.append(img, el("figcaption", null, [f.sheet, f.location].filter(Boolean).join(", ")));
-      body.append(fig);
-    }
-    d.append(s, body); list.append(d);
+    const b = el("button", "irow " + (SBY[f.status]?.c || "")); b.type = "button"; b.setAttribute("aria-selected", f.id === iss.sel ? "true" : "false");
+    const id = el("span", "iid", String(f.id).replace(/^EXAMPLE-/, ""));
+    if (String(f.id).startsWith("EXAMPLE")) id.append(el("span", "ex-flag", "EXAMPLE"));
+    const it = el("span", "itm", f.item); it.append(el("small", null, [f.building, f.level, f.sheet].filter(Boolean).join(" · ")));
+    b.append(id, it, el("span", "spill", f.status));
+    b.onclick = () => { iss.sel = f.id; renderIssues(); };
+    list.append(b);
   }
+  const pane = $("ipane"); pane.textContent = "";
+  const f = vis.find((x) => x.id === iss.sel);
+  if (f) {
+    const top = el("div", "row between"); top.append(el("span", "iid", f.id), el("span", "spill " + (SBY[f.status]?.c || ""), f.status)); pane.append(top);
+    pane.append(el("h3", null, f.item));
+    if (f.evidence_asset) { const img = el("img"); img.alt = "Drawing extract for " + f.id; img.src = "/_blob/" + encodeURIComponent(f.evidence_asset); pane.append(img); }
+    const add = (k, v, cls) => { if (!v) return; const d = el("div"); d.append(el("div", "k", k), el("div", "v" + (cls ? " " + cls : ""), v)); pane.append(d); };
+    add("Where", [f.building, f.level, f.sheet, f.location].filter(Boolean).join(" · "));
+    add("Requirement", f.requirement, "quote");
+    add("Source", [f.source, f.clause].filter((x) => x && x !== "-").join(", "));
+    add("Drawing shows", shownText(f));
+    add("Action / RFI" + (f.rfi_to ? " · " + f.rfi_to : ""), f.action);
+  }
+  renderOverview();
 }
 ["f-bld", "f-cat"].forEach((id) => $(id).addEventListener("change", (e) => { iss.filter[id === "f-bld" ? "bld" : "cat"] = e.target.value; renderIssues(); }));
 $("f-q").addEventListener("input", (e) => { iss.filter.q = e.target.value; renderIssues(); });
@@ -1195,7 +1318,7 @@ const XF = (o = {}) => ({ name: "Arial", size: 10, ...o });
 const solid = (argb) => ({ type: "pattern", pattern: "solid", fgColor: { argb } });
 const XB = { top: { style: "thin", color: { argb: XL.line } }, left: { style: "thin", color: { argb: XL.line } }, bottom: { style: "thin", color: { argb: XL.line } }, right: { style: "thin", color: { argb: XL.line } } };
 const DISCLAIMER = "Pre-check only. Prepared with AI assistance from the drawings listed, to identify potential issues early and sharpen RFIs. It is not a BCA/NCC compliance assessment, access audit or certification, and it does not replace the registered certifier, BCA consultant, access consultant or fire engineer. Items marked 'Unable to verify' need information the drawings do not show.";
-function logoBase64() { const src = document.querySelector(".mast img")?.getAttribute("src") || ""; return src.startsWith("data:image/png;base64,") ? src.slice(22) : null; }
+function logoBase64() { const src = document.querySelector(".side .brand img")?.getAttribute("src") || ""; return src.startsWith("data:image/png;base64,") ? src.slice(22) : null; }
 function bandSheet(ws, title, sub, ncols, wb, logoId) {
   for (let r = 1; r <= 3; r++) for (let c = 1; c <= ncols; c++) ws.getCell(r, c).fill = solid(XL.blue);
   ws.getRow(1).height = 8; ws.getRow(2).height = 34; ws.getRow(3).height = 22;
@@ -1484,6 +1607,7 @@ function renderTakeoffs() {
     }
     card.append(head, body); list.append(card);
   }
+  renderOverview();
 }
 function watchTakeoffs() {
   if (to.unsub) { try { to.unsub(); } catch {} to.unsub = null; }
@@ -1560,26 +1684,115 @@ $("to-go").addEventListener("click", () => {
 $("to-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("to-prompt").textContent); $("to-copy").textContent = "Copied"; setTimeout(() => $("to-copy").textContent = "Copy", 1600); } catch {} });
 
 /* ---------- tabs ---------- */
-const TABS = ["facts", "drawings", "issues", "markup"];
+/* ---------- mark-up (site plan and drawing mark-ups) ---------- */
+var mks = { items: [], unsub: null };
+const markupPrompt = (job, what, sheet, key) => `Do a mark-up on ${job}: ${what}.` + (sheet ? ` Drawing: ${sheet}.` : "") + (key ? ` Name it "${key}".` : "") + ` Follow docs/markup.md: restore the drawings from the hub, use the calibrated scale, draw the mark-up on the sheet with lengths and areas, and publish it to the hub's Mark-up tab.`;
+function renderMarkups() {
+  const list = $("mklist"); list.textContent = "";
+  const n = mks.items.length; $("t-mk-count").textContent = n; $("t-mk-count").hidden = !n;
+  $("mkempty").hidden = n > 0;
+  $("mkempty").textContent = current ? "No mark-ups yet. Request one above." : "Choose or save a project first.";
+  for (const m of [...mks.items].sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")))) {
+    const card = el("div", "tocard"), head = el("div", "tohead");
+    head.append(el("h4", null, m.name || m.id));
+    if (m.pdf_asset) { const a = el("a", "btn btn-line btn-sm", "Marked-up PDF"); a.href = "/_blob/" + encodeURIComponent(m.pdf_asset); a.target = "_blank"; a.rel = "noopener"; head.append(a); }
+    const body = el("div", "tobody");
+    if (m.notes) body.append(el("p", "lede", m.notes));
+    if ((m.items || []).length) {
+      const wrap = el("div", "tablewrap"), tb = el("table", "t");
+      tb.innerHTML = "<thead><tr><th>Item</th><th class='num'>Length (m)</th><th class='num'>Area (m²)</th></tr></thead>";
+      const tbody = el("tbody");
+      for (const it of m.items) { const tr = el("tr"); [it.label, it.length_m != null ? fmt(it.length_m) : "", it.area_m2 != null ? fmt(it.area_m2, 0) : ""].forEach((v, k) => tr.append(el("td", k ? "num" : null, v))); tbody.append(tr); }
+      tb.append(tbody); wrap.append(tb); body.append(wrap);
+    }
+    if ((m.sheets || []).length) {
+      const th = el("div", "thumbs");
+      for (const sh of m.sheets) {
+        const a = el("a"); if (sh.image_asset) { a.href = "/_blob/" + encodeURIComponent(sh.image_asset); a.target = "_blank"; a.rel = "noopener";
+          const img = el("img"); img.loading = "lazy"; img.alt = "Marked-up " + (sh.drawing || ""); img.src = a.href; a.append(img); }
+        a.append(el("span", null, sh.drawing || "Sheet " + sh.sheet)); th.append(a);
+      }
+      body.append(th);
+    }
+    card.append(head, body); list.append(card);
+  }
+  renderOverview();
+}
+function watchMarkups() {
+  if (mks.unsub) { try { mks.unsub(); } catch {} mks.unsub = null; }
+  mks.items = []; renderMarkups();
+  if (!db || !current) return;
+  mks.unsub = db.collection(`markups/${current}/items`).onSnapshot((snap) => { mks.items = snap.docs.map((d) => ({ id: d.id, ...d.data() })); renderMarkups(); }, () => {});
+}
+$("mk-go").addEventListener("click", () => {
+  const what = $("mk-what").value.trim(), sheet = $("mk-sheet").value.trim(), key = $("mk-key").value.trim();
+  if (!current) { $("mk-status").textContent = "Save the project facts first."; $("mk-status").className = "dz-status err"; return; }
+  if (!what) { $("mk-status").textContent = "Describe what to mark up, e.g. a 20 x 30 m site compound."; $("mk-status").className = "dz-status err"; $("mk-what").focus(); return; }
+  const prompt = markupPrompt(current, what, sheet, key);
+  $("mk-prompt").textContent = prompt; $("mk-fallback").hidden = true; $("mk-go").textContent = "Start mark-up";
+  startSession(`Mark-up ${key || ""}: ${current}`.replace("  ", " "), prompt, $("mk-status"), $("mk-fallback"), $("mk-go"));
+});
+$("mk-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("mk-prompt").textContent); $("mk-copy").textContent = "Copied"; setTimeout(() => $("mk-copy").textContent = "Copy", 1600); } catch {} });
+
+const TABS = ["overview", "drawings", "issues", "markup", "mk", "facts"];
+const TAB_HASH = { overview: "overview", drawings: "drawings", issues: "compliance", markup: "measure", mk: "markup", facts: "facts" };
+const TAB_NAME = { overview: "Overview", drawings: "Drawings", issues: "Compliance", markup: "Measure", mk: "Mark-up", facts: "Project facts" };
 function showTab(name, push) {
-  if (name === "compliance") name = "issues";
-  if (!TABS.includes(name)) name = "facts";
+  const back = Object.fromEntries(Object.entries(TAB_HASH).map(([k, v]) => [v, k]));
+  if (back[name]) name = back[name];
+  if (!TABS.includes(name)) name = "overview";
   for (const t of TABS) {
     const b = $("t-" + t); b.setAttribute("aria-selected", t === name ? "true" : "false"); b.tabIndex = t === name ? 0 : -1;
     $("tab-" + t).hidden = t !== name;
   }
+  $("pg-eyebrow").textContent = TAB_NAME[name];
   $("bar").hidden = name !== "facts";
   $("work").classList.toggle("no-bar", name !== "facts");
-  if (push && location.hash !== "#" + name) { try { history.replaceState(null, "", "#" + name); } catch { location.hash = name; } }
+  const h = TAB_HASH[name];
+  if (push && location.hash !== "#" + h) { try { history.replaceState(null, "", "#" + h); } catch { location.hash = h; } }
 }
 TABS.forEach((t, i) => {
   const b = $("t-" + t);
   b.addEventListener("click", () => showTab(t, true));
   b.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const n = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length]; showTab(n, true); $("t-" + n).focus();
+    if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(e.key)) return;
+    e.preventDefault();
+    const fwd = e.key === "ArrowDown" || e.key === "ArrowRight";
+    const n = TABS[(i + (fwd ? 1 : TABS.length - 1)) % TABS.length]; showTab(n, true); $("t-" + n).focus();
   });
 });
+/* project switcher */
+function closeProj() { $("proj-pop").hidden = true; $("proj-btn").setAttribute("aria-expanded", "false"); }
+$("proj-btn").addEventListener("click", (e) => { e.stopPropagation(); const open_ = $("proj-pop").hidden; $("proj-pop").hidden = !open_; $("proj-btn").setAttribute("aria-expanded", String(open_)); });
+document.addEventListener("click", (e) => { if (!$("proj-pop").hidden && !$("proj-pop").contains(e.target)) closeProj(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("proj-pop").hidden) { closeProj(); $("proj-btn").focus(); } });
+$("goto-issues").addEventListener("click", () => showTab("issues", true));
+$("goto-mk").addEventListener("click", () => showTab("mk", true));
+/* overview */
+function renderOverview() {
+  if (!$("ov-dr-big")) return;
+  const files = (state.index && state.index.files) || [];
+  const sheets = files.filter((f) => f.path.startsWith("drawings/")).reduce((t, f) => t + (f.pages_selected || f.pages_total || 0), 0);
+  const reps = files.filter((f) => f.path.startsWith("reports/")).length;
+  const setPill = (id, cls, t) => { const p = $(id); p.className = "pill " + cls; p.textContent = t; };
+  $("ov-dr-big").innerHTML = ""; $("ov-dr-big").append(document.createTextNode(sheets ? String(sheets) : "–"), el("small", null, sheets ? " sheets stored" : ""));
+  $("ov-dr-text").textContent = files.length ? `${files.length} file(s)${reps ? `, including ${reps} consultant report(s)` : ""}.` : "Upload the pack once; every tool uses it.";
+  setPill("ov-dr-pill", files.length ? "ok" : "idle", files.length ? "Stored" : "None yet");
+  $("t-drawings-count").textContent = files.length; $("t-drawings-count").hidden = !files.length;
+  const n = iss.items.length;
+  $("ov-co-big").innerHTML = ""; $("ov-co-big").append(document.createTextNode(n ? String(n) : "–"), el("small", null, n ? " issues to action" : ""));
+  const mix = $("ov-co-mix"); mix.textContent = "";
+  for (const st of ST) { const c = iss.items.filter((f) => f.status === st.k).length; if (c) { const sp = el("span"); sp.style.width = (100 * c / n) + "%"; sp.style.background = "#" + st.fg; mix.append(sp); } }
+  mix.hidden = !n;
+  setPill("ov-co-pill", n ? "warn" : "idle", n ? "Issues found" : "Not run");
+  const tot = to.items.reduce((t, x) => t + (x.total_length_m || 0), 0);
+  $("ov-me-big").innerHTML = ""; $("ov-me-big").append(document.createTextNode(to.items.length ? fmt(tot) + " m" : "–"), el("small", null, to.items.length ? " across " + to.items.length + " take-off(s)" : ""));
+  $("ov-me-text").textContent = to.items.length ? to.items.map((x) => `${x.key || x.id}: ${x.name || ""}`).join(" · ") : "Quantities measured from calibrated drawings.";
+  setPill("ov-me-pill", to.items.length ? "ok" : "idle", to.items.length ? to.items.length + " take-off(s)" : "No take-offs");
+  const mk = (typeof mks !== "undefined" ? mks.items : []);
+  $("ov-mk-big").innerHTML = ""; $("ov-mk-big").append(document.createTextNode(mk.length ? String(mk.length) : "–"), el("small", null, mk.length ? " mark-up(s)" : ""));
+  setPill("ov-mk-pill", mk.length ? "ok" : "idle", mk.length ? "Ready" : "None yet");
+}
 window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 
 renderAll(); paintControls();
