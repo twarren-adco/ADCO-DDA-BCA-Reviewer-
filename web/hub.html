@@ -484,6 +484,8 @@ tr.tot td { font-weight: 700 }
 .ed-tot { margin-top: 8px }
 .ed-hint { margin: auto 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2) }
 @media (max-width: 900px) { .ed-main { grid-template-columns: 70px minmax(0, 1fr) } .ed-side { display: none } .ed-tool span { display: none } }
+
+td.acts { white-space: nowrap } td.acts .btn + .btn { margin-left: 6px }
 </style>
 
 <div class="app">
@@ -661,7 +663,7 @@ tr.tot td { font-weight: 700 }
         </div>
         <div id="staging" hidden>
           <div class="tablewrap"><table class="t">
-            <thead><tr><th>File</th><th class="num">Size</th><th class="num">Sheets</th><th>Sheets to store</th><th class="num">Est. size</th><th></th></tr></thead>
+            <thead><tr><th>File</th><th>Type</th><th class="num">Size</th><th class="num">Sheets</th><th>Sheets to store</th><th class="num">Est. size</th><th></th></tr></thead>
             <tbody id="stageRows"></tbody></table></div>
           <p class="muted" style="margin:8px 0 0">Type page numbers and ranges, e.g. <span class="mono">3, 7-12, 40</span>, or <span class="mono">all</span>.</p>
           <div class="row" style="margin-top:10px">
@@ -1028,11 +1030,14 @@ function paintFiles() {
       if (i === 3) td.className = "num";
       tr.appendChild(td);
     });
-    const td = document.createElement("td");
+    const td = document.createElement("td"); td.className = "acts";
+    const mv = document.createElement("button"); mv.className = "btn btn-line btn-sm"; mv.type = "button";
+    mv.textContent = folder === "reports" ? "Move to drawings" : "Move to reports"; mv.disabled = state.busy;
+    mv.onclick = () => moveFile(f, folder === "reports" ? "drawings" : "reports");
     const b = document.createElement("button"); b.className = "btn btn-line btn-sm"; b.type = "button"; b.textContent = "Remove";
     b.disabled = state.busy;
     b.onclick = () => askConfirm(`Remove ${rest.join("/")}?`, () => removeFiles([f]));
-    td.appendChild(b); tr.appendChild(td); body.appendChild(tr);
+    td.append(mv, b); tr.appendChild(td); body.appendChild(tr);
   }
   $("totals").textContent = `${files.length} file(s), ${human(total)} stored for this job` +
     (state.index.updated_at ? ` · last change ${new Date(state.index.updated_at).toLocaleString()}` : "");
@@ -1050,6 +1055,7 @@ async function loadIndex() {
   const data = snap.exists ? snap.data() : null;
   state.index = data && Array.isArray(data.files) ? { files: data.files.map((f) => JSON.parse(JSON.stringify(f))), updated_at: data.updated_at } : { files: [] };
   paintFiles(); paintControls();
+  if (typeof pickers !== "undefined") try { pickers.forEach((p) => p.render()); } catch {}
   if (!$("tab-issues").hidden) try { prepRun(); } catch {}
 }
 async function writeIndex(files) {
@@ -1080,7 +1086,7 @@ async function stage(list) {
   const pdfs = list.filter((x) => /\.pdf$/i.test(x.file.name));
   if (!pdfs.length) { setStatus("Only PDF files can be stored. Export drawings to PDF first.", "err"); return; }
   state.busy = true; paintControls();
-  const dest = document.querySelector('input[name="dest"]:checked').value;
+  const dflt = document.querySelector('input[name="dest"]:checked').value;
   try {
     for (let i = 0; i < pdfs.length; i++) {
       const { file, rel } = pdfs[i];
@@ -1092,6 +1098,7 @@ async function stage(list) {
         pages = doc.getPageCount();
       } catch (e) { err = ""; }
       // A PDF the page can't open (damaged, unusual encryption) is still stored, whole.
+      const dest = REPORT_NAME.test(file.name) ? "reports" : dflt;   // a consultant report by its name, else the choice above
       state.staged.push({ file, rel, dest, pages, err, whole: pages === null, sel: "all" });
     }
     setStatus(`Choose which sheets to store, then press Store selected sheets.`);
@@ -1099,6 +1106,7 @@ async function stage(list) {
   finally { state.busy = false; paintStage(); paintControls(); }
 }
 
+const REPORT_NAME = /report|\bfer\b|fire engineer|\bbca\b|\bdda\b|assessment|fire safety strategy/i;
 function estimate(s) {
   if (s.whole) return s.file.size > CHUNK_LIMIT ? s.file.size * 4 / 3 : s.file.size;
   if (!s.pages) return 0;
@@ -1111,6 +1119,9 @@ function paintStage() {
   state.staged.forEach((s, k) => {
     const tr = document.createElement("tr");
     const td1 = document.createElement("td"); td1.textContent = s.rel; tr.appendChild(td1);
+    const tdT = document.createElement("td"); const ty = document.createElement("select"); ty.className = "pages"; ty.setAttribute("aria-label", `Type of ${s.rel}`);
+    for (const [v, t] of [["drawings", "Drawing"], ["reports", "Consultant report"]]) { const o = document.createElement("option"); o.value = v; o.textContent = t; o.selected = s.dest === v; ty.append(o); }
+    ty.onchange = () => { s.dest = ty.value; }; tdT.append(ty); tr.appendChild(tdT);
     const td2 = document.createElement("td"); td2.className = "num"; td2.textContent = human(s.file.size); tr.appendChild(td2);
     const td3 = document.createElement("td"); td3.className = "num"; td3.textContent = s.pages ?? "–"; tr.appendChild(td3);
     const td4 = document.createElement("td");
@@ -1252,6 +1263,16 @@ async function deleteStorage(f) {
     const worker = async () => { while (next < tasks.length) { const t = tasks[next++]; await withRetry(t); } };
     await Promise.all(Array.from({ length: Math.min(LEGACY_POOL, tasks.length) }, worker));
   }
+}
+async function moveFile(f, to) {   // drawings <-> consultant reports: only the index changes, the stored file stays
+  const path = to + "/" + f.path.split("/").slice(1).join("/");
+  if (state.index.files.some((x) => x.path === path)) { setStatus(`There is already a file called ${path}. Remove one first.`, "err"); return; }
+  state.busy = true; paintControls(); paintFiles();
+  try {
+    await writeIndex(state.index.files.map((x) => x.file_id === f.file_id ? { ...x, path } : x));
+    setStatus(`Moved to ${to === "reports" ? "consultant reports" : "drawings"}: ${path.split("/").pop()}.`, "ok");
+  } catch (e) { setStatus(explain(e), "err"); }
+  finally { state.busy = false; await loadIndex().catch(() => {}); paintControls(); }
 }
 async function removeFiles(files) {
   state.busy = true; paintControls(); paintFiles();
@@ -1744,8 +1765,8 @@ function repLoad() {
 // The ticks are saved per project in the page database (jobs/<job>/files/_reports), so everyone sees the same
 // answers; this browser keeps a copy so the page can show them before the database answers.
 const repDoc = { job: null, unsub: null, last: null, timer: null };
-const repPack = (st) => ({ sel: { fer: [...st.fer], bca: [...st.bca], dda: [...st.dda] }, tags: st.tags, touched: [...st.touched] });
-function repUnpack(d) { return { fer: new Set(d.sel?.fer || []), bca: new Set(d.sel?.bca || []), dda: new Set(d.sel?.dda || []), tags: d.tags || {}, touched: new Set(d.touched || []) }; }
+const repPack = (st) => ({ sel: { fer: [...st.fer], bca: [...st.bca], dda: [...st.dda] }, tags: st.tags, touched: [...st.touched], ...(st.known ? { known: st.known } : {}) });
+function repUnpack(d) { return { fer: new Set(d.sel?.fer || []), bca: new Set(d.sel?.bca || []), dda: new Set(d.sel?.dda || []), tags: d.tags || {}, touched: new Set(d.touched || []), known: d.known || null }; }
 function repSave() {
   const st = repSel[current]; if (!st) return;
   const body = JSON.stringify(repPack(st));
@@ -1806,7 +1827,13 @@ function paintReps() {
   }
   // forget files that are no longer stored, then tick recognised reports in rows nobody has answered yet
   for (const [k] of REP_TYPES) for (const p of [...sel[k]]) if (p !== "none" && !files.includes(p)) sel[k].delete(p);
-  for (const [k] of REP_TYPES) if (!sel.touched.has(k) && !sel[k].size) files.filter((p) => roleOf(p) === k).forEach((p) => sel[k].add(p));
+  // tick recognised reports: all of them in rows nobody has answered, and new arrivals in any row not answered "none"
+  const fresh = sel.known ? files.filter((p) => !sel.known.includes(p)) : [];
+  for (const [k] of REP_TYPES) {
+    if (!sel[k].size) files.filter((p) => roleOf(p) === k).forEach((p) => sel[k].add(p));   // unanswered rows
+    else if (!sel[k].has("none")) fresh.filter((p) => roleOf(p) === k).forEach((p) => sel[k].add(p));
+  }
+  if (files.length) sel.known = [...files];
   repSave();
   for (const [k, name] of REP_TYPES) {
     const s = sel[k];
@@ -2231,16 +2258,20 @@ function makePicker(id, opts) {
     // group by the file each sheet came from; a file opens to show its sheets
     const groups = new Map();
     for (const r of rows) { const f = r[5] || "Other drawings"; if (!groups.has(f)) groups.set(f, { all: 0, hits: [] }); groups.get(f).all++; }
-    for (const r of shown) groups.get(r[5] || "Other drawings").hits.push(r);
+    // drawings stored since Claude last indexed the sheets: offered as whole files until then
+    const stored = ((state.index && state.index.files) || []).filter((f) => f.path.startsWith("drawings/")).map((f) => f.path.slice(9));
+    for (const n of stored) if (!groups.has(n) && (!t || n.toLowerCase().includes(t))) groups.set(n, { all: 0, hits: [], fresh: true });
+    for (const n of [...groups.keys()]) if (stored.length && !stored.includes(n) && !groups.get(n).fresh && n !== "Other drawings") groups.delete(n);   // no longer stored
+    for (const r of shown) { const g = groups.get(r[5] || "Other drawings"); if (g) g.hits.push(r); }
     let any = false, budget = 400;
     for (const [name, g] of groups) {
-      if (t && !g.hits.length) continue;
+      if (t && !g.hits.length && !g.fresh) continue;
       any = true;
       const isOpen = st.open.has(name) || (!!t && g.hits.length > 0);
       const head = el("div", "pk-file");
       const tog = el("button", "pk-tog"); tog.type = "button"; tog.setAttribute("aria-expanded", String(isOpen));
       tog.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-      tog.append(el("span", "pk-fn", name), el("span", "pk-fc", t || st.only ? `${g.hits.length} of ${g.all} sheets` : `${g.all} sheets`));
+      tog.append(el("span", "pk-fn", name), el("span", "pk-fc", g.fresh ? "new · whole file only for now" : t || st.only ? `${g.hits.length} of ${g.all} sheets` : `${g.all} sheets`));
       tog.onclick = () => { st.open.has(name) ? st.open.delete(name) : st.open.add(name); if (t && isOpen) { st.q = ""; q.value = ""; st.open.delete(name); } render(); };
       const whole = el("label", "pk-whole"); const cb = el("input"); cb.type = "checkbox"; cb.checked = st.files.has(name);
       cb.onchange = () => { cb.checked ? st.files.add(name) : st.files.delete(name); render(); };
@@ -2248,7 +2279,8 @@ function makePicker(id, opts) {
       head.append(tog, whole); list.append(head);
       if (isOpen) {
         const box = el("div", "pk-group");
-        if (!g.hits.length) box.append(el("div", "pk-empty", st.only ? "No measurable sheets in this file. Untick \u201cMeasurable sheets only\u201d to see the rest." : "No sheets match."));
+        if (g.fresh) box.append(el("div", "pk-empty", "Just stored. Pick the whole file now; its sheets are listed once Claude has indexed it (the scale check)."));
+        else if (!g.hits.length) box.append(el("div", "pk-empty", st.only ? "No measurable sheets in this file. Untick \u201cMeasurable sheets only\u201d to see the rest." : "No sheets match."));
         for (const r of g.hits.slice(0, budget)) box.append(sheetRow(r, false));
         if (g.hits.length > budget) box.append(el("div", "pk-more", `Showing ${budget} of ${g.hits.length}. Search to narrow it down.`));
         list.append(box);
@@ -2272,7 +2304,7 @@ function makePicker(id, opts) {
     empty: () => !st.files.size && !loose().length,
     sheets: () => st.files.size ? [] : loose().filter((r) => r[3] !== "file"),
     describe: () => [
-      ...[...st.files].map((f) => `the whole file "${f}" (${sheetsDoc.rows.filter((r) => r[5] === f).length} sheets)`),
+      ...[...st.files].map((f) => { const n = sheetsDoc.rows.filter((r) => r[5] === f).length; return `the whole file "${f}" (${n ? n + " sheets" : "not indexed yet: index it first"})`; }),
       ...loose().map((r) => r[3] === "file" ? `the file "${r[1]}"` : `sheet ${r[0]} (${r[1] || "no number"} ${r[2]})`),
     ].join("; "),
   };
