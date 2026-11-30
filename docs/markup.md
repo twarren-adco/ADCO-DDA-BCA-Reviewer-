@@ -11,7 +11,8 @@ session draws it. Drawing directly on the page is the next step.
 
 ## When a request comes in
 
-A request reads like "Do a mark-up on <job>: <what>. Drawing: <sheet>. Name it <name>".
+A request reads like "Do a mark-up on <job>: <what>. Drawing: sheet 3 (PLA-AR-OA-0002 SITE PLAN). Name it <name>".
+The sheet numbers are the job's sheet index numbers (the hub's drawing picker).
 
 1. **Restore and calibrate.** Restore the drawings from the hub (CLAUDE.md).
    Use only a sheet with a confirmed whole-sheet scale (`output/calibration.jsonl`);

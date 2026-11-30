@@ -354,6 +354,24 @@ body { background: var(--ground) }
   .bar { left: 0 }
   .main { padding-left: max(16px, env(safe-area-inset-left, 0px)) }
 }
+
+.picker { border: 1.5px solid var(--line); border-radius: 10px; background: var(--field); display: grid; min-width: 0 }
+.pk-tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px; border-bottom: 1px solid var(--line) }
+.pk-tools input[type=search] { flex: 1 1 220px; min-width: 0; font: 14px var(--sans); padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink) }
+.pk-tools .chk { display: flex; gap: 6px; align-items: center; font-size: 13px }
+.pk-tools .chk input { accent-color: var(--adco); width: 16px; height: 16px }
+.pk-count { font: 700 12.5px var(--sans); color: var(--adco); margin-left: auto }
+.pk-list { max-height: 300px; overflow-y: auto }
+.pk-row { display: grid; grid-template-columns: 22px 150px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font: 400 13.5px/1.3 var(--sans); letter-spacing: 0; color: var(--ink); cursor: pointer }
+@media (max-width: 640px) { .pk-row { grid-template-columns: 22px minmax(0, 1fr) auto } .pk-row .pk-dn { grid-column: 2 } .pk-row .pk-t { grid-column: 2 } }
+.pk-row:last-child { border-bottom: 0 }
+.pk-row:hover { background: var(--ground) }
+.pk-row input { width: 16px; height: 16px; accent-color: var(--adco); margin: 0 }
+.pk-row .pk-dn { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.pk-row .pk-t { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.pk-b { font: 700 11px/1 var(--sans); padding: 4px 7px; border-radius: 5px; white-space: nowrap }
+.pk-b.scale { color: var(--ok); background: var(--ok-bg) } .pk-b.text, .pk-b.image { color: var(--idle); background: var(--idle-bg) } .pk-b.noscale { color: var(--warn); background: var(--warn-bg) }
+.pk-more, .pk-empty { padding: 10px 12px; font-size: 12.5px; color: var(--ink-2) }
 </style>
 
 <div class="app">
@@ -505,8 +523,11 @@ body { background: var(--ground) }
             <input type="text" id="to-what" placeholder="e.g. All blockwork walls (BW- wall types) on the wall setout plans"></div>
           <div class="f"><label for="to-key">Key on the drawings</label>
             <input type="text" id="to-key" placeholder="e.g. BW1" maxlength="20"></div>
-          <div class="f"><label for="to-sheets">Sheets or areas (optional)</label>
-            <input type="text" id="to-sheets" placeholder="e.g. Building RAC, all levels"></div>
+          <div class="f"><label for="to-note">Notes (optional)</label>
+            <input type="text" id="to-note" placeholder="e.g. include basement walls, exclude lift cores"></div>
+          <div class="f wide"><span class="lab">Drawings to measure</span>
+            <div class="picker" id="to-pick"></div>
+            <span class="hint">Pick the sheets that show the element once, e.g. the wall setout plans. Leave empty and Claude picks them.</span></div>
         </div>
         <div class="row"><button class="btn btn-primary" id="to-go" type="button">Start take-off</button></div>
         <div class="dz-status" id="to-status" role="status" aria-live="polite"></div>
@@ -526,10 +547,10 @@ body { background: var(--ground) }
         <div class="grid">
           <div class="f wide"><label for="mk-what">What to mark up</label>
             <textarea id="mk-what" placeholder="e.g. Site compound 20 x 30 m off Lorien Way near the north-east corner; perimeter fencing around the Stage 1 boundary with gates at Lorien Way"></textarea></div>
-          <div class="f"><label for="mk-sheet">Drawing to mark up</label>
-            <input type="text" id="mk-sheet" placeholder="e.g. Site plan PLA-AR-OA-0002"></div>
           <div class="f"><label for="mk-key">Name for this mark-up</label>
             <input type="text" id="mk-key" placeholder="e.g. Site establishment" maxlength="40"></div>
+          <div class="f wide"><span class="lab">Drawing(s) to mark up</span>
+            <div class="picker" id="mk-pick"></div></div>
         </div>
         <div class="row"><button class="btn btn-primary" id="mk-go" type="button">Start mark-up</button></div>
         <div class="dz-status" id="mk-status" role="status" aria-live="polite"></div>
@@ -791,6 +812,7 @@ const freeBytes = () => state.usage ? Math.max(0, state.usage.maxBytes - state.u
 /* ---------- controls ---------- */
 function canUpload() { return !!(state.db && state.assets && state.job && $("classified").checked && !state.busy); }
 function paintControls() {
+  if (typeof pickers !== "undefined" && !sheetsDoc.rows.length) try { pickers.forEach((p) => p.render()); } catch {}
   if (typeof renderOverview === "function") try { renderOverview(); } catch {}
   const ok = canUpload();
   $("drop").setAttribute("aria-disabled", ok ? "false" : "true");
@@ -1176,6 +1198,7 @@ function projectChanged() {
   watchIssues();
   watchTakeoffs();
   watchMarkups();
+  watchSheets();
 }
 function open(id) {
   const changed = current !== id;
@@ -1674,7 +1697,8 @@ async function startSession(title, prompt, st, fb, go) {
 }
 $("goto-markup").addEventListener("click", () => { showTab("markup", true); $("tab-markup").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("to-go").addEventListener("click", () => {
-  const what = $("to-what").value.trim(), key = $("to-key").value.trim(), sheets = $("to-sheets").value.trim();
+  const what = $("to-what").value.trim(), key = $("to-key").value.trim(), note = $("to-note").value.trim();
+  const sheets = [pickers[0].describe() ? "only these drawings: " + pickers[0].describe() : "", note].filter(Boolean).join(". ");
   if (!current) { $("to-status").textContent = "Save the project facts first."; $("to-status").className = "dz-status err"; return; }
   if (!what) { $("to-status").textContent = "Say what to measure, e.g. all blockwork walls."; $("to-status").className = "dz-status err"; $("to-what").focus(); return; }
   const prompt = takeoffPrompt(current, what, key, sheets);
@@ -1684,6 +1708,62 @@ $("to-go").addEventListener("click", () => {
 $("to-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("to-prompt").textContent); $("to-copy").textContent = "Copied"; setTimeout(() => $("to-copy").textContent = "Copy", 1600); } catch {} });
 
 /* ---------- tabs ---------- */
+/* ---------- drawing picker (Measure and Mark-up) ---------- */
+var sheetsDoc = { rows: [], unsub: null };
+const KIND = { scale: "", text: "Read as text", image: "Image", noscale: "No scale" };
+function makePicker(id, opts) {
+  const root = $(id), st = { sel: new Map(), q: "", only: true };
+  root.innerHTML = "";
+  const tools = el("div", "pk-tools");
+  const q = el("input"); q.type = "search"; q.placeholder = "Search drawing number or title, e.g. wall setout"; q.setAttribute("aria-label", "Search drawings");
+  const only = el("label", "chk"); const oc = el("input"); oc.type = "checkbox"; oc.checked = true; only.append(oc, document.createTextNode("Measurable sheets only"));
+  const all = el("button", "btn btn-line btn-sm", "Select all shown"); all.type = "button";
+  const clr = el("button", "btn btn-line btn-sm", "Clear"); clr.type = "button";
+  const count = el("span", "pk-count");
+  tools.append(q, only, all, clr, count);
+  const list = el("div", "pk-list"); list.setAttribute("role", "group"); list.setAttribute("aria-label", opts.label);
+  root.append(tools, list);
+  let shown = [];
+  const fallback = () => ((state.index && state.index.files) || []).filter((f) => f.path.startsWith("drawings/"))
+    .map((f) => [f.path, f.path.split("/").pop(), (f.pages_total ? f.pages_total + " sheets" : "whole file") + " · sheet titles appear once Claude has indexed the drawings", "file", null]);
+  function render() {
+    const rows = sheetsDoc.rows.length ? sheetsDoc.rows : fallback();
+    const isFiles = !sheetsDoc.rows.length;
+    only.hidden = isFiles;
+    const t = st.q.toLowerCase();
+    shown = rows.filter((r) => (isFiles || !st.only || r[3] === "scale") && (!t || (r[1] + " " + r[2] + " " + r[0]).toLowerCase().includes(t)));
+    list.textContent = "";
+    if (!rows.length) { list.append(el("div", "pk-empty", current ? "No drawings stored yet. Upload them in Drawings first." : "Choose a project first.")); }
+    else if (!shown.length) list.append(el("div", "pk-empty", "No drawings match."));
+    for (const r of shown.slice(0, 250)) {
+      const lab = el("label", "pk-row"); const cb = el("input"); cb.type = "checkbox"; cb.checked = st.sel.has(String(r[0]));
+      cb.onchange = () => { cb.checked ? st.sel.set(String(r[0]), r) : st.sel.delete(String(r[0])); upd(); };
+      const badge = r[3] === "file" ? el("span", "pk-b text", "File") : el("span", "pk-b " + r[3], r[3] === "scale" ? "1:" + r[4] : KIND[r[3]]);
+      lab.append(cb, el("span", "pk-dn", r[1] || "Sheet " + r[0]), el("span", "pk-t", r[2] + (isFiles ? "" : " · sheet " + r[0])), badge);
+      list.append(lab);
+    }
+    if (shown.length > 250) list.append(el("div", "pk-more", `Showing 250 of ${shown.length}. Narrow the search to see the rest.`));
+    upd();
+  }
+  function upd() { count.textContent = st.sel.size ? st.sel.size + " selected" : "None selected"; }
+  q.oninput = () => { st.q = q.value; render(); };
+  oc.onchange = () => { st.only = oc.checked; render(); };
+  all.onclick = () => { shown.forEach((r) => st.sel.set(String(r[0]), r)); render(); };
+  clr.onclick = () => { st.sel.clear(); render(); };
+  return {
+    render, clear: () => { st.sel.clear(); q.value = ""; st.q = ""; render(); },
+    picked: () => [...st.sel.values()],
+    describe: () => [...st.sel.values()].map((r) => r[3] === "file" ? `file "${r[1]}"` : `sheet ${r[0]} (${r[1] || "no number"} ${r[2]})`).join("; "),
+  };
+}
+var pickers = [makePicker("to-pick", { label: "Drawings to measure" }), makePicker("mk-pick", { label: "Drawings to mark up" })];
+function watchSheets() {
+  if (sheetsDoc.unsub) { try { sheetsDoc.unsub(); } catch {} sheetsDoc.unsub = null; }
+  sheetsDoc.rows = []; pickers.forEach((p) => p.clear());
+  if (!db || !current) return;
+  sheetsDoc.unsub = db.doc(`jobs/${current}/files/_sheets`).onSnapshot((d) => { sheetsDoc.rows = d.exists && Array.isArray(d.data().rows) ? d.data().rows : []; pickers.forEach((p) => p.render()); }, () => {});
+}
+
 /* ---------- mark-up (site plan and drawing mark-ups) ---------- */
 var mks = { items: [], unsub: null };
 const markupPrompt = (job, what, sheet, key) => `Do a mark-up on ${job}: ${what}.` + (sheet ? ` Drawing: ${sheet}.` : "") + (key ? ` Name it "${key}".` : "") + ` Follow docs/markup.md: restore the drawings from the hub, use the calibrated scale, draw the mark-up on the sheet with lengths and areas, and publish it to the hub's Mark-up tab.`;
@@ -1725,9 +1805,10 @@ function watchMarkups() {
   mks.unsub = db.collection(`markups/${current}/items`).onSnapshot((snap) => { mks.items = snap.docs.map((d) => ({ id: d.id, ...d.data() })); renderMarkups(); }, () => {});
 }
 $("mk-go").addEventListener("click", () => {
-  const what = $("mk-what").value.trim(), sheet = $("mk-sheet").value.trim(), key = $("mk-key").value.trim();
+  const what = $("mk-what").value.trim(), key = $("mk-key").value.trim(), sheet = pickers[1].describe();
   if (!current) { $("mk-status").textContent = "Save the project facts first."; $("mk-status").className = "dz-status err"; return; }
   if (!what) { $("mk-status").textContent = "Describe what to mark up, e.g. a 20 x 30 m site compound."; $("mk-status").className = "dz-status err"; $("mk-what").focus(); return; }
+  if (!sheet) { $("mk-status").textContent = "Pick the drawing to mark up."; $("mk-status").className = "dz-status err"; return; }
   const prompt = markupPrompt(current, what, sheet, key);
   $("mk-prompt").textContent = prompt; $("mk-fallback").hidden = true; $("mk-go").textContent = "Start mark-up";
   startSession(`Mark-up ${key || ""}: ${current}`.replace("  ", " "), prompt, $("mk-status"), $("mk-fallback"), $("mk-go"));

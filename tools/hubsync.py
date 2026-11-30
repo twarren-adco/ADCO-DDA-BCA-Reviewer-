@@ -7,6 +7,8 @@ hubsync.py - publish a job's issues to the Issues tab of the Compliance Pre-chec
          then put each returned asset id into findings.json as "evidence_asset"
   python3 tools/hubsync.py items <job>      # 2. write one JSON per issue + the register header
       -> ArtifactData batch on the hub (prints the writes to send)
+  python3 tools/hubsync.py sheets <job>     # sheet list for the Measure / Mark-up drawing pickers
+      -> ArtifactData set on jobs/<job>/files/_sheets
 
 Items live at registers/<job>/items/<id>; the header at registers/<job>.
 Compliant rows are left out, as in the register. Items in the hub that are no
@@ -69,11 +71,41 @@ def cmd_items(a):
           "delete items no longer in findings.json). Batches hold at most 50 writes.")
 
 
+def cmd_sheets(a):
+    """Sheet list for the hub's drawing pickers: jobs/<job>/files/_sheets."""
+    base = ROOT / "projects" / a.job / "output"
+    idx = json.loads((base / "sheet-index.json").read_text())
+    cal = {}
+    cj = base / "calibration.jsonl"
+    if cj.exists():
+        cal = {json.loads(l)["sheet"]: json.loads(l) for l in cj.read_text().splitlines() if l.strip()}
+    def kind(v):
+        if v.startswith(("CALIBRATED", "PRINTED SCALE")):
+            return "scale"
+        if v.startswith(("SCHEDULE", "NOTHING TO MEASURE")):
+            return "text"
+        if v.startswith("SCAN"):
+            return "image"
+        return "noscale"
+    rows = []
+    for r in sorted(idx, key=lambda r: r["sheet"]):
+        c = cal.get(r["sheet"], {}); v = c.get("verdict") or ""
+        rows.append([r["sheet"], r.get("drawing") or "", (r.get("title") or "")[:70], kind(v),
+                     int(c["calibrated_scale"]) if c.get("calibrated_scale") else None])
+    out = ROOT / ".tmp" / "hubsync" / a.job; out.mkdir(parents=True, exist_ok=True)
+    p = out / "sheets.json"
+    p.write_text(json.dumps({"cols": ["sheet", "drawing", "title", "kind", "scale"], "rows": rows,
+                             "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}, separators=(",", ":")))
+    print(f"{len(rows)} sheets, {p.stat().st_size // 1024} KB -> {p}")
+    print(json.dumps({"op": "set", "collection": f"jobs/{a.job}/files", "doc_id": "_sheets", "file_path": str(p)}))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("evidence"); s.add_argument("job"); s.set_defaults(f=cmd_evidence)
     s = sub.add_parser("items"); s.add_argument("job"); s.set_defaults(f=cmd_items)
+    s = sub.add_parser("sheets"); s.add_argument("job"); s.set_defaults(f=cmd_sheets)
     a = ap.parse_args(); a.f(a)
 
 

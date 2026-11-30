@@ -57,7 +57,9 @@ assessment, access audit or certification. Never describe it as one.
    geometry measurement. For a whole job: `sheetindex.py`, `calibrate_all.py`,
    (which also tries level heads and skips schedule tables), then `grids.py learn`
    and `grids.py check` for sheets with no dimensions, then `sheetmatch.py <job>`,
-   then `printedscale.py --job <job>` for whatever is left. `SCHEDULE` and
+   then `printedscale.py --job <job>` for whatever is left. Then publish the
+   sheet list for the hub's drawing pickers: `hubsync.py sheets <job>` and send
+   the printed write with ArtifactData. `SCHEDULE` and
    `NOTHING TO MEASURE` sheets (tables, covers, registers, legends, blank
    sheets) are read as text. If calibration is `UNRELIABLE`, has multiple scales and
    no region, or the sheet is a scan, do not measure geometry on it. Log every
@@ -241,7 +243,7 @@ python3 tools/drawing.py segments <pdf> -p N --near x,y --scale 50
 python3 tools/drawing.py measure x1,y1 x2,y2 --scale 50
 python3 tools/standards.py index | list | search "phrase" [--doc 1428] | page <doc> <n>
 python3 tools/register.py output/findings.json output/<job>-compliance-register.xlsx --job <job>
-python3 tools/hubsync.py evidence|items <job>             # publish issues and drawing crops to the hub's Issues tab
+python3 tools/hubsync.py evidence|items|sheets <job>      # publish issues, drawing crops and the sheet list to the hub
 python3 tools/dropzone.py list|restore --from .tmp/dz/<job> [--job <job>] [--only PATH ...]
 python3 tools/progress.py init|status|mark|section|handover <job> ...
 python3 tools/sheetindex.py <job>                         # one row per sheet: drawing no., title, rev, scale, vector/image

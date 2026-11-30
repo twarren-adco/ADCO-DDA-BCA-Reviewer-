@@ -24,7 +24,9 @@ Scope: <sheets>". Then:
    - **type tags** on the element (BW-090, BW-190 ...): used to type each wall;
    - **hatching or line style** only: not automated yet. Say so and propose a
      method before measuring.
-3. **Pick the sheets.** Use the plans that show the element once: zone sheets,
+3. **Pick the sheets.** If the request lists drawings ("only these drawings:
+   sheet 378 ..."), measure exactly those (`--sheets 378,379,...`) and report any
+   of them that has no confirmed scale. Otherwise use the plans that show the element once: zone sheets,
    not the overall sheets that repeat them, so nothing is counted twice. Only
    sheets with a confirmed whole-sheet scale are measured; others are listed as
    skipped with the reason.
