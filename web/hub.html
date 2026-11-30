@@ -496,9 +496,9 @@ body { background: var(--ground) }
     <div class="panel" id="tab-issues" role="tabpanel" aria-labelledby="t-issues" hidden>
       <div class="row between">
         <p class="lede" id="iss-lede">Issues Claude found in the drawings. Only items that need action are listed.</p>
-        <div class="row"><button class="btn btn-line" id="run-btn" type="button">Run review</button><button class="btn btn-primary" id="xlsx-btn" type="button" disabled>Download Excel</button></div>
+        <div class="row"><button class="btn btn-primary" id="xlsx-btn" type="button" disabled>Download Excel</button></div>
       </div>
-      <div class="runbox" id="runbox" hidden>
+      <div class="runbox" id="runbox">
         <h3>Run the compliance review</h3>
         <p class="lede">This starts a Claude Code session for <b id="run-job"></b>. It restores the drawings stored here, reads the project facts, checks the scale of every sheet, reviews the drawings against the checklist, and publishes the issues to the Issues tab, where you can download the Excel register. A full pack takes a while; you can close this page and come back.</p>
         <ul class="checks" id="run-checks"></ul>
@@ -507,7 +507,6 @@ body { background: var(--ground) }
           <span class="hint">Leave empty to review the whole pack, or pick a file or sheets, e.g. the GA plans and wet areas first.</span></div>
         <div class="row">
           <button class="btn btn-primary" id="run-go" type="button">Start review</button>
-          <button class="btn btn-line" id="run-cancel" type="button">Cancel</button>
         </div>
         <div class="dz-status" id="run-status" role="status" aria-live="polite"></div>
         <div id="run-fallback" hidden>
@@ -888,6 +887,7 @@ async function loadIndex() {
   const data = snap.exists ? snap.data() : null;
   state.index = data && Array.isArray(data.files) ? { files: data.files.map((f) => JSON.parse(JSON.stringify(f))), updated_at: data.updated_at } : { files: [] };
   paintFiles(); paintControls();
+  if (!$("tab-issues").hidden) try { prepRun(); } catch {}
 }
 async function writeIndex(files) {
   const body = { files, updated_at: new Date().toISOString(), format: 2 };
@@ -1551,19 +1551,18 @@ function runChecks() {
   ];
 }
 $("goto-drawings").addEventListener("click", () => { showTab("drawings", true); $("tab-drawings").scrollIntoView({ behavior: "smooth", block: "start" }); });
-$("run-btn").addEventListener("click", () => {
-  if (!current) { showTab("facts", true); $("save-status").textContent = "Save the project facts first."; return; }
-  const box = $("runbox"); box.hidden = false;
-  $("run-job").textContent = current; $("run-status").textContent = ""; $("run-status").className = "dz-status";
-  $("run-fallback").hidden = true; $("run-prompt").textContent = reviewPrompt(current);
+let runJob = null;
+function prepRun() {   // the review panel sits on the Compliance tab; refresh its checks for the current project
+  if (!current) return;
+  $("run-job").textContent = current;
+  if (runJob !== current) { runJob = current; $("run-status").textContent = ""; $("run-status").className = "dz-status"; $("run-fallback").hidden = true; $("run-go").textContent = "Start review"; }
+  if ($("run-go").textContent === "Started") return;
+  $("run-prompt").textContent = reviewPrompt(current);
   const ul = $("run-checks"); ul.textContent = "";
   const checks = runChecks();
   for (const [ok, t] of checks) { const li = el("li", ok ? "" : "no", t); ul.append(li); }
   $("run-go").disabled = !checks[0][0] || !checks[1][0];
-  $("run-go").textContent = "Start review";
-  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-});
-$("run-cancel").addEventListener("click", () => { $("runbox").hidden = true; });
+}
 $("run-copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("run-prompt").textContent); $("run-copy").textContent = "Copied"; setTimeout(() => $("run-copy").textContent = "Copy", 1600); }
   catch { const r = document.createRange(); r.selectNodeContents($("run-prompt")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
@@ -1887,6 +1886,7 @@ function showTab(name, push) {
   $("pg-eyebrow").textContent = TAB_NAME[name];
   $("bar").hidden = name !== "facts";
   $("work").classList.toggle("no-bar", name !== "facts");
+  if (name === "issues") try { prepRun(); } catch {}
   const h = TAB_HASH[name];
   if (push && location.hash !== "#" + h) { try { history.replaceState(null, "", "#" + h); } catch { location.hash = h; } }
 }
