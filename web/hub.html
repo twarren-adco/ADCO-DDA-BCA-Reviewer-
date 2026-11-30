@@ -1739,7 +1739,7 @@ const TAB_HASH = { overview: "overview", drawings: "drawings", issues: "complian
 const TAB_NAME = { overview: "Overview", drawings: "Drawings", issues: "Compliance", markup: "Measure", mk: "Mark-up", facts: "Project facts" };
 function showTab(name, push) {
   const back = Object.fromEntries(Object.entries(TAB_HASH).map(([k, v]) => [v, k]));
-  if (back[name]) name = back[name];
+  if (!TABS.includes(name) && back[name]) name = back[name];
   if (!TABS.includes(name)) name = "overview";
   for (const t of TABS) {
     const b = $("t-" + t); b.setAttribute("aria-selected", t === name ? "true" : "false"); b.tabIndex = t === name ? 0 : -1;
