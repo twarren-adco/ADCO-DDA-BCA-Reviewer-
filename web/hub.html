@@ -1644,7 +1644,26 @@ function prepRun() {   // the review panel sits on the Compliance tab; refresh i
 const REP_TYPES = [["fer", "Fire Engineering Report"], ["bca", "BCA report"], ["dda", "DDA / access report"]];
 const repSel = {};
 let repFor = null, runReady = false;
-const repState = () => (repSel[current] ||= { fer: new Set(), bca: new Set(), dda: new Set() });
+// Which report is which: a file uploaded from a row belongs to that row; otherwise go by its name.
+const REP_MATCH = { fer: /\bfer\b|fire.?eng|fire safety eng|\bfse\b/i, bca: /\bbca\b|building code|code compliance|\bncc\b/i, dda: /\bdda\b|access|1428|disab|premises standard/i };
+const repKey = () => "adco-reps:" + current;
+const repShowAll = new Set();
+function repLoad() {
+  let d = {}; try { d = JSON.parse(localStorage.getItem(repKey()) || "{}"); } catch {}
+  const st = { fer: new Set(d.sel?.fer || []), bca: new Set(d.sel?.bca || []), dda: new Set(d.sel?.dda || []), tags: d.tags || {}, touched: new Set(d.touched || []) };
+  return st;
+}
+function repSave() {
+  const st = repSel[current]; if (!st) return;
+  try { localStorage.setItem(repKey(), JSON.stringify({ sel: { fer: [...st.fer], bca: [...st.bca], dda: [...st.dda] }, tags: st.tags, touched: [...st.touched] })); } catch {}
+}
+const repState = () => (repSel[current] ||= repLoad());
+function roleOf(p) {
+  const st = repState(); if (st.tags[p]) return st.tags[p];
+  const n = p.replace(/^reports\//, "");
+  const hits = REP_TYPES.map(([k]) => k).filter((k) => REP_MATCH[k].test(n));
+  return hits.length === 1 ? hits[0] : null;   // none or ambiguous: offered in every row
+}
 const reportFiles = () => ((state.index && state.index.files) || []).filter((f) => f.path.startsWith("reports/")).map((f) => f.path);
 const repsMissing = () => REP_TYPES.filter(([k]) => !repState()[k].size).map(([, n]) => n);
 function describeReps() {
@@ -1671,25 +1690,36 @@ function paintReps() {
   const sel = repState(), files = reportFiles();
   if (repFor && repFor.job === current) {   // a report just uploaded for one type: tick it there
     const fresh = files.filter((p) => !repFor.known.has(p));
-    if (fresh.length) { const s = sel[repFor.type]; s.delete("none"); fresh.forEach((p) => s.add(p)); repFor = null; }
+    if (fresh.length) { const s = sel[repFor.type]; s.delete("none"); fresh.forEach((p) => { s.add(p); sel.tags[p] = repFor.type; }); sel.touched.add(repFor.type); repFor = null; }
   }
+  // forget files that are no longer stored, then tick recognised reports in rows nobody has answered yet
+  for (const [k] of REP_TYPES) for (const p of [...sel[k]]) if (p !== "none" && !files.includes(p)) sel[k].delete(p);
+  for (const [k] of REP_TYPES) if (!sel.touched.has(k) && !sel[k].size) files.filter((p) => roleOf(p) === k).forEach((p) => sel[k].add(p));
+  repSave();
   for (const [k, name] of REP_TYPES) {
     const s = sel[k];
     const row = el("div", "rep" + (s.size ? " done" : ""));
     const head = el("div", "rep-h");
     head.append(el("b", null, name), el("span", "rep-st", s.has("none") ? "None for this job" : s.size ? "Selected" : "Not answered yet"));
     const opts = el("div", "rep-o");
-    for (const p of files) {
+    const mine = files.filter((p) => s.has(p) || roleOf(p) === k || roleOf(p) === null);
+    const shown = repShowAll.has(k) ? files : mine;
+    for (const p of shown) {
       const lab = el("label", "rep-c"); const cb = el("input"); cb.type = "checkbox"; cb.checked = s.has(p);
-      cb.onchange = () => { if (cb.checked) { s.add(p); s.delete("none"); } else s.delete(p); paintReps(); };
+      cb.onchange = () => { sel.touched.add(k); if (cb.checked) { s.add(p); s.delete("none"); } else s.delete(p); paintReps(); };
       lab.append(cb, el("span", null, p.replace(/^reports\//, ""))); opts.append(lab);
     }
     const none = el("label", "rep-c rep-none"); const nb = el("input"); nb.type = "checkbox"; nb.checked = s.has("none");
-    nb.onchange = () => { s.clear(); if (nb.checked) s.add("none"); paintReps(); };
+    nb.onchange = () => { sel.touched.add(k); s.clear(); if (nb.checked) s.add("none"); paintReps(); };
     none.append(nb, el("span", null, "None for this job"));
     const up = el("button", "btn btn-line btn-sm", "Upload"); up.type = "button";
     up.onclick = () => uploadReport(k, name);
     opts.append(none, up);
+    if (files.length > mine.length) {
+      const more = el("button", "linkbtn", repShowAll.has(k) ? "Show matching reports only" : `Show all reports (${files.length})`); more.type = "button";
+      more.onclick = () => { repShowAll.has(k) ? repShowAll.delete(k) : repShowAll.add(k); paintReps(); };
+      opts.append(more);
+    }
     row.append(head, opts); box.append(row);
   }
   updRunGo();
