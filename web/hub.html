@@ -1739,7 +1739,7 @@ $("run-go").addEventListener("click", async () => {
 
 /* ---------- mark-up and measure: take-offs ---------- */
 const to = { items: [], unsub: null };
-const takeoffPrompt = (job, what, key, sheets) => `Do a take-off on ${job}: ${what}.` + (key ? ` Label it "${key}" on the marked-up drawings and in the schedule.` : "") + (sheets ? ` Scope: ${sheets}.` : "") + ` Follow docs/takeoff.md: restore the drawings from the hub, use the calibrated scale results, measure, mark up the sheets, and publish the take-off to the hub's Mark-up & measure tab with tools/takeoff.py.`;
+const takeoffPrompt = (job, what, key, sheets) => `Do a take-off on ${job}: ${what}.` + (key ? ` Label it "${key}" on the marked-up drawings and in the schedule.` : "") + (sheets ? ` Scope: ${sheets}.` : "") + ` Follow docs/takeoff.md: restore the drawings from the hub, use the calibrated scale results, measure, mark up the sheets, and publish the take-off to the hub's Measure tab with tools/takeoff.py.`;
 const fmt = (n, d = 1) => (n == null || isNaN(n)) ? "–" : Number(n).toLocaleString("en-AU", { minimumFractionDigits: d, maximumFractionDigits: d });
 /* ---------- result cards: open/close, viewer, downloads ---------- */
 const cardOpen = new Set();

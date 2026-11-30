@@ -1,6 +1,6 @@
-# Mark-up and measure (take-offs)
+# Measure (take-offs)
 
-The second tool on the hub's **Mark-up & measure** tab. A take-off finds one
+The hub's **Measure** section. A take-off finds one
 element across a job's drawings, measures it on calibrated sheets, colours it on
 marked-up copies and publishes a quantity schedule the user can download as Excel.
 
