@@ -88,13 +88,14 @@ assessment, access audit or certification. Never describe it as one.
 
 A sidebar workspace; sections per project, keyed by the job code: Overview
 (status cards, progress and the Project facts form), Drawings, Compliance,
-Measure (`docs/takeoff.md`) and Mark-up (`docs/markup.md`):
+Measure (`docs/takeoff.md`), Mark-up (`docs/markup.md`) and Value engineering
+(`docs/ve.md`):
 - **Project facts.** Read them at intake: ArtifactData `get`, `collection: projects`,
   `doc_id: <job>`, `out_dir: .tmp/hub`, then
   `python3 tools/projectfacts.py .tmp/hub/projects/<job>.json` writes
   `projects/<job>/project.md` and lists anything missing. Ask the user to
   complete missing facts on the page (Overview), not in chat.
-- **Drawings.** People upload drawings and reports here (see "Where documents
+- **Drawings.** People upload drawings, reports and (for value engineering) each project's own BOQ or estimate, stored under `pricing/`, here (see "Where documents
   come from" below for restoring them).
 - **Compliance.** The issues register on screen, with a Download Excel button that builds
   the ADCO workbook in the browser. Publish issues after each checkpoint:
@@ -255,6 +256,8 @@ standards/                 source documents (NCC, Premises Standards, AS 1428.x,
 projects/<job>/project.md  project facts: class, NCC edition, EFSG yes/no, scope
 projects/<job>/drawings/   the drawing pack, restored from the hub (git-ignored)
 projects/<job>/reports/    consultant reports, restored from the hub (git-ignored)
+projects/<job>/pricing/    the job's own BOQ / estimate for VE, restored from the hub (git-ignored, Confidential)
+ve/rules-library.json      VE review rules imported from the VE options and lessons-learnt workbook (names removed)
 projects/<job>/output/     everything you produce, incl. progress.json and source_manifest.json
 web/hub.html               source of the hub page (overview, drawings, compliance, measure, mark-up, facts)
 web/dropzone.html          source of the retired Drawing Drop Zone page

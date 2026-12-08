@@ -7,6 +7,7 @@ __pycache__/
 # Drawings and consultant reports come from the drop zone, never git
 projects/*/drawings/*
 projects/*/reports/*
+projects/*/pricing/*
 !projects/*/drawings/.gitkeep
 !projects/*/reports/.gitkeep
 .tmp/

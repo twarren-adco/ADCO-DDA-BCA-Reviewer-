@@ -23,7 +23,7 @@ A file stored as several chunks is restored as one PDF per chunk, named
 "<name> [p7-9].pdf"; source_manifest.json maps each chunk's pages back to the
 original sheet numbers.
 
-Files land in projects/<job>/drawings/ and projects/<job>/reports/ (both
+Files land in projects/<job>/drawings/, reports/ and pricing/ (all
 git-ignored) plus projects/<job>/output/source_manifest.json (committed).
 """
 import argparse
@@ -37,7 +37,7 @@ from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = "_index"
-ALLOWED_TOP = {"drawings", "reports"}
+ALLOWED_TOP = {"drawings", "reports", "pricing"}   # pricing/: BOQs and estimates for value engineering
 
 
 class DropzoneError(RuntimeError):
@@ -83,7 +83,7 @@ def safe_relative(path):
     if not parts or p.startswith("/") or ".." in parts or ":" in parts[0]:
         raise DropzoneError(f"unsafe path {p!r}")
     if parts[0] not in ALLOWED_TOP:
-        raise DropzoneError(f"path {p!r} must start with drawings/ or reports/")
+        raise DropzoneError(f"path {p!r} must start with drawings/, reports/ or pricing/")
     return pathlib.Path(*parts)
 
 
@@ -173,7 +173,7 @@ def restore_chunks(entry, src, dest):
             raw = files[0].read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
         if digest != c.get("sha256"):
-            rows.append({"file_id": fid, "path": path, "asset_id": c["asset_id"],
+            rows.append({"file_id": fid, "path": path, "asset_id": ids,
                          "reason": "sha256_mismatch: stored chunk differs from what was dropped"})
             continue
         out_rel = chunk_name(rel, c.get("pages") or [], single)

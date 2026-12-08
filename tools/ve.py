@@ -26,6 +26,11 @@ LIB = ROOT / "ve" / "rules-library.json"
 
 DECISIONS = ["Identified", "Investigating", "Priced", "Submitted", "Approved", "Rejected", "Implemented", "Withdrawn"]
 REALISATION = ["Forecast", "Agreed quote", "Committed adjustment", "Realised and reconciled"]
+# The team's register (VE Output Register.xlsx): category and status key on every finding.
+CATEGORIES = ["A – Consequential to existing VM", "B – Design / method VM", "C – Estimate allowance tightening",
+              "D – Preliminaries", "E – Commercial lever", "F – Market retest"]
+STATUS_KEYS = ["Probable", "Possible", "Check only", "Rate only", "Lever only", "Upside only"]
+COUNTED = ("Probable", "Possible")      # the others are excluded from totals
 TYPES = ["Optimisation", "Substitution", "Quantity correction", "Contradiction", "Scope gap", "Method / programme", "Commercial"]
 CONFIDENCE = ["High", "Moderate", "Low"]
 COMPLIANCE = ["Evidence supports", "Technical verification pending", "Does not satisfy"]
@@ -51,6 +56,13 @@ def _norm_words(t):
     return {w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) > 2}
 
 
+HDR_WORDS = {"CATEGORY", "DISCIPLINE", "DISCPLINE", "OPPORTUNITY", "BENEFIT", "RISK", "ISSUE", "COMMENT",
+             "CORRECTIVE ACTIONS", "BENEFIT / CORRETIVE ACTION", "TRADE/COMPONENT", "RECOMMENDATIONS / SOLUTIONS", "ITEM"}
+PERSONAL_RX = re.compile(r"raised by|owner|name|contact|email|phone", re.I)
+# people named in lesson text (checked against the source workbook 08/12/26); extend when new names appear
+NAME_RX = re.compile(r"\b(Brendan Sonego|Jeff Smith|(?<=Email )Jeff)\b")
+
+
 def rules_import(path, out=LIB):
     """Every substantive row of every sheet becomes a source record with its sheet/row reference.
     Rows are not rules yet: duplicates are grouped, and the reviewer turns each into a
@@ -61,13 +73,15 @@ def rules_import(path, out=LIB):
     for ws in wb.worksheets:
         rows = list(ws.iter_rows(values_only=True))
         # header: first row with two or more text cells
-        hdr_i = next((i for i, r in enumerate(rows) if sum(isinstance(c, str) and c.strip() != "" for c in r) >= 2), None)
+        # header: the row naming the lesson columns (skips project header blocks with names and sums)
+        hdr_i = next((i for i, r in enumerate(rows) if sum(isinstance(c, str) and c.strip().upper() in HDR_WORDS for c in r) >= 2), None)
         if hdr_i is None:
             continue
         hdr = [str(c).strip() if c is not None else "" for c in rows[hdr_i]]
+        drop = {j for j, h in enumerate(hdr) if PERSONAL_RX.search(h)}
         n = 0
         for i, r in enumerate(rows[hdr_i + 1:], start=hdr_i + 2):
-            cells = {hdr[j] or f"col{j+1}": c for j, c in enumerate(r) if c not in (None, "")}
+            cells = {hdr[j] or f"col{j+1}": c for j, c in enumerate(r) if c not in (None, "") and j not in drop and j < len(hdr)}
             text = " | ".join(str(v).strip() for v in cells.values() if isinstance(v, str) and v.strip())
             if not text:              # keep short rows: flagged incomplete, never dropped
                 continue
@@ -86,7 +100,12 @@ def rules_import(path, out=LIB):
             wb_ = _norm_words(b["raw_text"])
             if wa and wb_ and len(wa & wb_) / max(len(wa | wb_), 1) >= 0.8:
                 a["duplicate_of"] = b["rule_id"]; break
-    lib = {"source": pathlib.Path(path).name, "imported_at": now(), "per_sheet": per_sheet,
+    for r in recs:      # names written into the lesson text itself
+        for k, v in list(r["raw_source"].items()):
+            if isinstance(v, str):
+                r["raw_source"][k] = NAME_RX.sub("[ADCO contact]", v)
+        r["raw_text"] = NAME_RX.sub("[ADCO contact]", r["raw_text"])
+    lib = {"source": re.sub(r"^[0-9a-f]{8}-", "", pathlib.Path(path).name), "imported_at": now(), "per_sheet": per_sheet,
            "records": len(recs), "distinct": sum(1 for r in recs if not r["duplicate_of"]), "rules": recs}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(lib, indent=1, default=str))
@@ -100,6 +119,8 @@ TOTAL_RX = re.compile(r"\b(sub-?\s?total|total|carried|brought forward|c/f|b/f|s
 def _num(v):
     if isinstance(v, (int, float)) and not isinstance(v, bool):
         return float(v)
+    if isinstance(v, str) and re.fullmatch(r"\s*-?[\d,]*\.?\d+(e-?\d+)?\s*", v):   # CostX exports numbers as text
+        return float(v.replace(",", ""))
     return None
 
 
@@ -146,28 +167,51 @@ def boq_rows(path, sheet=None, cols=None, header_row=None):
                "rate_raw": g("rate") if _num(g("rate")) is None else None,
                "amount_raw": g("amount") if _num(g("amount")) is None else None,
                "formula": f("amount") if isinstance(f("amount"), str) and str(f("amount")).startswith("=") else None,
-               "note": g("note") if "note" in idx else None}
-        if all(rec[k] in (None, "") for k in ("code", "desc", "qty", "rate", "amount", "amount_raw", "rate_raw")):
+               "note": g("note") if "note" in idx else None,
+               "subtotal": _num(g("subtotal")), "element": g("element"), "bldg": g("bldg")}
+        if all(rec[k] in (None, "") for k in ("code", "desc", "qty", "rate", "amount", "amount_raw", "rate_raw", "subtotal")):
             continue
         rows.append(rec)
     return wsv.title, rows
 
 
 def boq_classify(rows):
-    """Role of every row: heading, leaf, subtotal, total. Leaves get a pricing status.
-    Subtotals are found from SUM formulas or 'total' wording, never from position alone."""
+    """Role of every row: heading, leaf or total. Leaves get a pricing status and their trade.
+    Totals are found from SUM formulas, 'total' wording, or a value only in the subtotal
+    column (CostX), never from position alone. A 6-digit code heading starts a trade."""
+    trade = None
     for r in rows:
         desc = str(r.get("desc") or "")
         f = (r.get("formula") or "").upper()
-        if f.startswith("=SUM") or (TOTAL_RX.search(desc) and r.get("qty") is None):
+        code = str(r.get("code") or "").strip()
+        if (f.startswith("=SUM") or (TOTAL_RX.search(desc) and r.get("qty") is None)
+                or (r.get("subtotal") is not None and r.get("amount") is None and not r.get("amount_raw") and r.get("qty") is None)):
             r["role"] = "total"
+            if r.get("amount") is None:
+                r["amount"] = r.get("subtotal")
         elif r.get("qty") is None and r.get("rate") is None and r.get("amount") is None and not r.get("amount_raw") and not r.get("rate_raw"):
             r["role"] = "heading"
+            if re.fullmatch(r"\d{6}", code):
+                trade = desc.strip()
         else:
             r["role"] = "leaf"
+            r["trade"] = trade
             r["status"] = _status(r)
-            r["credit"] = bool((r.get("amount") or 0) < 0 or re.search(r"\bcredit\b|\bsaving\b|\bve\b|deduct", desc, re.I))
+            amt = r.get("amount") or 0
+            r["credit"] = bool(amt < 0 or (amt and re.search(r"\bcredit\b|\bsaving\b|\bve\b|\bvm\b|deduct", desc + " " + (trade or ""), re.I)))
     return rows
+
+
+def boq_trades(rows):
+    """Priced value and status counts per trade, from leaf rows only."""
+    out = {}
+    for r in rows:
+        if r.get("role") != "leaf":
+            continue
+        t = out.setdefault(r.get("trade") or "(no trade heading)", {"amount": 0.0, "leaves": 0, "statuses": {}})
+        t["amount"] = round(t["amount"] + (r.get("amount") or 0), 2); t["leaves"] += 1
+        t["statuses"][r["status"]] = t["statuses"].get(r["status"], 0) + 1
+    return out
 
 
 def boq_reconcile(rows, grand_total=None):
@@ -197,6 +241,7 @@ def boq_import(job, path, sheet=None, cols=None, header_row=None, grand_total=No
     for r in rows:
         r["source_id"] = f"{h}:{title}:{r['row']}"     # immutable: workbook hash + sheet + row
     rec = boq_reconcile(rows, grand_total)
+    rec["trades"] = boq_trades(rows)
     out = {"file": pathlib.Path(path).name, "sha12": h, "sheet": title, "imported_at": now(),
            "columns": cols, "reconciliation": rec, "rows": rows}
     (vedir(job) / "boq.json").write_text(json.dumps(out, indent=1, default=str))
@@ -230,6 +275,11 @@ def net_saving(cost):
     if impl is None or prog is None:
         return None
     return round(base - alt - impl + prog, 2)
+
+
+def contract_value(net, margin_pct):
+    """The team's register: contract value = net trade saving plus margin (escalation and DD contingency not re-run)."""
+    return None if net is None or margin_pct in (None, "") else round(net * (1 + float(margin_pct) / 100), 2)
 
 
 def finding_calc(f):
@@ -285,7 +335,8 @@ def package(findings, shared_costs=None):
 def maturity_totals(findings):
     """Separate views of value that must not be added together (brief s.17)."""
     out = {"priced_under_review": 0.0, "approved_forecast": 0.0, "committed_or_realised": 0.0,
-           "scope_exposure_base": 0.0, "unpriced_opportunities": 0, "unpriced_risks": 0}
+           "scope_exposure_base": 0.0, "unpriced_opportunities": 0, "unpriced_risks": 0,
+           "probable": 0.0, "possible": 0.0, "excluded_from_totals": 0}
     for f in findings:
         a, u = f.get("ai", f), f.get("user", {})
         dec = u.get("decision", a.get("decision", "Identified"))
@@ -299,9 +350,13 @@ def maturity_totals(findings):
             else:
                 out["scope_exposure_base"] += ex
             continue
+        key = u.get("status_key", a.get("status_key", "Probable"))
+        if key not in COUNTED:
+            out["excluded_from_totals"] += 1; continue
         n = finding_calc(f)["net"]
         if n is None:
             out["unpriced_opportunities"] += 1; continue
+        out["probable" if key == "Probable" else "possible"] += n
         if real in ("Committed adjustment", "Realised and reconciled"):
             out["committed_or_realised"] += n
         elif dec in ("Approved", "Implemented"):
@@ -334,6 +389,10 @@ def validate(findings):
         seen.add(fid)
         if a.get("kind") not in ("opportunity", "risk"):
             errs.append(f"{fid}: kind must be opportunity or risk")
+        if a.get("kind") == "opportunity" and a.get("category") not in CATEGORIES:
+            errs.append(f"{fid}: category must be one of {CATEGORIES}")
+        if a.get("kind") == "opportunity" and a.get("status_key") not in STATUS_KEYS:
+            errs.append(f"{fid}: status_key must be one of {STATUS_KEYS}")
         if a.get("type") and a["type"] not in TYPES:
             errs.append(f"{fid}: type '{a['type']}' not in {TYPES}")
         for ev in a.get("evidence") or []:

@@ -146,12 +146,21 @@ def test_maturity_views_separate():
     u = {"id": "U", "ai": {"kind": "opportunity"}, "user": {}}
     m = ve.maturity_totals([a, b, c, r, u])
     assert m == {"priced_under_review": 30, "approved_forecast": 50, "committed_or_realised": 10,
-                 "scope_exposure_base": 400, "unpriced_opportunities": 1, "unpriced_risks": 0}
+                 "scope_exposure_base": 400, "unpriced_opportunities": 1, "unpriced_risks": 0,
+                 "probable": 90, "possible": 0, "excluded_from_totals": 0}
+    lever = F("L", 100, 0); lever["ai"]["status_key"] = "Lever only"
+    p = F("P", 100, 60); p["ai"]["status_key"] = "Possible"
+    m = ve.maturity_totals([lever, p])
+    assert m["excluded_from_totals"] == 1 and m["possible"] == 40 and m["priced_under_review"] == 40
+
+
+def test_contract_value_adds_margin():
+    assert ve.contract_value(100000, 7) == 107000 and ve.contract_value(None, 7) is None and ve.contract_value(5, None) is None
 
 
 # ---------------------------------------------------------------- validation and publishing
 def good(i="VE-001"):
-    return {"id": i, "kind": "opportunity", "type": "Substitution", "title": "t", "trade": "Concrete",
+    return {"id": i, "kind": "opportunity", "type": "Substitution", "category": "B – Design / method VM", "status_key": "Possible", "title": "t", "trade": "Concrete",
             "location": "Basement", "current_requirement": "x", "proposal": "y", "next_action": "z",
             "evidence": [{"doc": "A-1000.pdf", "sheet": "A-1000"}]}
 
@@ -160,6 +169,8 @@ def test_validate_rejects_filename_only_evidence():
     f = good(); f["evidence"] = [{"doc": "A-1000.pdf"}]
     assert any("filename alone" in e for e in ve.validate([f]))
     assert ve.validate([good()]) == []
+    f = good(); f["status_key"] = "Maybe"
+    assert any("status_key" in e for e in ve.validate([f]))
 
 
 def test_validate_rate_needs_source():
@@ -194,7 +205,13 @@ def test_rules_import_groups_duplicates(tmp_path):
     ws.append([2, "Rationalise slab thickness across typical floors", "Check structural design again"])
     ws.append([3, "Use precast stairs instead of in situ", ""])
     ws.append([4, "x", None])
-    ws2 = wb.create_sheet("NRSC"); ws2.append(["Ref", "Scope risk"]); ws2.append(["N1", "Temporary works not priced in the BoQ"])
+    ws.cell(1, 1).value = None
+    ws["A1"], ws["B1"], ws["C1"] = "Category", "Opportunity", "Comment"
+    ws2 = wb.create_sheet("NRSC")                       # project header block: names and sums, never imported
+    ws2.append(["PROJECT NAME", None, "Synthetic School"]); ws2.append(["Original Contract Sum", None, 1234567])
+    ws2.append(["Site Manager", None, "A Person"]); ws2.append([None])
+    ws2.append(["ITEM", "RAISED BY", "CATEGORY", "TRADE/COMPONENT", "ISSUE"])
+    ws2.append(["1", "B Person", "Procurement", "Temporary works", "Temporary works not priced in the BoQ"])
     p = tmp_path / "rules.xlsx"; wb.save(p)
     lib = ve.rules_import(p, tmp_path / "lib.json")
     assert lib["per_sheet"] == {"Design": 4, "NRSC": 1}
@@ -202,3 +219,29 @@ def test_rules_import_groups_duplicates(tmp_path):
     assert recs[3]["duplicate_of"] == recs[2]["rule_id"]
     assert recs[5]["incomplete"] is True
     assert lib["distinct"] == 4
+    txt = json.dumps(lib)
+    assert "Person" not in txt and "1234567" not in txt and "Synthetic School" not in txt
+
+
+def test_costx_layout_text_numbers_and_subtotal_column(tmp_path, monkeypatch):
+    """CostX exports: numbers as text, leaf totals in H, subtotals only in I, trade headings with 6-digit codes."""
+    import openpyxl
+    monkeypatch.setattr(ve, "ROOT", tmp_path)
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = "CostX"
+    ws.append(["Code", "Description", "Quantity", "UOM", "Rate", "SubTotal", "Factor", "Total", "Total"])
+    ws.append(["002100", "DEMOLITION"])
+    ws.append(["A.1", "Subcontractor preliminaries", "1", "item", "1000.5", "1000.5", None, "1000.5"])
+    ws.append(["A.2", "WHS Provisions", "1", "item", None, "Incl", None, "Incl"])
+    ws.append([None, "TOTAL Demolition", None, None, None, "1000.5", None, None, "1000.5"])
+    ws.append(["058002", "VE/VM - CLARIFIED"])
+    ws.append([None, "Alternative formwork", "1", "Item", "-200", "-200", None, "-200"])
+    ws.append([None, "TOTAL VE/VM - Clarified", None, None, None, "-200", None, None, "-200"])
+    ws.append([None, None, None, None, None, "800.5", None, None, "800.5"])
+    p = tmp_path / "costx.xlsx"; wb.save(p)
+    out = ve.boq_import("J", p, "CostX", {"code": "A", "desc": "B", "qty": "C", "unit": "D", "rate": "E", "amount": "H", "subtotal": "I"}, header_row=1)
+    rec = out["reconciliation"]
+    assert rec["leaf_sum"] == 800.5 and rec["stated_total"] == 1000.5 or rec["stated_total"] == 800.5
+    assert rec["status_counts"] == {"Priced": 2, "Included elsewhere": 1}
+    assert rec["credits_total"] == -200 and rec["trades"]["DEMOLITION"]["amount"] == 1000.5
+    rec2 = ve.boq_reconcile(out["rows"], grand_total=800.5)
+    assert rec2["reconciles"] is True

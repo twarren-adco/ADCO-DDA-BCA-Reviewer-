@@ -16,12 +16,30 @@ a baseline, the review still runs: quantities come from take-offs and every rate
 is an assumption, labelled as such. Never commit BOQ data: `projects/*/output/ve/`
 and `*BoQ*.xlsx` are git-ignored.
 
+## Pricing is per project
+
+A BOQ or estimate belongs to one project only (the Kingy rated BoQ applies to
+Kingscliff and nothing else). Each project's VE review needs its own: the user
+uploads it on the hub's Drawings tab (spreadsheets are stored under `pricing/`,
+as base64 text parts) and picks it in Value engineering, Review inputs. Restore it
+like any other file (`dropzone.py plan --only pricing/<file>`, then `restore`); it
+lands in `projects/<job>/pricing/` (git-ignored). Never reuse another job's BOQ
+rates as if they were this job's; benchmark rates from elsewhere are assumptions
+and say so in `rate_source`.
+
+Known layout: the CostX export (Kingy): sheet `CostX`, header row 4,
+`--cols code=A,desc=B,qty=C,unit=D,rate=E,amount=H,subtotal=I,element=N,bldg=R`.
+Numbers are stored as text; leaf totals are in H and subtotals only in I. On
+08/12/26 this reconciled exactly (5,176 leaf rows) with the two VE/VM credits at
+rows 10610 to 10611. Another job's export may differ: check the header row and
+columns before importing.
+
 ## Where things live (hub database)
 
 | Path | Written by | Holds |
 |---|---|---|
-| `ve/<job>` | page (`settings`), session (`last_run`, `counts`, `maturity`, `package`) | inputs from Review inputs; last run summary |
-| `ve/<job>/findings/<id>` | session writes `ai`; page writes `user` | one finding. **A run never changes `user`** (decision, realisation, owner, notes, selected) |
+| `ve/<job>` | page (`settings`: target, baseline, baseline_location, margin_pct, lump_sum, must_not_change, notes), session (`last_run`, `counts`, `maturity`, `package`) | inputs from Review inputs; last run summary |
+| `ve/<job>/findings/<id>` | session writes `ai`; page writes `user` | one finding. **A run never changes `user`** (decision, realisation, status_key, owner, notes, selected) |
 | `ve/<job>/ideas/<id>` | page (Add idea); session sets `status`, `finding_id` | the user's own ideas |
 | `ve/<job>/coverage/_summary` | session | `areas` [{area, status, note}], `rule_outcomes` {outcome: n}, `gaps` [...], `sources` [{doc, revision, note}], `boq` {file, reconciles} |
 
@@ -62,6 +80,15 @@ Working files: `projects/<job>/output/ve/` (`findings.json`, `boq.json`,
      correction, Contradiction, Scope gap, Method / programme, Commercial),
      `title`, `trade`, `location`, `current_requirement`, `proposal` (for a
      risk: what may be missing), `next_action`;
+   - for opportunities, the team's register fields (VE Output Register.xlsx):
+     `category` (A – Consequential to existing VM, B – Design / method VM,
+     C – Estimate allowance tightening, D – Preliminaries, E – Commercial lever,
+     F – Market retest) and `status_key`: Probable (evidence in our own documents
+     or price, low design risk), Possible (needs consultant, client or trade
+     partner input), or Check only / Rate only / Lever only / Upside only, which
+     are excluded from totals (e.g. a programme-week rate or the margin is a
+     lever, not a saving). `meets_spec` answers "Does VE still meet
+     specifications?";
    - `evidence`: [{`doc`, `sheet` | `page` | `row` | `clause`, `note`}]. A file
      name alone is not evidence;
    - `cost`: {`baseline`, `alternative`, `implementation`, `programme_benefit`}:
@@ -74,7 +101,10 @@ Working files: `projects/<job>/output/ve/` (`findings.json`, `boq.json`,
      `assumptions`, `risks`, `programme`, `quote` (verbatim), `rule_ids`,
      `dependencies` {`requires`, `excludes`, `overlap_group`}.
    Money rules: net = baseline − alternative − implementation + evidenced
-   programme benefit; positive is a saving. A missing quantity, unit or rate
+   programme benefit; positive is a saving in `findings.json` and on the page.
+   The Excel export follows the team's register: net trade, negative = reduction,
+   contract value = net × (1 + margin) from Review inputs; escalation and DD
+   contingency are not re-run. A missing quantity, unit or rate
    makes the finding **Unpriced, never zero**. Count each cost or credit once;
    findings on the same scope share an `overlap_group`.
    A change that needs a DA modification, departs from a Performance Solution
