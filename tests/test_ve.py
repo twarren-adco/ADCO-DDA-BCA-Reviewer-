@@ -147,7 +147,8 @@ def test_maturity_views_separate():
     m = ve.maturity_totals([a, b, c, r, u])
     assert m == {"priced_under_review": 30, "approved_forecast": 50, "committed_or_realised": 10,
                  "scope_exposure_base": 400, "unpriced_opportunities": 1, "unpriced_risks": 0,
-                 "probable": 90, "possible": 0, "excluded_from_totals": 0}
+                 "probable": 90, "possible": 0, "excluded_from_totals": 0,
+                 "client_options": 0, "client_options_value": 0}
     lever = F("L", 100, 0); lever["ai"]["status_key"] = "Lever only"
     p = F("P", 100, 60); p["ai"]["status_key"] = "Possible"
     m = ve.maturity_totals([lever, p])
@@ -160,8 +161,9 @@ def test_contract_value_adds_margin():
 
 # ---------------------------------------------------------------- validation and publishing
 def good(i="VE-001"):
-    return {"id": i, "kind": "opportunity", "type": "Substitution", "category": "B – Design / method VM", "status_key": "Possible", "title": "t", "trade": "Concrete",
+    return {"id": i, "kind": "opportunity", "type": "Substitution", "category": "B – Design / method VM", "status_key": "Possible", "title": "Saving about $1k: t", "trade": "Concrete",
             "location": "Basement", "current_requirement": "x", "proposal": "y", "next_action": "z",
+            "money": "Saving about $1k", "what": "w", "how_found": "h", "action": "a",
             "evidence": [{"doc": "A-1000.pdf", "sheet": "A-1000"}]}
 
 
@@ -245,3 +247,56 @@ def test_costx_layout_text_numbers_and_subtotal_column(tmp_path, monkeypatch):
     assert rec["credits_total"] == -200 and rec["trades"]["DEMOLITION"]["amount"] == 1000.5
     rec2 = ve.boq_reconcile(out["rows"], grand_total=800.5)
     assert rec2["reconciles"] is True
+
+
+# ---------------------------------------------------------------- plain wording, rule evidence, trade coverage, client options
+def test_plain_wording_required():
+    f = good(); del f["how_found"]
+    assert any("how_found" in e for e in ve.validate([f]))
+    f = good(); f["title"] = "Spoil disposal carried twice"
+    assert any("title must start with the money" in e for e in ve.validate([f]))
+    f = good(); f["title"] = "Risk not priced: no ASS treatment"
+    assert ve.validate([f]) == []
+
+
+def test_rule_outcome_needs_its_own_evidence():
+    bad = [{"rule_id": "R-004", "outcome": "Applicable - reviewed, no finding", "note": "screened"}]
+    assert any("needs evidence" in e for e in ve.validate_rules(bad))
+    ok = [{"rule_id": "R-004", "outcome": "Applicable - reviewed, no finding", "note": "columns already 250 thick",
+           "evidence": [{"doc": "S-1100", "sheet": "S-1100"}]},
+          {"rule_id": "R-005", "outcome": "Not yet reviewed"},
+          {"rule_id": "R-006", "outcome": "Applicable - finding raised", "finding_ids": ["VE-001"]}]
+    assert ve.validate_rules(ok, {"VE-001"}) == []
+    assert any("finding_ids" in e for e in ve.validate_rules([{"rule_id": "R-1", "outcome": "Applicable - finding raised", "finding_ids": ["VE-9"]}], {"VE-001"}))
+
+
+def test_trade_coverage_gate(tmp_path, monkeypatch):
+    monkeypatch.setattr(ve, "ROOT", tmp_path)
+    d = tmp_path / "projects/J/output/ve"; d.mkdir(parents=True)
+    rows = [{"row": 1, "trade": "PILING", "role": "leaf"}, {"row": 2, "trade": "JOINERY", "role": "leaf"}, {"row": 3, "trade": "SIGNS", "role": "leaf"}]
+    rec = {"leaf_sum": 1000.0, "trades": {"PILING": {"amount": 600.0}, "JOINERY": {"amount": 399.0}, "SIGNS": {"amount": 1.0}}}
+    (d / "boq.json").write_text(json.dumps({"rows": rows, "reconciliation": rec}))
+    f = good(); f["evidence"] = [{"doc": "BoQ", "row": 1}]
+    table, errs = ve.trade_coverage("J", [f], {})
+    assert [e for e in errs if "JOINERY" in e] and not [e for e in errs if "PILING" in e or "SIGNS" in e]
+    _, errs = ve.trade_coverage("J", [f], {"trades": {"JOINERY": {"status": "Reviewed - no finding", "note": "standard spec"}}})
+    assert errs == []
+
+
+def test_client_option_listed_not_counted():
+    o = F("O", 100, 0); o["ai"].update({"client_option": True, "status_key": "Possible"})
+    m = ve.maturity_totals([o])
+    assert m["client_options"] == 1 and m["client_options_value"] == 100 and m["possible"] == 0
+    g = good(); g["client_option"] = True
+    assert any("Departure required" in e for e in ve.validate([g]))
+
+
+def test_rules_add_refuses_prices_and_keeps_register_rules(tmp_path):
+    lib = tmp_path / "lib.json"
+    lib.write_text(json.dumps({"source": "x", "per_sheet": {}, "records": 0, "distinct": 0, "rules": []}))
+    src = tmp_path / "l.json"
+    src.write_text(json.dumps({"source": "Job VM register", "rules": [{"category": "Electrical", "opportunity": "Aluminium submains in lieu of copper", "benefit": "cheaper cable"}]}))
+    assert ve.rules_add(src, lib) == 1 and ve.rules_add(src, lib) == 0
+    src.write_text(json.dumps({"source": "J", "rules": [{"category": "Landscape", "opportunity": "Delete palms saving $149,626"}]}))
+    with pytest.raises(SystemExit):
+        ve.rules_add(src, lib)

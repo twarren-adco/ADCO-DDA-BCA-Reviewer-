@@ -2503,10 +2503,12 @@ function vePackage() {
   return { sel, problems, unpriced, total };
 }
 function veTotals() {
-  const t = { review: 0, approved: 0, real: 0, exposure: 0, unpricedO: 0, unpricedR: 0, probable: 0, possible: 0, excluded: 0 };
+  const t = { review: 0, approved: 0, real: 0, exposure: 0, unpricedO: 0, unpricedR: 0, probable: 0, possible: 0, excluded: 0, options: 0 };
   for (const f of ve.findings) {
     if (["Rejected", "Withdrawn"].includes(vDec(f))) continue;
+    if (vA(f).withdrawn_by_review) continue;
     if (vA(f).kind === "risk") { const b = (vA(f).exposure || {}).base; b == null ? t.unpricedR++ : t.exposure += b; continue; }
+    if (vA(f).client_option) { t.options++; continue; }
     if (!["Probable", "Possible"].includes(vKey(f))) { t.excluded++; continue; }
     const n = vNet(f); if (n == null) { t.unpricedO++; continue; }
     vKey(f) === "Probable" ? t.probable += n : t.possible += n;
@@ -2539,6 +2541,7 @@ function renderVE() {
     stat(t.exposure ? money(t.exposure) : (risk.length ? "Unpriced" : "–"), "Scope risk exposure (likely)");
     stat(String(t.unpricedO + t.unpricedR), "Not yet priced (not zero)");
     if (t.excluded) stat(String(t.excluded), "Check / rate / lever / upside only (not in totals)");
+    if (t.options) stat(String(t.options), "Client options: brief changes for the client to choose (not in totals)");
   }
   st.hidden = !ve.findings.length;
   // package
@@ -2565,7 +2568,7 @@ function renderVE() {
     else if (v === "risk") { const e = a.exposure || {}; m = el("span", "money" + (e.base == null ? " un" : " down"), e.base == null ? "Unpriced" : money(e.base)); }
     else { const n = vNet(f); m = el("span", "money " + (n == null ? "un" : n >= 0 ? "up" : "down"), money(n)); }
     b.append(el("span", "iid", f.id.startsWith("idea-") ? "Idea" : f.id), itm, m, el("span", "conf muted", v === "ideas" ? "" : v === "opp" ? vKey(f) : a.confidence || "–"), el("span", "dec muted", v === "ideas" ? (f.finding_id || "") : vDec(f)));
-    if (a.next_action && v !== "ideas") b.append(el("span", "na", "Next: " + a.next_action));
+    if ((a.action || a.next_action) && v !== "ideas") b.append(el("span", "na", "Do: " + (a.action || a.next_action)));
     b.onclick = () => { ve.sel = f.id; renderVE(); };
     box.append(b);
   }
@@ -2578,6 +2581,7 @@ function renderVECov() {
   const ro = ve.cov.rule_outcomes || {};
   for (const k of Object.keys(ro)) row("Review rules: " + k, String(ro[k]));
   for (const g of ve.cov.gaps || []) row("Not reviewed: " + g, "Gap");
+  for (const [t, x] of Object.entries(ve.cov.trades || {})) row(`BOQ trade: ${t}${x.note ? " — " + x.note : ""}`, x.status || "");
   if (ve.cov.boq) row(`Pricing baseline: ${ve.cov.boq.file || ""}`, ve.cov.boq.reconciles ? "Reconciled" : ve.cov.boq.reconciles === false ? "Doesn't reconcile" : "Not used");
 }
 function renderVEPane(f, v) {
@@ -2593,7 +2597,10 @@ function renderVEPane(f, v) {
     del.onclick = async () => { if (!confirm("Delete this idea?")) return; try { await db.doc(`ve/${current}/ideas/${f.id}`).delete(); } catch (e) { alert("Couldn't delete it: " + (e.message || e)); } };
     p.append(del); return;
   }
-  kv("Current requirement", a.current_requirement); kv(a.kind === "risk" ? "What may be missing" : "Proposal", a.proposal);
+  if (a.withdrawn_by_review) p.append(el("p", "hint warn", "Withdrawn by the review: " + (a.withdrawn_reason || "see below")));
+  if (a.client_option) p.append(el("p", "hint", "Client option: a change to the brief for the client to choose. Not counted in the totals."));
+  if (a.what) { kv(a.kind === "risk" ? "The risk" : "The saving", a.money); kv("What's wrong", a.what); kv("How we found it", a.how_found); kv("What to do", a.action); }
+  else { kv("Current requirement", a.current_requirement); kv(a.kind === "risk" ? "What may be missing" : "Proposal", a.proposal); }
   if (a.kind === "risk") { const e = a.exposure || {}; kv("Exposure (low / likely / high)", e.base == null ? "Unpriced" : [e.low, e.base, e.high].map(money).join(" / ")); }
   else {
     const c = a.calc || {};
@@ -2609,7 +2616,7 @@ function renderVEPane(f, v) {
   kv("Depends on", dep.requires); kv("Can't combine with", dep.excludes);
   if ((a.evidence || []).length) { p.append(el("span", "k", "Evidence")); const ul = el("ul", "v"); ul.style.margin = "0"; ul.style.paddingLeft = "18px"; for (const e of a.evidence) ul.append(el("li", null, [e.doc, e.sheet && "sheet " + e.sheet, e.page && "p. " + e.page, e.row && "row " + e.row, e.clause, e.note].filter(Boolean).join(", "))); p.append(ul); }
   if (a.quote) kv("Quoted", a.quote, "quote");
-  kv("Next action", a.next_action);
+  if (!a.action) kv("Next action", a.next_action);
   if (a.needs_review) p.append(el("p", "hint warn", "The latest review changed this item's scope. Check your decision still applies."));
   // the user's side: never overwritten by a review
   const form = el("div", "grid"); form.style.marginTop = "6px";
@@ -2762,16 +2769,16 @@ $("ve-xlsx").addEventListener("click", async () => {
     vm.columns = vmCols.map(([, w]) => ({ width: w }));
     bandSheet(vm, "VM findings", sub, vmCols.length, wb, logoId); headerRow(vm, 5, vmCols.map(([h]) => h));
     opp.forEach((f, i) => { const a = vA(f), c = a.calc || {}, r = 6 + i;
-      const row = [f.id, a.category || "", a.trade || "", `${a.title}${a.proposal ? "\n" + a.proposal : ""}`, ev(a), [].concat(a.assumptions || []).join("; "),
+      const row = [f.id, a.category || "", a.trade || "", a.what ? `${a.title}\n${a.what}\nHow found: ${a.how_found || ""}` : `${a.title}${a.proposal ? "\n" + a.proposal : ""}`, ev(a), [].concat(a.assumptions || []).join("; "),
         c.baseline_cost != null ? c.baseline_cost : "", c.net != null ? -c.net : "Unpriced", c.net == null ? "Unpriced" : c.net > 0 ? "Reduction" : c.net < 0 ? "Increase" : "Neutral",
-        a.confidence || "", a.meets_spec || a.compliance_status || "", vKey(f), a.next_action || ""];
+        a.confidence || "", a.meets_spec || a.compliance_status || "", a.client_option ? "Client option" : vKey(f), a.action || a.next_action || ""];
       row.forEach((v, j) => { const x = vm.getCell(r, j + 1); x.value = v; x.font = XF(); x.border = XB; x.alignment = { wrapText: true, vertical: "top" }; if (j === 6 || j === 7) x.numFmt = M; }); });
     if (opp.length) { vm.dataValidations.add(`L6:L${5 + opp.length + 50}`, { type: "list", allowBlank: true, formulae: ['"' + VE_KEYS.join(",") + '"'] }); vm.dataValidations.add(`B6:B${5 + opp.length + 50}`, { type: "list", allowBlank: true, formulae: ['"' + VE_CATS.join(",") + '"'] }); }
     const kr = 7 + opp.length; vm.mergeCells(kr, 1, kr, vmCols.length); Object.assign(vm.getCell(kr, 1), { value: "Status key: Probable = evidence in our own documents or price, low design risk. Possible = needs consultant, client or trade partner input. Check only / Rate only / Lever only / Upside only = excluded from totals. Edit column L to change what the Summary counts." }); vm.getCell(kr, 1).font = XF({ italic: true, color: { argb: XL.char } }); vm.getCell(kr, 1).alignment = { wrapText: true }; vm.getRow(kr).height = 30;
     const cl = []; for (const f of ve.findings) { const c = vA(f).cost || {}; for (const side of ["baseline", "alternative", "implementation", "programme_benefit"]) for (const l of c[side] || []) cl.push([f.id, side.replace("_", " "), l.desc || l.item || "", l.qty, l.unit, l.rate, l.amount != null ? l.amount : (l.qty != null && l.rate != null ? l.qty * l.rate : null), l.qty_source || l.takeoff || "", l.rate_source || ""]); }
     sheet("Cost & takeoffs", "Cost builds and quantities", [["Ref", 9], ["Side", 14], ["Item", 40], ["Qty", 10], ["Unit", 8], ["Rate", 12], ["Amount", 14], ["Quantity source", 30], ["Rate source", 30]], cl, [5, 6]);
     sheet("Scope gaps", "Scope risks and gaps", [["Ref", 9], ["Trade", 14], ["Location", 18], ["Risk", 34], ["What may be missing", 40], ["Low", 12], ["Likely", 12], ["High", 12], ["Confidence", 12], ["Evidence", 34], ["Next action", 32]],
-      risk.map((f) => { const a = vA(f), e = a.exposure || {}; return [f.id, a.trade, a.location, a.title, a.proposal, e.low, e.base, e.high, a.confidence, ev(a), a.next_action]; }), [5, 6, 7]);
+      risk.map((f) => { const a = vA(f), e = a.exposure || {}; return [f.id, a.trade, a.location, a.title, a.what ? `${a.what}\nHow found: ${a.how_found || ""}` : a.proposal, e.low, e.base, e.high, a.confidence, ev(a), a.action || a.next_action]; }), [5, 6, 7]);
     sheet("User input", "Your ideas", [["Idea", 36], ["Trade", 14], ["Where", 20], ["Details", 44], ["Status", 18], ["Finding", 10], ["Raised", 12]],
       ve.ideas.map((i) => [i.title, i.trade, i.location, i.description, i.status || "Awaiting review", i.finding_id || "", i.createdAt ? new Date(i.createdAt).toLocaleDateString("en-AU") : ""]));
     const cov = ve.cov || {}, sg = wb.addWorksheet("Sources & gaps", { views: [{ showGridLines: false }] });

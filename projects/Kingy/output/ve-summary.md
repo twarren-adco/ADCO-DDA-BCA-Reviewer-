@@ -1,4 +1,4 @@
-# Kingy (Uniting Kingscliff): value engineering review, run 1 (08/12/2026)
+# Kingy (Uniting Kingscliff): value engineering review, run 1 (08/12/2026, revised 09/12/2026)
 
 Prices, rates and BOQ values are Confidential and are not in this file. They are held on the hub
 (Value engineering section) and in the git-ignored `output/ve/` working files.
@@ -71,3 +71,29 @@ basement raft slab) were not re-claimed.
 - The Section J report names the site "Logan Central QLD".
 - The waterproofing register carries template rows from another job.
 - The file labelled "JLL Materials Specification" is a waterproofing materials spec (WIR-NC-0333).
+
+## Revision 09/12/2026, after the team's VM register
+
+- **VE-013 withdrawn.** BOQ row 389 is surface water treatment hire, not post-construction
+  monitoring (team's dewatering build-up). The estimator should relabel the line.
+- **VE-003 restated.** Dewatering is a 65-week quote spread across C.2 to C.7. The idea is now to
+  switch it off once the ground floor resists uplift.
+- **VE-007 downgraded.** ADCO has already answered the QS on the capping beam rate. All that
+  remains is to check the spoil isn't priced twice.
+- **Three checks on the team's items:**
+
+  | Item | Team item | Problem |
+  |---|---|---|
+  | VE-R17 | 106 | It removes EV sprinklers the FER requires (FER Rev 02 p.46) |
+  | VE-R18 | 125 | It relies on a J1V3 report that covers only the RAC |
+  | VE-R19 | 108 | The admix in lieu of the membrane needs the waterproofing consultant (spec p.88) |
+
+- **Every item rewritten in four plain lines:** the money, what's wrong, how it was found,
+  what to do.
+- **Rule outcomes rebuilt.** Rules not actually tested are now "Not yet reviewed" (154), instead
+  of the earlier bulk "reviewed, no finding". This includes services rules the team found
+  savings on (aluminium submains R-014, lighting R-013).
+- **Team list loaded.** The team's 124 items are loaded as Kingy ideas on the hub, with the
+  checks above against the matching items.
+- **Trades nobody has reviewed yet** (each over 0.5% of the BOQ): ADCO design fees,
+  reinforcement fix, post-tensioning, lifts, modular construction, door supply, control joints.

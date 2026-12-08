@@ -3,10 +3,12 @@
 ve.py - the Value Engineering engine for ADCO Drawing Tools (docs/ve.md).
 
   python3 tools/ve.py rules import <checklist.xlsx>          # VE / lessons-learnt workbook -> ve/rules-library.json
+  python3 tools/ve.py rules add <lessons.json>               # generic lessons from a project's VM register (no names, no prices)
   python3 tools/ve.py boq import <job> <boq.xlsx> [--sheet CostX] [--cols code=A,desc=B,qty=E,unit=F,rate=G,amount=I]
                                                               # optional pricing baseline -> output/ve/boq.json (+ reconciliation)
   python3 tools/ve.py boq summary <job>                       # reconciliation, statuses, credits ledger, cost centres
-  python3 tools/ve.py check <job>                             # validate findings.json, compute costs and the selected package
+  python3 tools/ve.py check <job>                             # validate findings, rule outcomes and trade coverage; costs and package
+  python3 tools/ve.py coverage <job>                          # BOQ trades by value: finding, reasoned no-finding, or NOT REVIEWED
   python3 tools/ve.py publish <job> [--hub-dir .tmp/ve-hub]   # writes for the hub (ve/<job>, findings, ideas untouched)
 
 Working files live in projects/<job>/output/ve/ and are git-ignored (rates and BOQ
@@ -36,7 +38,14 @@ CONFIDENCE = ["High", "Moderate", "Low"]
 COMPLIANCE = ["Evidence supports", "Technical verification pending", "Does not satisfy"]
 CONTRACT = ["Meets requirement", "Departure required", "Unresolved"]
 RULE_OUTCOMES = ["Applicable - finding raised", "Applicable - reviewed, no finding", "Not applicable",
-                 "Blocked - missing evidence", "Incomplete source rule - clarification required"]
+                 "Blocked - missing evidence", "Incomplete source rule - clarification required", "Not yet reviewed"]
+# outcomes that claim a rule was tested: each needs its own evidence (doc + page/sheet/row/clause)
+RULE_NEEDS_EVIDENCE = ("Applicable - reviewed, no finding", "Not applicable")
+# Plain wording (owner's direction 09/12/2026): every item says the money, what's wrong, how it
+# was found and what to do, and the title starts with the money.
+PLAIN = ["money", "what", "how_found", "action"]
+TITLE_RX = re.compile(r"^(Saving|Possible saving|Risk|Withdrawn|Client option)\b[^:]{0,80}:", re.I)
+TRADE_SHARE = 0.005     # a BOQ trade over 0.5% of the leaf total must be reviewed (finding or reasoned no-finding)
 BOQ_STATUSES = ["Priced", "Included elsewhere", "Composite allowance", "Provisional sum", "Not applicable",
                 "Explicitly excluded", "Unpriced", "Zero-priced", "Coverage unresolved"]
 
@@ -105,8 +114,16 @@ def rules_import(path, out=LIB):
             if isinstance(v, str):
                 r["raw_source"][k] = NAME_RX.sub("[ADCO contact]", v)
         r["raw_text"] = NAME_RX.sub("[ADCO contact]", r["raw_text"])
+    # rules learnt from project VM registers (ve.py rules add) are not in the workbook: carry them over
+    kept = []
+    if out.exists():
+        kept = [r for r in json.loads(out.read_text()).get("rules", []) if r.get("origin") == "register"]
+    for r in kept:
+        r["rule_id"] = f"R-{len(recs)+1:03d}"; recs.append(r)
     lib = {"source": re.sub(r"^[0-9a-f]{8}-", "", pathlib.Path(path).name), "imported_at": now(), "per_sheet": per_sheet,
            "records": len(recs), "distinct": sum(1 for r in recs if not r["duplicate_of"]), "rules": recs}
+    if kept:
+        lib["per_sheet"]["(learnt from VM registers)"] = len(kept)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(lib, indent=1, default=str))
     return lib
@@ -336,12 +353,13 @@ def maturity_totals(findings):
     """Separate views of value that must not be added together (brief s.17)."""
     out = {"priced_under_review": 0.0, "approved_forecast": 0.0, "committed_or_realised": 0.0,
            "scope_exposure_base": 0.0, "unpriced_opportunities": 0, "unpriced_risks": 0,
-           "probable": 0.0, "possible": 0.0, "excluded_from_totals": 0}
+           "probable": 0.0, "possible": 0.0, "excluded_from_totals": 0,
+           "client_options": 0, "client_options_value": 0.0}
     for f in findings:
         a, u = f.get("ai", f), f.get("user", {})
         dec = u.get("decision", a.get("decision", "Identified"))
         real = u.get("realisation", a.get("realisation", "Forecast"))
-        if dec in ("Rejected", "Withdrawn"):
+        if dec in ("Rejected", "Withdrawn") or a.get("withdrawn_by_review"):
             continue
         if a.get("kind") == "risk":
             ex = (a.get("exposure") or {}).get("base")
@@ -349,6 +367,12 @@ def maturity_totals(findings):
                 out["unpriced_risks"] += 1
             else:
                 out["scope_exposure_base"] += ex
+            continue
+        if a.get("client_option"):          # a brief change for the client to choose: listed, never in totals
+            n = finding_calc(f)["net"]
+            out["client_options"] += 1
+            if n is not None:
+                out["client_options_value"] += n
             continue
         key = u.get("status_key", a.get("status_key", "Probable"))
         if key not in COUNTED:
@@ -395,6 +419,14 @@ def validate(findings):
             errs.append(f"{fid}: status_key must be one of {STATUS_KEYS}")
         if a.get("type") and a["type"] not in TYPES:
             errs.append(f"{fid}: type '{a['type']}' not in {TYPES}")
+        if not (a.get("withdrawn_by_review")):
+            for k in PLAIN:
+                if not a.get(k):
+                    errs.append(f"{fid}: missing plain-wording field '{k}' (money, what, how_found, action)")
+            if a.get("title") and not TITLE_RX.match(a["title"]):
+                errs.append(f"{fid}: title must start with the money, e.g. 'Saving about $40k: ...' or 'Risk not priced: ...'")
+        if a.get("client_option") and a.get("contract_status") != "Departure required":
+            errs.append(f"{fid}: a client option is a brief change: contract_status must be 'Departure required'")
         for ev in a.get("evidence") or []:
             if not (ev.get("doc") and (ev.get("page") or ev.get("sheet") or ev.get("row") or ev.get("clause"))):
                 errs.append(f"{fid}: evidence needs a document and a page/sheet/row/clause (filename alone is not enough)")
@@ -404,6 +436,59 @@ def validate(findings):
                 if ln.get("rate") is not None and not ln.get("rate_source"):
                     errs.append(f"{fid}: {side} rate without rate_source")
     return errs
+
+
+def validate_rules(rules, finding_ids=()):
+    """A rule outcome is a claim. 'Reviewed, no finding' and 'Not applicable' need the rule's own
+    evidence; 'finding raised' must name findings that exist. Untested rules say so."""
+    errs = []
+    for r in rules:
+        rid, o = r.get("rule_id"), r.get("outcome")
+        if o not in RULE_OUTCOMES:
+            errs.append(f"{rid}: outcome '{o}' not in {RULE_OUTCOMES}"); continue
+        if o in RULE_NEEDS_EVIDENCE:
+            ev = r.get("evidence") or []
+            if not ev or not all(e.get("doc") and (e.get("page") or e.get("sheet") or e.get("row") or e.get("clause")) for e in ev):
+                errs.append(f"{rid}: '{o}' needs evidence (doc + page/sheet/row/clause); if it wasn't tested, use 'Not yet reviewed'")
+            if not r.get("note"):
+                errs.append(f"{rid}: '{o}' needs a note saying what was checked")
+        if o == "Applicable - finding raised":
+            ids = r.get("finding_ids") or []
+            if not ids or (finding_ids and any(i not in finding_ids for i in ids)):
+                errs.append(f"{rid}: 'finding raised' must list existing finding_ids")
+    return errs
+
+
+def trade_coverage(job, findings, cov=None, share=TRADE_SHARE):
+    """Every BOQ trade above `share` of the leaf total needs a finding (evidence citing one of its
+    rows) or a reasoned entry in coverage.json 'trades'. Returns (table, errors)."""
+    p = vedir(job) / "boq.json"
+    if not p.exists():
+        return [], []
+    b = json.loads(p.read_text())
+    rows = {r["row"]: r for r in b["rows"]}
+    total = b["reconciliation"]["leaf_sum"] or 1
+    by_trade = {}
+    for f in findings:
+        a = f.get("ai", f)
+        if a.get("withdrawn_by_review"):
+            continue
+        for ev in a.get("evidence") or []:
+            for n in re.findall(r"\d+", str(ev.get("row") or "")):
+                t = (rows.get(int(n)) or {}).get("trade")
+                if t:
+                    by_trade.setdefault(t, set()).add(f.get("id") or a.get("id"))
+    reviewed = (cov or {}).get("trades") or {}
+    table, errs = [], []
+    for t, v in sorted(b["reconciliation"]["trades"].items(), key=lambda kv: -kv[1]["amount"]):
+        pct = v["amount"] / total
+        fs = sorted(by_trade.get(t, []))
+        rv = reviewed.get(t) or {}
+        state = "finding" if fs else (rv.get("status") or "")
+        table.append({"trade": t, "amount": v["amount"], "share": round(pct * 100, 2), "findings": fs, "review": state, "note": rv.get("note", "")})
+        if pct >= share and not fs and not (rv.get("status") and rv.get("note")):
+            errs.append(f"trade '{t}' ({pct*100:.1f}% of cost) has no finding and no reviewed entry in coverage.json 'trades'")
+    return table, errs
 
 
 def load_findings(job):
@@ -421,6 +506,13 @@ def cmd_check(a):
         f["calc"] = finding_calc(f)
     pk = package(fs, d.get("shared_costs"))
     mt = maturity_totals(fs)
+    ids = {f.get("id") for f in fs}
+    rp, cp = vedir(a.job) / "rules.json", vedir(a.job) / "coverage.json"
+    if rp.exists():
+        errs += validate_rules(json.loads(rp.read_text()).get("outcomes", []), ids)
+    cov = json.loads(cp.read_text()) if cp.exists() else {}
+    _, terrs = trade_coverage(a.job, fs, cov)
+    errs += terrs
     print(json.dumps({"findings": len(fs), "errors": errs, "package": pk, "maturity": mt}, indent=1))
     if errs:
         sys.exit(1)
@@ -480,7 +572,51 @@ def cmd_publish(a):
     print(f"{len(writes)} writes. Send in ArtifactData batches of at most 50 (pin if_version on existing documents).")
 
 
+def cmd_coverage(a):
+    d = load_findings(a.job)
+    cp = vedir(a.job) / "coverage.json"
+    table, errs = trade_coverage(a.job, d.get("findings", []), json.loads(cp.read_text()) if cp.exists() else {})
+    for t in table:
+        print(f"{t['share']:6.2f}%  {t['trade'][:40]:40}  {', '.join(t['findings'])[:40] or t['review'] or '-- NOT REVIEWED --'}")
+    print("\n".join(errs) or "every trade over the threshold is covered")
+
+
+def rules_add(path, out=LIB):
+    """Add generic lessons from a project's VM register (a JSON list prepared by the reviewer:
+    {category, discipline, opportunity, benefit, applies_when, check}). No names, prices or
+    project-specific quantities. Each becomes a rule with origin 'register'."""
+    lib = json.loads(out.read_text())
+    new = json.loads(pathlib.Path(path).read_text())
+    have = {_frozen(r["raw_text"]) for r in lib["rules"]}
+    added = 0
+    for x in new["rules"]:
+        text = " | ".join(str(x.get(k)).strip() for k in ("category", "discipline", "opportunity", "benefit") if x.get(k))
+        if MONEY_RX.search(text) or NAME_RX.search(text):
+            sys.exit(f"remove prices/names first: {text[:80]}")
+        if _frozen(text) in have:
+            continue
+        lib["rules"].append({"rule_id": f"R-{len(lib['rules'])+1:03d}", "sheet": "VM register: " + new.get("source", "project"),
+                             "row": None, "raw_source": x, "raw_text": text, "review_question": x.get("check", ""),
+                             "discipline": x.get("discipline", ""), "tags": x.get("tags", []), "applicability": x.get("applies_when", ""),
+                             "evidence_needed": x.get("check", ""), "cost_mechanism": x.get("benefit", ""), "constraints": x.get("constraints", ""),
+                             "specialist": x.get("specialist", ""), "duplicate_of": None, "incomplete": False, "origin": "register"})
+        added += 1
+    lib["records"] = len(lib["rules"]); lib["distinct"] = sum(1 for r in lib["rules"] if not r["duplicate_of"])
+    lib["per_sheet"]["(learnt from VM registers)"] = sum(1 for r in lib["rules"] if r.get("origin") == "register")
+    out.write_text(json.dumps(lib, indent=1, default=str))
+    return added
+
+
+MONEY_RX = re.compile(r"\$\s?\d|\d{2,3},\d{3}")
+
+
+def _frozen(t):
+    return frozenset(_norm_words(t))
+
+
 def cmd_rules(a):
+    if a.action == "add":
+        print(f"{rules_add(a.path)} rule(s) added"); return
     if a.action == "import":
         lib = rules_import(a.path)
         print(json.dumps({k: lib[k] for k in ("source", "per_sheet", "records", "distinct")}, indent=1))
@@ -505,10 +641,11 @@ def cmd_boq(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("rules"); s.add_argument("action", choices=["import", "show"]); s.add_argument("path", nargs="?"); s.set_defaults(f=cmd_rules)
+    s = sub.add_parser("rules"); s.add_argument("action", choices=["import", "show", "add"]); s.add_argument("path", nargs="?"); s.set_defaults(f=cmd_rules)
     s = sub.add_parser("boq"); s.add_argument("action", choices=["import", "summary"]); s.add_argument("job"); s.add_argument("path", nargs="?")
     s.add_argument("--sheet"); s.add_argument("--cols"); s.add_argument("--header-row", type=int); s.add_argument("--total", type=float); s.set_defaults(f=cmd_boq)
     s = sub.add_parser("check"); s.add_argument("job"); s.set_defaults(f=cmd_check)
+    s = sub.add_parser("coverage"); s.add_argument("job"); s.set_defaults(f=cmd_coverage)
     s = sub.add_parser("publish"); s.add_argument("job"); s.add_argument("--hub-dir", default=".tmp/ve-hub")
     s.add_argument("--head-exists", action="store_true"); s.set_defaults(f=cmd_publish)
     a = ap.parse_args(); a.f(a)

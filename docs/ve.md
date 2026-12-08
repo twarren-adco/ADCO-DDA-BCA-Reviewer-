@@ -34,6 +34,60 @@ Numbers are stored as text; leaf totals are in H and subtotals only in I. On
 rows 10610 to 10611. Another job's export may differ: check the header row and
 columns before importing.
 
+## Lessons from Kingscliff run 1 (09/12/2026)
+
+The team's own VM register for Kingscliff had about 128 items; run 1 found about 8
+of them. The causes, and the rules that now stop them:
+
+1. **Rules were signed off without being tested.** 68 rules were marked "reviewed,
+   no finding" in bulk; the team then found savings on several of them (columns,
+   slab profile, lightweight roof, Xypex in lieu of tanking). Now `ve.py check`
+   refuses "Applicable - reviewed, no finding" or "Not applicable" without the
+   rule's own evidence (doc + page/sheet/row/clause) and a note. A rule nobody
+   tested is `Not yet reviewed`, and says so on the hub.
+2. **Services were marked blocked because there were no services drawings.** The
+   BOQ priced them. **A BOQ line is evidence.** Where drawings are missing but the
+   BOQ prices the scope, raise the item from the BOQ (status Possible or Rate
+   only) and say what drawing would confirm it. "Blocked" is only for scope with
+   neither drawings nor BOQ lines.
+3. **Whole trades were never looked at** (landscape, joinery, FF&E, brickwork).
+   Now `ve.py coverage <job>` lists every BOQ trade by value, and `ve.py check`
+   fails while a trade over 0.5% of the BOQ has no finding and no reasoned entry
+   in `coverage.json` `trades` ({trade: {status, note}}). Give each review agent
+   a list of trades, not a list of topics.
+4. **Brief changes were left out.** Deleting a building, a pool or a basement are
+   the client's choices but belong on the register: `client_option: true`,
+   `contract_status: "Departure required"`, category B. They show on the hub as
+   client options and never count in the totals.
+5. **ADCO's own tender documents weren't read.** At intake also read, if
+   uploaded under `pricing/` or `reports/`: the tender clarifications and
+   qualifications, the trade quote build-ups (e.g. dewatering), the CostX
+   returnable, and any client or QS queries with ADCO's responses. A BOQ line's
+   label can be wrong (Kingy row 389 "post-construction groundwater monitoring"
+   is surface water treatment hire): check the build-up before calling it a saving.
+6. **Earlier VM lists teach the next job.** When the team shares a project's VM
+   register, write its generic lessons (no names, no prices, no quantities) to a
+   JSON list and run `ve.py rules add <file>`; they join the library as rules
+   with `origin: "register"` and survive a re-import of the workbook. Load the
+   project's own list into `ve/<job>/ideas` so the next run checks each item
+   against the reports (e.g. a deletion that breaks a Performance Solution).
+
+## Writing each item plainly (owner's direction 09/12/2026)
+
+Every finding has four plain lines, and `ve.py check` rejects an item without them:
+
+- `money`: "Saving about $1.45M (BOQ row 10566 deleted)", "Risk about $117k,
+  range $0–$234k", or "Not priced: needs <who/what>".
+- `what`: what is wrong, 1 to 3 short sentences, with BOQ rows and document pages
+  inline. Explain a technical term the first time.
+- `how_found`: one sentence: what was compared with what.
+- `action`: one sentence: who does what.
+
+The `title` starts with the money: "Saving about $40k: balcony fabric is
+over-measured", "Risk not priced: acid sulfate soil treatment has no price",
+"Client option, saving about $6.1M: delete Building A", "Withdrawn: ...". Round
+under $100k to the nearest $1k, above that to two significant figures.
+
 ## Where things live (hub database)
 
 | Path | Written by | Holds |
@@ -41,7 +95,7 @@ columns before importing.
 | `ve/<job>` | page (`settings`: target, baseline, baseline_location, margin_pct, lump_sum, must_not_change, notes), session (`last_run`, `counts`, `maturity`, `package`) | inputs from Review inputs; last run summary |
 | `ve/<job>/findings/<id>` | session writes `ai`; page writes `user` | one finding. **A run never changes `user`** (decision, realisation, status_key, owner, notes, selected) |
 | `ve/<job>/ideas/<id>` | page (Add idea); session sets `status`, `finding_id` | the user's own ideas |
-| `ve/<job>/coverage/_summary` | session | `areas` [{area, status, note}], `rule_outcomes` {outcome: n}, `gaps` [...], `sources` [{doc, revision, note}], `boq` {file, reconciles} |
+| `ve/<job>/coverage/_summary` | session | `areas` [{area, status, note}], `trades` {BOQ trade: {status, note}}, `rule_outcomes` {outcome: n}, `gaps` [...], `sources` [{doc, revision, note}], `boq` {file, reconciles} |
 
 Working files: `projects/<job>/output/ve/` (`findings.json`, `boq.json`,
 `coverage.json`, `rules.json`), git-ignored.
@@ -57,9 +111,14 @@ Working files: `projects/<job>/output/ve/` (`findings.json`, `boq.json`,
    `registers/<job>/items`.
 2. **Review rules.** If `ve/rules-library.json` exists (`ve.py rules import
    "<checklist>.xlsx"`), turn each distinct record into a project question and
-   record an outcome for each in `rules.json`: `Applicable - finding raised`,
-   `Applicable - reviewed, no finding`, `Not applicable`, `Blocked - missing
-   evidence`, `Incomplete source rule - clarification required`.
+   record an outcome for each in `rules.json` (`{"outcomes": [{rule_id, outcome,
+   note, evidence, finding_ids}]}`): `Applicable - finding raised` (with
+   `finding_ids`), `Applicable - reviewed, no finding` or `Not applicable` (each
+   with its own `evidence` and a `note` saying what was checked), `Blocked -
+   missing evidence` (neither drawings nor BOQ lines), `Incomplete source rule -
+   clarification required`, or `Not yet reviewed`. Never assign outcomes in bulk
+   by category. Hand each review agent the rules for its trades and have it
+   return an outcome per rule.
 3. **Pricing baseline (optional).** `python3 tools/ve.py boq import <job>
    <file> --sheet <sheet> --cols code=A,desc=B,qty=E,unit=F,rate=G,amount=I
    --header-row N [--total X]`, then read the reconciliation. Leaf rows only;
