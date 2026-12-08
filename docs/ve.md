@@ -74,12 +74,15 @@ of them. The causes, and the rules that now stop them:
 
 ## Writing each item plainly (owner's direction 09/12/2026)
 
-Every finding has four plain lines, and `ve.py check` rejects an item without them:
+Every finding has four plain lines (owner's direction 09/12/2026), and `ve.py check` rejects an item without them:
 
 - `money`: "Saving about $1.45M (BOQ row 10566 deleted)", "Risk about $117k,
   range $0–$234k", or "Not priced: needs <who/what>".
-- `what`: what is wrong, 1 to 3 short sentences, with BOQ rows and document pages
-  inline. Explain a technical term the first time.
+- `what`: shown as **Saving details** on an opportunity (what changes, where, and
+  why it costs less) and **What's not covered** on a risk (what the pricing misses
+  and why it matters). 1 to 3 short sentences, with BOQ rows and document pages
+  inline. Explain a technical term the first time. A saving is an opportunity,
+  not a fault: don't word it as something wrong with the design.
 - `how_found`: one sentence: what was compared with what.
 - `action`: one sentence: who does what.
 

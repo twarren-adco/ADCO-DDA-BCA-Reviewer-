@@ -2599,7 +2599,7 @@ function renderVEPane(f, v) {
   }
   if (a.withdrawn_by_review) p.append(el("p", "hint warn", "Withdrawn by the review: " + (a.withdrawn_reason || "see below")));
   if (a.client_option) p.append(el("p", "hint", "Client option: a change to the brief for the client to choose. Not counted in the totals."));
-  if (a.what) { kv(a.kind === "risk" ? "The risk" : "The saving", a.money); kv("What's wrong", a.what); kv("How we found it", a.how_found); kv("What to do", a.action); }
+  if (a.what) { kv(a.kind === "risk" ? "The risk" : "The saving", a.money); kv(a.kind === "risk" ? "What's not covered" : "Saving details", a.what); kv("How we found it", a.how_found); kv("What to do", a.action); }
   else { kv("Current requirement", a.current_requirement); kv(a.kind === "risk" ? "What may be missing" : "Proposal", a.proposal); }
   if (a.kind === "risk") { const e = a.exposure || {}; kv("Exposure (low / likely / high)", e.base == null ? "Unpriced" : [e.low, e.base, e.high].map(money).join(" / ")); }
   else {

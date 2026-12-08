@@ -41,8 +41,8 @@ RULE_OUTCOMES = ["Applicable - finding raised", "Applicable - reviewed, no findi
                  "Blocked - missing evidence", "Incomplete source rule - clarification required", "Not yet reviewed"]
 # outcomes that claim a rule was tested: each needs its own evidence (doc + page/sheet/row/clause)
 RULE_NEEDS_EVIDENCE = ("Applicable - reviewed, no finding", "Not applicable")
-# Plain wording (owner's direction 09/12/2026): every item says the money, what's wrong, how it
-# was found and what to do, and the title starts with the money.
+# Plain wording (owner's direction 09/12/2026): every item says the money, the saving details (or for
+# a risk, what's not covered), how it was found and what to do; the title starts with the money.
 PLAIN = ["money", "what", "how_found", "action"]
 TITLE_RX = re.compile(r"^(Saving|Possible saving|Risk|Withdrawn|Client option)\b[^:]{0,80}:", re.I)
 TRADE_SHARE = 0.005     # a BOQ trade over 0.5% of the leaf total must be reviewed (finding or reasoned no-finding)
@@ -422,7 +422,7 @@ def validate(findings):
         if not (a.get("withdrawn_by_review")):
             for k in PLAIN:
                 if not a.get(k):
-                    errs.append(f"{fid}: missing plain-wording field '{k}' (money, what, how_found, action)")
+                    errs.append(f"{fid}: missing plain-wording field '{k}' (money; what = saving details / what's not covered; how_found; action)")
             if a.get("title") and not TITLE_RX.match(a["title"]):
                 errs.append(f"{fid}: title must start with the money, e.g. 'Saving about $40k: ...' or 'Risk not priced: ...'")
         if a.get("client_option") and a.get("contract_status") != "Departure required":
