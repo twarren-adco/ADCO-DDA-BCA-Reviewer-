@@ -22,3 +22,9 @@ projects/*/output/markups/*/*.pdf
 standards/*.pdf
 standards/*.PDF
 standards/.index*
+
+# Value Engineering working files: BOQ rows, rates and cost builds are commercially
+# sensitive (Confidential under the AI Acceptable Use Policy). The hub holds the records.
+projects/*/output/ve/
+*BoQ*.xlsx
+*BOQ*.xlsx

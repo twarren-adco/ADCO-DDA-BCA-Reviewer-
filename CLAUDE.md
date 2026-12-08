@@ -1,6 +1,6 @@
 # ADCO Drawing Tools: instructions for Claude
 
-This repository holds three tools that share one drawing store, one scale engine
+This repository holds four tools that share one drawing store, one scale engine
 (`tools/drawing.py`, calibration, grids, levels, sheet matching) and one hub page:
 
 1. **Compliance pre-check** (BCA / DDA), described in the rest of this file.
@@ -8,9 +8,12 @@ This repository holds three tools that share one drawing store, one scale engine
    Read it when a request starts with "Do a take-off" or asks to measure drawings.
 3. **Mark-up** (site compounds, fencing and other mark-ups drawn on a sheet),
    described in `docs/markup.md`. Read it when a request starts with "Do a mark-up".
+4. **Value engineering** (savings and scope risks), described in `docs/ve.md`.
+   Read it when a request starts with "Run the VE review". Rates and BOQ values
+   are Confidential: follow its data handling section.
 
 The rules on data handling, calibration before measuring and saving progress
-apply to all three.
+apply to all four.
 
 ## Compliance pre-check
 
@@ -259,6 +262,8 @@ docs/checklist.md          the review checklist
 docs/tolerances.md         ADCO site tolerance margins (No construction tolerance status)
 docs/takeoff.md            the Measure tool (take-offs)
 docs/markup.md             the Mark-up tool (drawing mark-ups)
+docs/ve.md                 the Value engineering tool
+tools/ve.py                VE engine: rules import, BOQ import/reconcile, cost and package maths, publish
 tools/                     scripts (see below)
 ```
 

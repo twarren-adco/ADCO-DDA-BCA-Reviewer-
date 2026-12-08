@@ -301,12 +301,10 @@ body { background: var(--ground) }
 .pagehead h1 { margin: 0; font: 700 clamp(24px, 2.6vw, 32px)/1.15 var(--narrow) }
 .pagehead .sub { color: var(--ink-2); font-size: 14px }
 .panel { background: transparent; padding: 0 }
-.panel.flush, #tab-drawings, #tab-markup, #tab-mk { display: grid; gap: 18px }
+.panel.flush, #tab-drawings, #tab-markup, #tab-mk, #tab-ve { display: grid; gap: 18px }
 #facts-sec form { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
 .block { background: var(--paper) }
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
-@media (max-width: 1180px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
-@media (max-width: 560px) { .cards { grid-template-columns: minmax(0, 1fr) } }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0 }
 .card h2 { margin: 0; font: 700 17px/1.2 var(--narrow) }
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
@@ -345,6 +343,26 @@ body { background: var(--ground) }
 .ipane .v { font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere }
 .ipane .quote { font-style: italic; color: var(--ink-2); border-left: 3px solid var(--adco-40); padding-left: 10px }
 .ipane img { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff }
+/* value engineering */
+.vehead, .verow { display: grid; grid-template-columns: 76px minmax(0, 1fr) 110px 92px 112px; gap: 12px; align-items: center; padding: 12px 16px }
+.vehead { font: 700 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--line) }
+.verow { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; color: var(--ink); text-align: left; cursor: pointer }
+.verow:last-child { border-bottom: 0 } .verow:hover { background: var(--ground) }
+.verow[aria-selected="true"] { background: var(--adco-10); box-shadow: inset 4px 0 0 var(--adco) }
+.verow:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px }
+.verow .iid { font: 700 13px/1.2 var(--sans); color: var(--adco); white-space: nowrap }
+.verow .itm { font-weight: 700; min-width: 0 } .verow .itm small { display: block; font-weight: 400; color: var(--ink-2); margin-top: 2px; font-size: 12.5px }
+.verow .na { font-size: 12.5px; color: var(--ink-2); grid-column: 2 / -1; margin-top: -6px }
+.money { font: 700 14px/1.2 var(--sans); text-align: right; white-space: nowrap } .money.up { color: var(--ok) } .money.down { color: #C0262D } .money.un { color: var(--ink-2); font-weight: 400; font-style: italic }
+.vestats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 12px }
+.vestat { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px }
+.vestat b { font: 700 22px/1.1 var(--narrow) } .vestat span { font-size: 12.5px; color: var(--ink-2) }
+.vecov { display: grid; gap: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+.vecov > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13.5px } .vecov > div:last-child { border-bottom: 0 }
+#ve-views { flex-wrap: wrap; width: auto; justify-self: start }
+#tab-ve > * { min-width: 0 } #tab-ve .prompt { overflow-wrap: anywhere; min-width: 0; flex: 1 1 240px }
+.vepkg { font-size: 13.5px } .vepkg.err { color: #C0262D }
+@media (max-width: 760px) { .vehead { display: none } .verow { grid-template-columns: minmax(0, 1fr) auto } .verow .iid { grid-column: 1 / -1 } .verow .conf, .verow .dec { display: none } .verow .na { grid-column: 1 / -1 } }
 .bar { left: 256px }
 @media (max-width: 900px) {
   .app { flex-direction: column }
@@ -508,6 +526,7 @@ td.acts { white-space: nowrap } td.acts .btn + .btn { margin-left: 6px }
       <button class="navbtn" role="tab" id="t-issues" aria-controls="tab-issues" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg><span>Compliance</span> <span class="count" id="t-issues-count" hidden>0</span></button>
       <button class="navbtn" role="tab" id="t-markup" aria-controls="tab-markup" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span>Measure</span> <span class="count" id="t-markup-count" hidden>0</span></button>
       <button class="navbtn" role="tab" id="t-mk" aria-controls="tab-mk" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l3-1 12-12-2-2L4 18z"/><path d="M14 6l4 4"/></svg><span>Mark-up</span> <span class="count" id="t-mk-count" hidden>0</span></button>
+      <button class="navbtn" role="tab" id="t-ve" aria-controls="tab-ve" aria-selected="false" type="button" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3.5 5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3"/></svg><span>Value engineering</span> <span class="count" id="t-ve-count" hidden>0</span></button>
     </div>
     <p class="sidenote">A pre-check, not a certification. Public and internal information only: use a job code if a client name is sensitive, and never enter contract values or prices.</p>
   </nav>
@@ -536,6 +555,9 @@ td.acts { white-space: nowrap } td.acts .btn + .btn { margin-left: 6px }
         <section class="card"><div class="card-top"><h2>Mark-up</h2><span class="pill idle" id="ov-mk-pill">None yet</span></div>
           <div class="big teal" id="ov-mk-big">–</div><p class="muted" id="ov-mk-text">Site compounds, fencing and other mark-ups on the drawings.</p>
           <button class="linkbtn" id="goto-mk" type="button">Open mark-ups</button></section>
+        <section class="card"><div class="card-top"><h2>Value engineering</h2><span class="pill idle" id="ov-ve-pill">Not run</span></div>
+          <div class="big" id="ov-ve-big">–</div><p class="muted" id="ov-ve-text">Savings and scope risks found in the drawings, take-offs and pricing.</p>
+          <button class="linkbtn" id="goto-ve" type="button">Open value engineering</button></section>
       </div>
       <section class="card wide"><h2>Progress</h2><ol class="pipe" id="pipe" aria-label="Review progress"></ol></section>
       <div class="facts-sec" id="facts-sec">
@@ -790,6 +812,67 @@ td.acts { white-space: nowrap } td.acts .btn + .btn { margin-left: 6px }
       </div>
       <div class="tolist" id="mklist"></div>
       <div class="empty" id="mkempty">No mark-ups yet.</div>
+    </div>
+
+    <div class="panel" id="tab-ve" role="tabpanel" aria-labelledby="t-ve" hidden>
+      <div class="row between">
+        <p class="lede">Ways to reduce cost without losing what the client, the DA or the brief requires, and scope that may not be priced. Claude proposes; you decide. Unpriced items are not zero.</p>
+        <div class="row">
+          <button class="btn btn-primary" id="ve-run-btn" type="button" aria-expanded="false" aria-controls="ve-run">Run VE review</button>
+          <button class="btn btn-line" id="ve-idea-btn" type="button" aria-expanded="false" aria-controls="ve-idea">Add idea</button>
+          <button class="btn btn-line" id="ve-inp-btn" type="button" aria-expanded="false" aria-controls="ve-inp">Review inputs</button>
+          <button class="btn btn-line" id="ve-xlsx" type="button" disabled>Export</button>
+        </div>
+      </div>
+      <div class="runbox" id="ve-run" hidden>
+        <h3>Run the VE review</h3>
+        <p class="lede">This starts a Claude Code session for <b id="ve-run-job"></b>. It reads the project facts, the stored drawings and reports, the take-offs and compliance issues, your ideas and the inputs below, then publishes opportunities and scope risks here. Your decisions and notes on earlier findings are kept.</p>
+        <ul class="checks" id="ve-checks"></ul>
+        <div class="grid">
+          <div class="f wide"><label for="ve-focus">Focus (optional)</label>
+            <textarea id="ve-focus" placeholder="e.g. Structure and façade first; Building C only; anything over $50k"></textarea></div>
+        </div>
+        <div class="row"><button class="btn btn-primary" id="ve-go" type="button">Start VE review</button><button class="btn btn-line" id="ve-run-cancel" type="button">Cancel</button></div>
+        <div class="dz-status" id="ve-status" role="status" aria-live="polite"></div>
+        <div id="ve-fallback" hidden>
+          <p class="lede">Or start it yourself: open a Claude Code session on the reviewer repository and send this request.</p>
+          <div class="row"><span class="prompt" id="ve-prompt"></span><button class="btn btn-line btn-sm" id="ve-copy" type="button">Copy</button></div>
+        </div>
+      </div>
+      <form class="block" id="ve-inp" hidden>
+        <h3>Review inputs</h3>
+        <div class="grid">
+          <div class="f"><label for="ve-target">Target saving ($, optional)</label><input id="ve-target" type="text" inputmode="numeric" placeholder="e.g. 2,000,000"></div>
+          <div class="f"><label for="ve-base">Pricing baseline</label>
+            <select id="ve-base"><option value="none">None: use take-offs, rates flagged as assumptions</option><option value="boq">Rated BOQ (give its location below)</option><option value="estimate">Estimate / cost plan (give its location below)</option></select></div>
+          <div class="f wide"><label for="ve-base-loc">Where the pricing is</label><input id="ve-base-loc" type="text" placeholder="e.g. SharePoint: Kingy / Estimating / Rated BoQ.xlsx, sheet CostX"><span class="hint">Rates and BOQ values are commercially sensitive. Check the Approved AI Tools Register before using a live BOQ, or give a de-identified copy.</span></div>
+          <div class="f wide"><label for="ve-fixed">Must not change</label><textarea id="ve-fixed" placeholder="e.g. DA conditions on façade materials and building height; client brief room sizes; anything needing a DA modification"></textarea></div>
+          <div class="f wide"><label for="ve-notes">Other notes for Claude</label><textarea id="ve-notes" placeholder="e.g. Programme benefits must be evidenced; precaster already engaged"></textarea></div>
+        </div>
+        <div class="row"><button class="btn btn-primary" id="ve-inp-save" type="submit">Save inputs</button><span class="dz-status" id="ve-inp-st" role="status" aria-live="polite"></span></div>
+      </form>
+      <form class="block" id="ve-idea" hidden>
+        <h3>Add an idea</h3>
+        <p class="muted">Claude checks your idea against the drawings and pricing in the next review and prices it if it can. It stays under Your ideas until then.</p>
+        <div class="grid">
+          <div class="f wide"><label for="vi-title">Idea</label><input id="vi-title" type="text" maxlength="120" placeholder="e.g. Swap in situ stairs for precast" required></div>
+          <div class="f"><label for="vi-trade">Trade</label><input id="vi-trade" type="text" maxlength="40" placeholder="e.g. Concrete"></div>
+          <div class="f"><label for="vi-loc">Where</label><input id="vi-loc" type="text" maxlength="60" placeholder="e.g. Buildings A to C, all fire stairs"></div>
+          <div class="f wide"><label for="vi-desc">Details</label><textarea id="vi-desc" placeholder="What changes, why it saves money, anything Claude should check"></textarea></div>
+        </div>
+        <div class="row"><button class="btn btn-primary" type="submit">Save idea</button><button class="btn btn-line" id="vi-cancel" type="button">Cancel</button><span class="dz-status" id="vi-st" role="status" aria-live="polite"></span></div>
+      </form>
+      <div class="vestats" id="ve-stats"></div>
+      <div class="vepkg" id="ve-pkg" role="status" aria-live="polite"></div>
+      <div class="seg" role="radiogroup" aria-label="VE views" id="ve-views">
+        <label class="chip"><input type="radio" name="ve-view" value="opp" checked><span>Opportunities <b id="vv-opp"></b></span></label>
+        <label class="chip"><input type="radio" name="ve-view" value="risk"><span>Scope risks <b id="vv-risk"></b></span></label>
+        <label class="chip"><input type="radio" name="ve-view" value="ideas"><span>Your ideas <b id="vv-ideas"></b></span></label>
+        <label class="chip"><input type="radio" name="ve-view" value="cov"><span>Review coverage</span></label>
+      </div>
+      <div class="idesk" id="ve-desk" hidden><div class="itable" id="ve-list"></div><aside class="ipane" id="ve-pane" aria-label="Selected item"></aside></div>
+      <div class="vecov" id="ve-cov" hidden></div>
+      <div class="empty" id="ve-empty">No VE review yet. Press Run VE review, or add your own ideas first.</div>
     </div>
 
   </main>
@@ -1401,6 +1484,7 @@ function projectChanged() {
   watchIssues();
   watchTakeoffs();
   watchMarkups();
+  try { watchVE(); } catch {}
   watchSheets();
   try { watchReports(); } catch {}
 }
@@ -2370,9 +2454,285 @@ $("mk-go").addEventListener("click", () => {
 });
 $("mk-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("mk-prompt").textContent); $("mk-copy").textContent = "Copied"; setTimeout(() => $("mk-copy").textContent = "Copy", 1600); } catch {} });
 
-const TABS = ["overview", "drawings", "issues", "markup", "mk"];
-const TAB_HASH = { overview: "overview", drawings: "drawings", issues: "compliance", markup: "measure", mk: "markup" };
-const TAB_NAME = { overview: "Overview", drawings: "Drawings", issues: "Compliance", markup: "Measure", mk: "Mark-up", facts: "Project facts" };
+/* ---------- value engineering: findings, ideas, inputs, the selected package, Excel ---------- */
+const ve = { head: null, findings: [], ideas: [], cov: null, view: "opp", sel: null, unsub: [] };
+const VE_DECISIONS = ["Identified", "Investigating", "Priced", "Submitted", "Approved", "Rejected", "Implemented", "Withdrawn"];
+const VE_REAL = ["Forecast", "Agreed quote", "Committed adjustment", "Realised and reconciled"];
+const money = (n) => n == null || isNaN(n) ? "Unpriced" : (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-AU");
+const vA = (f) => f.ai || {}, vU = (f) => f.user || {};
+const vDec = (f) => vU(f).decision || vA(f).decision || "Identified";
+const vNet = (f) => vA(f).calc ? vA(f).calc.net : null;
+const vSel = (f) => vU(f).selected != null ? !!vU(f).selected : !!vA(f).selected;
+function watchVE() {
+  ve.unsub.forEach((u) => { try { u(); } catch {} }); ve.unsub = [];
+  Object.assign(ve, { head: null, findings: [], ideas: [], cov: null, sel: null });
+  renderVE();
+  if (!db || !current) return;
+  const j = current, ok = () => j === current;
+  ve.unsub.push(db.doc(`ve/${j}`).onSnapshot((d) => { if (ok()) { ve.head = d.exists ? d.data() : null; fillVEInputs(); renderVE(); } }, () => {}));
+  ve.unsub.push(db.collection(`ve/${j}/findings`).onSnapshot((s) => { if (ok()) { ve.findings = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderVE(); } }, () => {}));
+  ve.unsub.push(db.collection(`ve/${j}/ideas`).onSnapshot((s) => { if (ok()) { ve.ideas = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderVE(); } }, () => {}));
+  ve.unsub.push(db.doc(`ve/${j}/coverage/_summary`).onSnapshot((d) => { if (ok()) { ve.cov = d.exists ? d.data() : null; renderVE(); } }, () => {}));
+}
+// The package the user has ticked: compatible, priced findings only (mirrors tools/ve.py package()).
+function vePackage() {
+  const sel = ve.findings.filter((f) => vA(f).kind !== "risk" && vSel(f) && !["Rejected", "Withdrawn"].includes(vDec(f)));
+  const ids = new Set(sel.map((f) => f.id)), problems = [], groups = {};
+  for (const f of sel) {
+    const dep = vA(f).dependencies || {};
+    (dep.excludes || []).forEach((x) => { if (ids.has(x) && f.id < x) problems.push(`${f.id} and ${x} can't both be done: choose one`); });
+    (dep.requires || []).forEach((x) => { if (!ids.has(x)) problems.push(`${f.id} needs ${x}, which isn't selected`); });
+    if (dep.overlap_group) (groups[dep.overlap_group] ||= []).push(f.id);
+  }
+  Object.values(groups).forEach((m) => { if (m.length > 1) problems.push(`${m.join(", ")} save on the same scope: keep one, or ask Claude to price them together`); });
+  const unpriced = sel.filter((f) => vNet(f) == null).map((f) => f.id);
+  const total = sel.reduce((t, f) => t + (vNet(f) || 0), 0);
+  return { sel, problems, unpriced, total };
+}
+function veTotals() {
+  const t = { review: 0, approved: 0, real: 0, exposure: 0, unpricedO: 0, unpricedR: 0 };
+  for (const f of ve.findings) {
+    if (["Rejected", "Withdrawn"].includes(vDec(f))) continue;
+    if (vA(f).kind === "risk") { const b = (vA(f).exposure || {}).base; b == null ? t.unpricedR++ : t.exposure += b; continue; }
+    const n = vNet(f); if (n == null) { t.unpricedO++; continue; }
+    const r = vU(f).realisation || vA(f).realisation || "Forecast";
+    if (["Committed adjustment", "Realised and reconciled"].includes(r)) t.real += n; else if (["Approved", "Implemented"].includes(vDec(f))) t.approved += n; else t.review += n;
+  }
+  return t;
+}
+function veOverview(setPill) {
+  const opp = ve.findings.filter((f) => vA(f).kind !== "risk"), risk = ve.findings.filter((f) => vA(f).kind === "risk");
+  const t = veTotals();
+  $("ov-ve-big").innerHTML = "";
+  $("ov-ve-big").append(document.createTextNode(opp.length ? money(t.review + t.approved + t.real) : "–"), el("small", null, opp.length ? " priced savings identified" : ""));
+  $("ov-ve-text").textContent = ve.findings.length ? `${opp.length} opportunit${opp.length === 1 ? "y" : "ies"}, ${risk.length} scope risk(s)${t.unpricedO ? `, ${t.unpricedO} not yet priced` : ""}${ve.ideas.length ? `, ${ve.ideas.length} idea(s)` : ""}.` : ve.ideas.length ? `${ve.ideas.length} idea(s) waiting for a review.` : "Savings and scope risks found in the drawings, take-offs and pricing.";
+  setPill("ov-ve-pill", ve.findings.length ? "ok" : "idle", ve.findings.length ? "Reviewed" : "Not run");
+  $("t-ve-count").textContent = ve.findings.length; $("t-ve-count").hidden = !ve.findings.length;
+}
+function renderVE() {
+  if (!$("tab-ve")) return;
+  const opp = ve.findings.filter((f) => vA(f).kind !== "risk"), risk = ve.findings.filter((f) => vA(f).kind === "risk");
+  $("vv-opp").textContent = opp.length || ""; $("vv-risk").textContent = risk.length || ""; $("vv-ideas").textContent = ve.ideas.length || "";
+  $("ve-run-btn").textContent = ve.head && ve.head.last_run ? "Update review" : "Run VE review";
+  $("ve-xlsx").disabled = !current || !(ve.findings.length || ve.ideas.length);
+  // stats
+  const t = veTotals(), st = $("ve-stats"); st.textContent = "";
+  const stat = (v, l) => { const d = el("div", "vestat"); d.append(el("b", null, v), el("span", null, l)); st.append(d); };
+  if (ve.findings.length) {
+    stat(money(t.review), "Priced, under review"); stat(money(t.approved), "Approved, forecast"); stat(money(t.real), "Committed or realised");
+    stat(t.exposure ? money(t.exposure) : (risk.length ? "Unpriced" : "–"), "Scope risk exposure (likely)");
+    stat(String(t.unpricedO + t.unpricedR), "Items not yet priced");
+  }
+  st.hidden = !ve.findings.length;
+  // package
+  const pk = vePackage(), pe = $("ve-pkg"); pe.className = "vepkg"; pe.textContent = "";
+  if (pk.sel.length) {
+    if (pk.problems.length) { pe.className = "vepkg err"; pe.textContent = `Selected package (${pk.sel.length}): no total until this is sorted out: ${pk.problems.join("; ")}.`; }
+    else pe.textContent = `Selected package (${pk.sel.length}): ${money(pk.total)} net${pk.unpriced.length ? `, plus ${pk.unpriced.length} unpriced (${pk.unpriced.join(", ")}), which is not zero` : ""}. Don't add this to the other totals.`;
+  } else if (opp.length) pe.textContent = "Tick “Include in package” on an opportunity to build a package total.";
+  // views
+  const v = ve.view, list = v === "opp" ? opp : v === "risk" ? risk : v === "ideas" ? ve.ideas : [];
+  $("ve-cov").hidden = v !== "cov"; $("ve-desk").hidden = v === "cov" || !list.length;
+  const em = $("ve-empty");
+  em.hidden = v === "cov" ? !!ve.cov : !!list.length;
+  em.textContent = !current ? "Save the project facts first." : v === "ideas" ? "No ideas yet. Press Add idea to put one forward." : v === "cov" ? "Coverage appears after the first VE review." : ve.findings.length ? "Nothing here." : "No VE review yet. Press Run VE review, or add your own ideas first.";
+  if (v === "cov") return renderVECov();
+  if (!list.find((x) => x.id === ve.sel)) ve.sel = list[0] ? list[0].id : null;
+  const box = $("ve-list"); box.textContent = "";
+  const hd = el("div", "vehead"); ["Ref", v === "ideas" ? "Idea" : "Trade · location · item", v === "risk" ? "Exposure" : "Net impact", "Confidence", "Decision"].forEach((h, i) => { const c = el("span", null, h); if (i === 2) c.style.textAlign = "right"; hd.append(c); }); box.append(hd);
+  for (const f of list) {
+    const a = v === "ideas" ? f : vA(f), b = el("button", "verow"); b.type = "button"; b.setAttribute("aria-selected", f.id === ve.sel ? "true" : "false");
+    const itm = el("span", "itm", a.title || "Untitled"); itm.append(el("small", null, [a.trade, a.location].filter(Boolean).join(" · ")));
+    let m;
+    if (v === "ideas") m = el("span", "money un", f.status || "Awaiting review");
+    else if (v === "risk") { const e = a.exposure || {}; m = el("span", "money" + (e.base == null ? " un" : " down"), e.base == null ? "Unpriced" : money(e.base)); }
+    else { const n = vNet(f); m = el("span", "money " + (n == null ? "un" : n >= 0 ? "up" : "down"), money(n)); }
+    b.append(el("span", "iid", f.id.startsWith("idea-") ? "Idea" : f.id), itm, m, el("span", "conf muted", v === "ideas" ? "" : a.confidence || "–"), el("span", "dec muted", v === "ideas" ? (f.finding_id || "") : vDec(f)));
+    if (a.next_action && v !== "ideas") b.append(el("span", "na", "Next: " + a.next_action));
+    b.onclick = () => { ve.sel = f.id; renderVE(); };
+    box.append(b);
+  }
+  renderVEPane(list.find((x) => x.id === ve.sel), v);
+}
+function renderVECov() {
+  const c = $("ve-cov"); c.textContent = ""; if (!ve.cov) return;
+  const row = (l, r) => { const d = el("div"); d.append(el("span", null, l), el("b", null, r)); c.append(d); };
+  for (const x of ve.cov.areas || []) row(`${x.area}${x.note ? " — " + x.note : ""}`, x.status || "");
+  const ro = ve.cov.rule_outcomes || {};
+  for (const k of Object.keys(ro)) row("Review rules: " + k, String(ro[k]));
+  for (const g of ve.cov.gaps || []) row("Not reviewed: " + g, "Gap");
+  if (ve.cov.boq) row(`Pricing baseline: ${ve.cov.boq.file || ""}`, ve.cov.boq.reconciles ? "Reconciled" : ve.cov.boq.reconciles === false ? "Doesn't reconcile" : "Not used");
+}
+function renderVEPane(f, v) {
+  const p = $("ve-pane"); p.textContent = ""; if (!f) return;
+  const a = v === "ideas" ? f : vA(f), u = vU(f);
+  const kv = (k, val, cls) => { if (val == null || val === "" || (Array.isArray(val) && !val.length)) return; p.append(el("span", "k", k)); p.append(el("div", "v" + (cls ? " " + cls : ""), Array.isArray(val) ? val.join("; ") : String(val))); };
+  p.append(el("span", "k", v === "ideas" ? "Your idea" : `${f.id} · ${a.type || (a.kind === "risk" ? "Scope risk" : "Opportunity")}`), el("h3", null, a.title || ""));
+  kv("Trade · location", [a.trade, a.location].filter(Boolean).join(" · "));
+  if (v === "ideas") {
+    kv("Details", f.description); kv("Status", f.status || "Awaiting review"); kv("Raised", f.createdAt ? new Date(f.createdAt).toLocaleDateString("en-AU") : "");
+    if (f.finding_id) kv("Became finding", f.finding_id);
+    const del = el("button", "btn btn-danger btn-sm", "Delete idea"); del.type = "button";
+    del.onclick = async () => { if (!confirm("Delete this idea?")) return; try { await db.doc(`ve/${current}/ideas/${f.id}`).delete(); } catch (e) { alert("Couldn't delete it: " + (e.message || e)); } };
+    p.append(del); return;
+  }
+  kv("Current requirement", a.current_requirement); kv(a.kind === "risk" ? "What may be missing" : "Proposal", a.proposal);
+  if (a.kind === "risk") { const e = a.exposure || {}; kv("Exposure (low / likely / high)", e.base == null ? "Unpriced" : [e.low, e.base, e.high].map(money).join(" / ")); }
+  else {
+    const c = a.calc || {};
+    kv("Net impact", money(c.net) + (c.low != null && c.high != null ? ` (range ${money(c.low)} to ${money(c.high)})` : "") + (c.net == null ? ": not zero, needs pricing" : ""));
+    if (c.baseline_cost != null || c.alternative_cost != null) kv("Baseline vs alternative", `${money(c.baseline_cost)} vs ${money(c.alternative_cost)}`);
+  }
+  kv("Confidence", a.confidence); kv("Compliance", a.compliance_status); kv("Contract", a.contract_status);
+  kv("Programme", a.programme); kv("Assumptions", a.assumptions); kv("Risks", a.risks);
+  const dep = a.dependencies || {};
+  kv("Depends on", dep.requires); kv("Can't combine with", dep.excludes);
+  if ((a.evidence || []).length) { p.append(el("span", "k", "Evidence")); const ul = el("ul", "v"); ul.style.margin = "0"; ul.style.paddingLeft = "18px"; for (const e of a.evidence) ul.append(el("li", null, [e.doc, e.sheet && "sheet " + e.sheet, e.page && "p. " + e.page, e.row && "row " + e.row, e.clause, e.note].filter(Boolean).join(", "))); p.append(ul); }
+  if (a.quote) kv("Quoted", a.quote, "quote");
+  kv("Next action", a.next_action);
+  if (a.needs_review) p.append(el("p", "hint warn", "The latest review changed this item's scope. Check your decision still applies."));
+  // the user's side: never overwritten by a review
+  const form = el("div", "grid"); form.style.marginTop = "6px";
+  const fld = (lab, ctl) => { const d = el("div", "f"); const l = el("label", null, lab); ctl.id = "vu-" + lab.replace(/\W+/g, "").toLowerCase(); l.htmlFor = ctl.id; d.append(l, ctl); form.append(d); return ctl; };
+  const sel = (opts, val) => { const s = el("select"); opts.forEach((o) => { const op = el("option", null, o); op.value = o; s.append(op); }); s.value = val; return s; };
+  const dec = fld("Decision", sel(VE_DECISIONS, vDec(f)));
+  const real = a.kind === "risk" ? null : fld("Realisation", sel(VE_REAL, u.realisation || a.realisation || "Forecast"));
+  const own = fld("Owner", Object.assign(el("input"), { type: "text", maxLength: 60, value: u.owner || "" }));
+  const nt = el("textarea"); nt.value = u.notes || ""; const nd = el("div", "f wide"); const nl = el("label", null, "Notes"); nt.id = "vu-notes"; nl.htmlFor = nt.id; nd.append(nl, nt); form.append(nd);
+  let pkg = null;
+  if (a.kind !== "risk") { const lab = el("label", "f wide"); lab.style.display = "flex"; lab.style.gap = "8px"; lab.style.alignItems = "center"; pkg = el("input"); pkg.type = "checkbox"; pkg.checked = vSel(f); lab.append(pkg, el("span", null, "Include in package")); form.append(lab); }
+  const save = el("button", "btn btn-primary btn-sm", "Save decision"); save.type = "button"; const sst = el("span", "dz-status"); sst.setAttribute("role", "status");
+  save.onclick = async () => {
+    const user = { decision: dec.value, owner: own.value.trim(), notes: nt.value.trim(), updatedAt: new Date().toISOString() };
+    if (real) user.realisation = real.value; if (pkg) user.selected = pkg.checked;
+    save.disabled = true; sst.textContent = "Saving…"; sst.className = "dz-status";
+    try { await db.doc(`ve/${current}/findings/${f.id}`).update({ user }); sst.textContent = "Saved"; sst.className = "dz-status ok"; }
+    catch (e) { sst.textContent = "Couldn't save: " + (e.message || e.code || "unknown error"); sst.className = "dz-status err"; }
+    finally { save.disabled = false; }
+  };
+  const r = el("div", "row"); r.append(save, sst);
+  p.append(el("span", "k", "Your decision"), form, r);
+}
+document.querySelectorAll('input[name="ve-view"]').forEach((r) => r.addEventListener("change", () => { ve.view = r.value; ve.sel = null; renderVE(); }));
+// toggled panels
+function veToggle(id) {
+  for (const [b, box] of [["ve-run-btn", "ve-run"], ["ve-idea-btn", "ve-idea"], ["ve-inp-btn", "ve-inp"]]) {
+    const open = box === id && $(box).hidden; $(box).hidden = !open; $(b).setAttribute("aria-expanded", String(open));
+  }
+  if (id === "ve-run" && !$("ve-run").hidden) prepVERun();
+}
+$("ve-run-btn").addEventListener("click", () => veToggle("ve-run"));
+$("ve-idea-btn").addEventListener("click", () => { veToggle("ve-idea"); if (!$("ve-idea").hidden) $("vi-title").focus(); });
+$("ve-inp-btn").addEventListener("click", () => veToggle("ve-inp"));
+$("ve-run-cancel").addEventListener("click", () => veToggle(""));
+$("vi-cancel").addEventListener("click", () => veToggle(""));
+function fillVEInputs() {
+  const s = (ve.head && ve.head.settings) || {};
+  $("ve-target").value = s.target || ""; $("ve-base").value = s.baseline || "none"; $("ve-base-loc").value = s.baseline_location || ""; $("ve-fixed").value = s.must_not_change || ""; $("ve-notes").value = s.notes || "";
+}
+$("ve-inp").addEventListener("submit", async (e) => {
+  e.preventDefault(); const st = $("ve-inp-st");
+  if (!current || !db) { st.textContent = "Save the project facts first."; st.className = "dz-status err"; return; }
+  const settings = { target: $("ve-target").value.trim(), baseline: $("ve-base").value, baseline_location: $("ve-base-loc").value.trim(), must_not_change: $("ve-fixed").value.trim(), notes: $("ve-notes").value.trim(), updatedAt: new Date().toISOString() };
+  st.textContent = "Saving…"; st.className = "dz-status";
+  try { const ref = db.doc(`ve/${current}`); (await ref.get()).exists ? await ref.update({ settings }) : await ref.set({ settings }); st.textContent = "Saved. The next review uses these."; st.className = "dz-status ok"; }
+  catch (err) { st.textContent = "Couldn't save: " + (err.message || err.code || "unknown error"); st.className = "dz-status err"; }
+});
+$("ve-idea").addEventListener("submit", async (e) => {
+  e.preventDefault(); const st = $("vi-st"), title = $("vi-title").value.trim();
+  if (!current || !db) { st.textContent = "Save the project facts first."; st.className = "dz-status err"; return; }
+  if (!title) { st.textContent = "Describe the idea."; st.className = "dz-status err"; return; }
+  const id = "idea-" + Date.now().toString(36);
+  st.textContent = "Saving…"; st.className = "dz-status";
+  try {
+    await db.doc(`ve/${current}/ideas/${id}`).set({ title, trade: $("vi-trade").value.trim(), location: $("vi-loc").value.trim(), description: $("vi-desc").value.trim(), origin: "user", status: "Awaiting review", createdAt: new Date().toISOString() });
+    ["vi-title", "vi-trade", "vi-loc", "vi-desc"].forEach((k) => $(k).value = ""); st.textContent = "Saved under Your ideas."; st.className = "dz-status ok";
+    document.querySelector('input[name="ve-view"][value="ideas"]').checked = true; ve.view = "ideas"; ve.sel = id; renderVE();
+  } catch (err) { st.textContent = "Couldn't save: " + (err.message || err.code || "unknown error"); st.className = "dz-status err"; }
+});
+// run
+const vePrompt = (job) => {
+  const s = (ve.head && ve.head.settings) || {}, focus = $("ve-focus").value.trim();
+  return `Run the VE review on ${job}. Follow docs/ve.md: restore the drawings and reports from the hub, read the project facts, the VE inputs (ve/${job}) and the ideas in ve/${job}/ideas, and use the existing take-offs and compliance issues. Pricing baseline: ${s.baseline === "boq" || s.baseline === "estimate" ? `${s.baseline === "boq" ? "rated BOQ" : "estimate"} at ${s.baseline_location || "(location not given: ask)"}` : "none; flag every rate as an assumption"}.${focus ? ` Focus: ${focus}.` : ""} Publish with tools/ve.py publish and never overwrite a finding's user part.`;
+};
+function prepVERun() {
+  $("ve-run-job").textContent = current || "this project";
+  const files = (state.index && state.index.files) || [], dr = files.filter((f) => f.path.startsWith("drawings/")).length, rp = files.filter((f) => f.path.startsWith("reports/")).length;
+  const s = (ve.head && ve.head.settings) || {};
+  const ck = $("ve-checks"); ck.textContent = "";
+  [[dr > 0, dr ? `${dr} drawing file(s) stored` : "No drawings stored yet (Drawings tab)"],
+   [true, rp ? `${rp} consultant report(s) stored` : "No consultant reports stored: fine, but DA and Performance Solution limits won't be known"],
+   [true, `${to.items.length} take-off(s), ${iss.items.length} compliance issue(s) to reuse`],
+   [!!s.must_not_change, s.must_not_change ? "“Must not change” set in Review inputs" : "Nothing set under “Must not change” (Review inputs): DA conditions will be read from the reports only"],
+   [true, s.baseline && s.baseline !== "none" ? `Pricing baseline: ${s.baseline_location || s.baseline}` : "No pricing baseline: savings will be indicative"],
+   [true, `${ve.ideas.filter((i) => !i.finding_id).length} idea(s) of yours to check`]].forEach(([ok, t]) => { const li = el("li", ok ? null : "no", t); ck.append(li); });
+  $("ve-prompt").textContent = current ? vePrompt(current) : "";
+  $("ve-go").disabled = !current || !dr;
+}
+$("ve-focus").addEventListener("input", () => { if (current) $("ve-prompt").textContent = vePrompt(current); });
+$("ve-go").addEventListener("click", () => {
+  if (!current) return;
+  const prompt = vePrompt(current); $("ve-prompt").textContent = prompt; $("ve-fallback").hidden = true;
+  startSession(`VE review: ${current}`, prompt, $("ve-status"), $("ve-fallback"), $("ve-go"));
+});
+$("ve-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("ve-prompt").textContent); $("ve-copy").textContent = "Copied"; setTimeout(() => $("ve-copy").textContent = "Copy", 1600); } catch {} });
+// Excel export
+$("ve-xlsx").addEventListener("click", async () => {
+  const btn = $("ve-xlsx"), st = $("ve-status");
+  if (!window.ExcelJS || !downloads) { alert(!window.ExcelJS ? "The spreadsheet tools didn't load. Reload the page." : "Downloading isn't available in this view."); return; }
+  btn.disabled = true;
+  try {
+    const p = projects[current] || {}, wb = new ExcelJS.Workbook(); wb.creator = "ADCO Drawing Tools"; wb.created = new Date();
+    const lb = logoBase64(), logoId = lb ? wb.addImage({ base64: lb, extension: "png" }) : null;
+    const today = new Date().toLocaleDateString("en-AU"), sub = `${p.projectName || current} · ${current} · ${today}`;
+    const M = '"$"#,##0;[Red]-"$"#,##0';
+    const sheet = (name, title, cols, rows, money = []) => {
+      const ws = wb.addWorksheet(name, { views: [{ showGridLines: false, state: "frozen", ySplit: 5 }], pageSetup: { paperSize: 8, orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
+      ws.columns = cols.map(([, w]) => ({ width: w }));
+      bandSheet(ws, title, sub, cols.length, wb, logoId); headerRow(ws, 5, cols.map(([h]) => h));
+      rows.forEach((r, i) => r.forEach((v, j) => { const c = ws.getCell(6 + i, j + 1); c.value = v == null ? "" : v; c.font = XF(); c.border = XB; c.alignment = { wrapText: true, vertical: "top" }; if (money.includes(j)) { c.numFmt = M; if (v == null || v === "") c.value = "Unpriced"; } }));
+      if (!rows.length) ws.getCell(6, 1).value = "None";
+      if (rows.length) ws.autoFilter = { from: { row: 5, column: 1 }, to: { row: 5 + rows.length, column: cols.length } };
+      return ws;
+    };
+    const opp = ve.findings.filter((f) => vA(f).kind !== "risk"), risk = ve.findings.filter((f) => vA(f).kind === "risk");
+    const ev = (a) => (a.evidence || []).map((e) => [e.doc, e.sheet && "sheet " + e.sheet, e.page && "p. " + e.page, e.row && "row " + e.row, e.clause].filter(Boolean).join(", ")).join("\n");
+    const t = veTotals(), pk = vePackage();
+    // Summary
+    const s = wb.addWorksheet("Summary", { views: [{ showGridLines: false }] }); s.columns = [{ width: 3 }, { width: 44 }, { width: 26 }, { width: 3 }];
+    bandSheet(s, "Value engineering register", sub, 4, wb, logoId);
+    const lines = [["Opportunities", opp.length], ["Scope risks", risk.length], ["Your ideas", ve.ideas.length], [""],
+      ["Priced, under review", t.review, 1], ["Approved, forecast", t.approved, 1], ["Committed or realised", t.real, 1], ["Scope risk exposure (likely)", t.exposure, 1], ["Items not yet priced (not zero)", t.unpricedO + t.unpricedR], [""],
+      ["Selected package", pk.problems.length ? "No total: " + pk.problems.join("; ") : pk.sel.length ? pk.total : "Nothing selected", pk.problems.length || !pk.sel.length ? 0 : 1],
+      ["Last review", ve.head && ve.head.last_run ? (ve.head.last_run.date || ve.head.last_run.id || "") : "Not run"], [""],
+      ["These totals measure different things and must not be added together. Unpriced is not zero. Savings are proposals for the project team to verify, price and approve; they are not a cost plan."]];
+    lines.forEach((l, i) => { const r = 5 + i; s.getCell(r, 2).value = l[0]; s.getCell(r, 2).font = XF({ bold: !!l[1] || l[1] === 0 }); if (l.length > 1) { const c = s.getCell(r, 3); c.value = l[1]; c.font = XF(); if (l[2]) c.numFmt = M; } if (i === lines.length - 1) { s.mergeCells(r, 2, r, 3); s.getCell(r, 2).alignment = { wrapText: true }; s.getRow(r).height = 44; s.getCell(r, 2).font = XF({ italic: true, color: { argb: XL.char } }); } });
+    sheet("VM findings", "Value management findings", [["Ref", 9], ["Type", 14], ["Trade", 14], ["Location", 18], ["Opportunity", 32], ["Current requirement", 34], ["Proposal", 38], ["Net impact", 14], ["Low", 12], ["High", 12], ["Confidence", 12], ["Compliance", 18], ["Contract", 16], ["Evidence", 34], ["Next action", 32]],
+      opp.map((f) => { const a = vA(f), c = a.calc || {}; return [f.id, a.type, a.trade, a.location, a.title, a.current_requirement, a.proposal, c.net, c.low, c.high, a.confidence, a.compliance_status, a.contract_status, ev(a), a.next_action]; }), [7, 8, 9]);
+    const cl = []; for (const f of ve.findings) { const c = vA(f).cost || {}; for (const side of ["baseline", "alternative", "implementation", "programme_benefit"]) for (const l of c[side] || []) cl.push([f.id, side.replace("_", " "), l.desc || l.item || "", l.qty, l.unit, l.rate, l.amount != null ? l.amount : (l.qty != null && l.rate != null ? l.qty * l.rate : null), l.qty_source || l.takeoff || "", l.rate_source || ""]); }
+    sheet("Cost & takeoffs", "Cost builds and quantities", [["Ref", 9], ["Side", 14], ["Item", 40], ["Qty", 10], ["Unit", 8], ["Rate", 12], ["Amount", 14], ["Quantity source", 30], ["Rate source", 30]], cl, [5, 6]);
+    sheet("Scope gaps", "Scope risks and gaps", [["Ref", 9], ["Trade", 14], ["Location", 18], ["Risk", 34], ["What may be missing", 40], ["Low", 12], ["Likely", 12], ["High", 12], ["Confidence", 12], ["Evidence", 34], ["Next action", 32]],
+      risk.map((f) => { const a = vA(f), e = a.exposure || {}; return [f.id, a.trade, a.location, a.title, a.proposal, e.low, e.base, e.high, a.confidence, ev(a), a.next_action]; }), [5, 6, 7]);
+    sheet("User input", "Your ideas", [["Idea", 36], ["Trade", 14], ["Where", 20], ["Details", 44], ["Status", 18], ["Finding", 10], ["Raised", 12]],
+      ve.ideas.map((i) => [i.title, i.trade, i.location, i.description, i.status || "Awaiting review", i.finding_id || "", i.createdAt ? new Date(i.createdAt).toLocaleDateString("en-AU") : ""]));
+    const cov = ve.cov || {}, cr = [];
+    (cov.areas || []).forEach((x) => cr.push(["Area", x.area, x.status, x.note || ""])); Object.entries(cov.rule_outcomes || {}).forEach(([k, n]) => cr.push(["Review rules", k, String(n), ""])); (cov.gaps || []).forEach((g) => cr.push(["Gap", g, "Not reviewed", ""])); (cov.sources || []).forEach((x) => cr.push(["Source", x.doc || x, x.revision || "", x.note || ""]));
+    sheet("Sources & coverage", "Sources and review coverage", [["Kind", 14], ["Item", 50], ["Status", 22], ["Note", 50]], cr);
+    sheet("Decisions & actions", "Decisions and actions", [["Ref", 9], ["Item", 36], ["Decision", 14], ["Realisation", 18], ["In package", 10], ["Owner", 16], ["Notes", 40], ["Next action", 34]],
+      ve.findings.map((f) => [f.id, vA(f).title, vDec(f), vA(f).kind === "risk" ? "" : (vU(f).realisation || vA(f).realisation || "Forecast"), vA(f).kind === "risk" ? "" : (vSel(f) ? "Yes" : ""), vU(f).owner || "", vU(f).notes || "", vA(f).next_action]));
+    const gl = ve.findings.filter((f) => /glaz|window|façade|facade|section j|thermal|curtain wall/i.test([vA(f).trade, vA(f).title, vA(f).type].join(" ")));
+    sheet("Glazing & Section J", "Glazing and Section J items", [["Ref", 9], ["Item", 36], ["Proposal", 40], ["Net impact", 14], ["Compliance", 22], ["Next action", 34]],
+      gl.map((f) => [f.id, vA(f).title, vA(f).proposal, vA(f).kind === "risk" ? null : (vA(f).calc || {}).net, vA(f).compliance_status, vA(f).next_action]), [3]);
+    const buf = await wb.xlsx.writeBuffer();
+    await downloads.save({ filename: `${current}-VE-register-${new Date().toISOString().slice(0, 10)}.xlsx`, data: new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }) });
+  } catch (e) {
+    if (!(e && (e.code === "dismissed" || e.code === "denied" || e.code === "not_granted"))) alert("Couldn't build the VE workbook: " + ((e && e.message) || "unknown error"));
+  } finally { btn.disabled = false; }
+});
+
+const TABS = ["overview", "drawings", "issues", "markup", "mk", "ve"];
+const TAB_HASH = { overview: "overview", drawings: "drawings", issues: "compliance", markup: "measure", mk: "markup", ve: "value-engineering" };
+const TAB_NAME = { overview: "Overview", drawings: "Drawings", issues: "Compliance", markup: "Measure", mk: "Mark-up", ve: "Value engineering", facts: "Project facts" };
 function showTab(name, push) {
   const back = Object.fromEntries(Object.entries(TAB_HASH).map(([k, v]) => [v, k]));
   let toFacts = false;
@@ -2408,6 +2768,7 @@ document.addEventListener("click", (e) => { if (!$("proj-pop").hidden && !$("pro
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("proj-pop").hidden) { closeProj(); $("proj-btn").focus(); } });
 $("goto-issues").addEventListener("click", () => showTab("issues", true));
 $("goto-mk").addEventListener("click", () => showTab("mk", true));
+$("goto-ve").addEventListener("click", () => showTab("ve", true));
 /* overview */
 function renderOverview() {
   if (!$("ov-dr-big")) return;
@@ -2432,6 +2793,7 @@ function renderOverview() {
   const mk = (typeof mks !== "undefined" ? mks.items : []);
   $("ov-mk-big").innerHTML = ""; $("ov-mk-big").append(document.createTextNode(mk.length ? String(mk.length) : "–"), el("small", null, mk.length ? " mark-up(s)" : ""));
   setPill("ov-mk-pill", mk.length ? "ok" : "idle", mk.length ? "Ready" : "None yet");
+  try { veOverview(setPill); } catch {}
 }
 /* ---------- mark-up editor: draw on a stored sheet, measure at its confirmed scale, save to the hub ---------- */
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
