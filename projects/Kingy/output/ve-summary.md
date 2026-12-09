@@ -188,3 +188,55 @@ under protocol 1, so the new checks are reported on the hub as open gaps, not er
   requested.
 - **Benchmark:** runs 1 and 2 were blind. The library now holds 56 rules learnt from Kingy, so any
   further Kingy run is open-book.
+
+## Protocol 2 rework (09/12/2026): register now passes protocol 2
+
+The register was brought up to protocol 2 and now passes `ve.py check` with no errors and no gaps.
+Values are on the hub only.
+
+- **Every item enriched.** Agents working trade by trade filled the protocol-2 fields on all items:
+  cost basis, implementation cost, programme effect, compliance and constraints, whole-of-life and
+  end-user effect, knock-on effects, deadline, consultant and quantity check.
+- **Second passes and the design-level pass.**
+  - Preliminaries and piling had a second pass (both now at 2 passes).
+  - The design-level pass answered every design question.
+  - Together they gave 15 new items: VE-181 to VE-191 and VE-R48 to VE-R51.
+  - Four repeated existing items, so they were folded into VE-001, VE-002, VE-012 and VE-R02.
+  - One priced the unpriced VE-005 and replaced its content.
+- **Independent verification of every priced item.**
+  - Eight verifiers tried to break 224 items: 62 Confirmed, 151 Corrected and 12 Rejected.
+  - The 12 rejected items are withdrawn, each with its reason: VE-004, 011, 039, 042, 058, 084,
+    167, 172, 177, 186, R34 and R41.
+  - Corrections were applied mechanically from the verifiers' files, and the title amounts were
+    recomputed.
+  - VE-119's external render was split out as VE-192, because it changes the approved external
+    finishes.
+- **Overlap groups corrected.** Many groups held items that price different rows, so their savings
+  add rather than replace each other. These were taken out of their groups so they count:
+  - the pool items;
+  - the GRC edges;
+  - masonry and shotcrete;
+  - tiling by building;
+  - the render items;
+  - the shower screens;
+  - the metal roofs.
+
+  Where items really are alternatives, a lead is set:
+  - VE-001 leads the piling mat;
+  - VE-005 leads pile type;
+  - VE-185 leads pile capacity;
+  - VE-156 leads the precast edges;
+  - VE-182 leads the temporary kitchen.
+
+  The double count between VE-146 and the metal-roof items is removed.
+- **Constraints register.** It holds 369 entries. Seven consent conditions the verifiers found
+  missing were added verbatim: C3, C13(a), C14, C27, E3, E4 and E16.
+- **Tool fix.** The BOQ import labelled priced rows that mention "by others" or "excluded" (e.g.
+  "connection by others") as "Explicitly excluded". Such rows are now Priced and flagged
+  part-excluded. 20 Kingy rows were relabelled, which is what caused the false VE-172 and VE-R34.
+- **Still needed from the team:**
+  - the time-related preliminaries per week, so the two items with programme weeks can be priced
+    (hub, Review inputs);
+  - a decision on the Approved AI Tools Register for the BOQ;
+  - the missing inputs: finishes, civil, landscape, electrical, mechanical and hydraulic drawings,
+    the brief, ADCO's tender clarifications and the acoustic report requirements.

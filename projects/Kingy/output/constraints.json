@@ -11,7 +11,7 @@
     "page": "50-51",
     "clause": "D2D5"
    },
-   "text": "Up to 34 m in lieu of 20 m to a Point Of Choice (POC) of exits in the common basement carpark as shown in Figure 35 • Up to 46 m in lieu of 40 m to the nearest exit in the common basement carpark as shown in Figure 35 • Up to 14 m in lieu of 6 m to a point of choice of exits in residential corridor of Building B as shown in Figure 36",
+   "text": "Up to 34 m in lieu of 20 m to a Point Of Choice (POC) of exits in the common basement carpark as shown in Figure 35 \u2022 Up to 46 m in lieu of 40 m to the nearest exit in the common basement carpark as shown in Figure 35 \u2022 Up to 14 m in lieu of 6 m to a point of choice of exits in residential corridor of Building B as shown in Figure 36",
    "applies_to": [
     "In Building B And Site Wide Basement"
    ],
@@ -235,7 +235,7 @@
     "page": 71,
     "clause": "D2D12"
    },
-   "text": "The Performance Solution permits the following fire isolated stairs to discharge internally: Building B: • Fire Stair B2 Building C: • Fire Stair C1 • Fire Stair C2 RAC Building: • Fire Stair RAC 1 • Fire Stair RAC 3",
+   "text": "The Performance Solution permits the following fire isolated stairs to discharge internally: Building B: \u2022 Fire Stair B2 Building C: \u2022 Fire Stair C1 \u2022 Fire Stair C2 RAC Building: \u2022 Fire Stair RAC 1 \u2022 Fire Stair RAC 3",
    "applies_to": [
     "In Building B, C and RAC:"
    ],
@@ -326,7 +326,7 @@
     "doc": "FER Rev 02 rev 02",
     "page": 74
    },
-   "text": "A signage that states “Pick up and Drop Off Only” and the like shall be included in the Porte Cochere area.",
+   "text": "A signage that states \u201cPick up and Drop Off Only\u201d and the like shall be included in the Porte Cochere area.",
    "applies_to": [
     "In Building B, C and RAC:"
    ],
@@ -656,7 +656,7 @@
     "doc": "FER Rev 02 rev 02",
     "page": 96
    },
-   "text": "A signage that states “Pick up and Drop Off Only” and the like shall be included in the Porte Cochere area.",
+   "text": "A signage that states \u201cPick up and Drop Off Only\u201d and the like shall be included in the Porte Cochere area.",
    "applies_to": [
     "Site Wide"
    ],
@@ -867,7 +867,7 @@
     "page": 105,
     "clause": "C2D2, NCC Spec 5"
    },
-   "text": "Performance Based protection method is permitted between the floor slabs, internal fire rated walls and the external façade. An intumescent expandable cavity barrier shall be provided, as highlighted in green in the Figure 63 below. In fire conditions, the barrier will activate and expand to close the cavity gap, thereby providing fire-rated cavity barrier achieving FRL -/60/60 and preventing smoke and fire spread through the façade cavity.",
+   "text": "Performance Based protection method is permitted between the floor slabs, internal fire rated walls and the external fa\u00e7ade. An intumescent expandable cavity barrier shall be provided, as highlighted in green in the Figure 63 below. In fire conditions, the barrier will activate and expand to close the cavity gap, thereby providing fire-rated cavity barrier achieving FRL -/60/60 and preventing smoke and fire spread through the fa\u00e7ade cavity.",
    "applies_to": [
     "Site Wide"
    ],
@@ -893,7 +893,7 @@
     "doc": "FER Rev 02 rev 02",
     "page": 107
    },
-   "text": "An intumescent expandable cavity barrier (RH Rainscreen Horizontal Open-State Cavity Barrier or an equivalent tested product) shall be provided to the floor slab to façade junction. Barrier shall expand to close the cavity gap in fire mode to provide fire-rated cavity barrier achieving FRL -/60/60.",
+   "text": "An intumescent expandable cavity barrier (RH Rainscreen Horizontal Open-State Cavity Barrier or an equivalent tested product) shall be provided to the floor slab to fa\u00e7ade junction. Barrier shall expand to close the cavity gap in fire mode to provide fire-rated cavity barrier achieving FRL -/60/60.",
    "applies_to": [
     "Site Wide"
    ],
@@ -906,7 +906,7 @@
     "doc": "FER Rev 02 rev 02",
     "page": 108
    },
-   "text": "The non-fire-rated cavity between the wall to façade junction shall be packed with compressed mineral wool insulation acting as a non-combustible",
+   "text": "The non-fire-rated cavity between the wall to fa\u00e7ade junction shall be packed with compressed mineral wool insulation acting as a non-combustible",
    "applies_to": [
     "Site Wide"
    ],
@@ -972,7 +972,7 @@
     "doc": "FER Rev 02 rev 02",
     "page": 41
    },
-   "text": "The penetration within cast-in conduit must not be closer than 50 mm to any other service and it must be provided with a minimum of 50 mm concrete cover and shall be protected at exposed ends with suitable fire-rated products in accordance with the manufacturer’s specifications.",
+   "text": "The penetration within cast-in conduit must not be closer than 50 mm to any other service and it must be provided with a minimum of 50 mm concrete cover and shall be protected at exposed ends with suitable fire-rated products in accordance with the manufacturer\u2019s specifications.",
    "applies_to": [
     "Site Wide"
    ],
@@ -1260,7 +1260,7 @@
     "doc": "FER Rev 02 rev 02",
     "page": 44
    },
-   "text": "RTI ≤ 50m1/2s1/2 or listed as Quick Response sprinklers, including in the car park",
+   "text": "RTI \u2264 50m1/2s1/2 or listed as Quick Response sprinklers, including in the car park",
    "applies_to": [
     "fire"
    ],
@@ -1390,7 +1390,7 @@
     "doc": "FER Rev 02 rev 02",
     "page": 47
    },
-   "text": "Carpark ventilation fans shall be smoke rated to a minimum temperature of 200°C.",
+   "text": "Carpark ventilation fans shall be smoke rated to a minimum temperature of 200\u00b0C.",
    "applies_to": [
     "fire"
    ],
@@ -1494,7 +1494,7 @@
     "doc": "FER Rev 02 rev 02",
     "page": 48
    },
-   "text": "A signage that states “Pick up and Drop Off Only”(or similar) and the like shall be included in the Porte Cochere of RAC Building.",
+   "text": "A signage that states \u201cPick up and Drop Off Only\u201d(or similar) and the like shall be included in the Porte Cochere of RAC Building.",
    "applies_to": [
     "fire"
    ],
@@ -1507,7 +1507,7 @@
     "doc": "FER Rev 02 rev 02",
     "page": 48
    },
-   "text": "Where access occurs to the lift pit signage is to be provided that states “NO STORAGE” or words of similar intent in capital letters.",
+   "text": "Where access occurs to the lift pit signage is to be provided that states \u201cNO STORAGE\u201d or words of similar intent in capital letters.",
    "applies_to": [
     "fire"
    ],
@@ -1691,7 +1691,7 @@
     "page": 17,
     "clause": "C2D2 & S5C11"
    },
-   "text": "A performance solution is needed to permit performance based cavity barriers between the external walls and floor slabs and the façade",
+   "text": "A performance solution is needed to permit performance based cavity barriers between the external walls and floor slabs and the fa\u00e7ade",
    "applies_to": [
     "not stated"
    ],
@@ -1733,7 +1733,7 @@
     "page": 18,
     "clause": "D2D5"
    },
-   "text": "The nominated exits in the building are listed in Appendix D2D5 of the report. The following basement extended travel distances have been identified: - Up to 30m to a point of choice in lieu of 20m. - Up to 45m to the nearest exit in lieu of 40m. The following residential extended travel distances have been identified: - Building B Units 402 & 403 – Up to 14m to a point of choice in lieu of 12m.",
+   "text": "The nominated exits in the building are listed in Appendix D2D5 of the report. The following basement extended travel distances have been identified: - Up to 30m to a point of choice in lieu of 20m. - Up to 45m to the nearest exit in lieu of 40m. The following residential extended travel distances have been identified: - Building B Units 402 & 403 \u2013 Up to 14m to a point of choice in lieu of 12m.",
    "applies_to": [
     "B (Units 402 & 403); basement not attributed to a building"
    ],
@@ -1775,7 +1775,7 @@
     "page": 20,
     "clause": "D2D12"
    },
-   "text": "A performance solution will be required to permit unprotected external wall openings exposed to the discharge path from the following fire stairs: - Building B – FS.B.01 discharge paths exposed to lobby main entry door glazing. - Building C – FS.C.01 & FS.C.02 discharge paths exposed to lobby entry door glazing and SOU bedroom window.",
+   "text": "A performance solution will be required to permit unprotected external wall openings exposed to the discharge path from the following fire stairs: - Building B \u2013 FS.B.01 discharge paths exposed to lobby main entry door glazing. - Building C \u2013 FS.C.01 & FS.C.02 discharge paths exposed to lobby entry door glazing and SOU bedroom window.",
    "applies_to": [
     "B, C"
    ],
@@ -1873,7 +1873,7 @@
     "page": 23,
     "clause": "E1D4"
    },
-   "text": "A performance solution is proposed to omit localised sprinkler protection from the following areas: • Top of lift shafts • Main Switch Room (MSB) • Main Comms Room and Comms Cupboards • Shower Cubicles • Electrical Services Cupboards",
+   "text": "A performance solution is proposed to omit localised sprinkler protection from the following areas: \u2022 Top of lift shafts \u2022 Main Switch Room (MSB) \u2022 Main Comms Room and Comms Cupboards \u2022 Shower Cubicles \u2022 Electrical Services Cupboards",
    "applies_to": [
     "not stated"
    ],
@@ -2013,7 +2013,7 @@
     "page": 12,
     "clause": "D3D18"
    },
-   "text": "Fire stair balustrades along the top landings must generally less than the required 1m. Note this also applies where a landing exceeds 500mm in length (see FS C2 – Basement and FS RAC4 – Level 3 mark-ups below).",
+   "text": "Fire stair balustrades along the top landings must generally less than the required 1m. Note this also applies where a landing exceeds 500mm in length (see FS C2 \u2013 Basement and FS RAC4 \u2013 Level 3 mark-ups below).",
    "applies_to": [
     "C, RACF (via stair names FS C2 and FS RAC4)"
    ],
@@ -2097,7 +2097,7 @@
     "page": 10,
     "clause": "4.1"
    },
-   "text": "There are requirements for the location of independent living units with respect to access to facilities and services as described in Appendix 1 of this report. The key factors are as follows: 1) For the purposes of an independent living unit, residents need to have adequate access to facilities and services (shops and other retail / commercial services, community services & recreational facilities, and a general medical practitioner) a) by a transport service, or b) on-site. The transport service must take the residents to a place that has adequate access to facilities and services. Except for development on land in the Eastern Harbour City, Central River City, Western Parkland City or Central Coast City, the transport service must be available both to and from the site during daylight hours at least once each weekday. The facilities and services, or the transport service, are to be located at a distance of not more than 400m from the site, and accessible by means of a suitable access pathway. A suitable access pathway is a path of travel by means of a sealed footpath or other similar and safe means that is suitable for access by means of an electric wheelchair, motorised cart or the like, and the overall average gradient must be not more than 1:14 and the gradients along the pathway must be not more than— i. 1:12 for a maximum length of 15m at a time, or ii. 1:10 for a maximum length of 5m at a time, or iii. 1:8 for a maximum length of 1.5m at a time.",
+   "text": "There are requirements for the location of independent living units with respect to access to facilities and services as described in Appendix 1 of this report. The key factors are as follows: 1) For the purposes of an independent living unit, residents need to have adequate access to facilities and services (shops and other retail / commercial services, community services & recreational facilities, and a general medical practitioner) a) by a transport service, or b) on-site. The transport service must take the residents to a place that has adequate access to facilities and services. Except for development on land in the Eastern Harbour City, Central River City, Western Parkland City or Central Coast City, the transport service must be available both to and from the site during daylight hours at least once each weekday. The facilities and services, or the transport service, are to be located at a distance of not more than 400m from the site, and accessible by means of a suitable access pathway. A suitable access pathway is a path of travel by means of a sealed footpath or other similar and safe means that is suitable for access by means of an electric wheelchair, motorised cart or the like, and the overall average gradient must be not more than 1:14 and the gradients along the pathway must be not more than\u2014 i. 1:12 for a maximum length of 15m at a time, or ii. 1:10 for a maximum length of 5m at a time, or iii. 1:8 for a maximum length of 1.5m at a time.",
    "applies_to": [
     "ILUs (self-contained dwellings)"
    ],
@@ -2115,7 +2115,7 @@
    "applies_to": [
     "ILUs (self-contained dwellings)"
    ],
-   "note": "SEPP Clause 104– Accessibility"
+   "note": "SEPP Clause 104\u2013 Accessibility"
   },
   {
    "id": "C-160",
@@ -2129,7 +2129,7 @@
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Schedule 4, Clause 1 – Application"
+   "note": "Schedule 4, Clause 1 \u2013 Application"
   },
   {
    "id": "C-161",
@@ -2143,7 +2143,7 @@
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Schedule 4, Clause 2 – Siting Standards"
+   "note": "Schedule 4, Clause 2 \u2013 Siting Standards"
   },
   {
    "id": "C-162",
@@ -2153,11 +2153,11 @@
     "page": 13,
     "clause": "5.3"
    },
-   "text": "The following requirements apply to the letterboxes: (1) Letterboxes— a. must be located on a hard standing area, and b. must have wheelchair access by a continuous accessible path of travel from the c. letterbox to the relevant dwelling, and d. must be lockable by a lock that faces a wheelchair accessible path. (2) If a structure contains multiple letterboxes, the structure must be in a prominent location. (3) At least 20% of the letterboxes on the site must be more than 600mm and less than 1,200mm above ground level (finished).",
+   "text": "The following requirements apply to the letterboxes: (1) Letterboxes\u2014 a. must be located on a hard standing area, and b. must have wheelchair access by a continuous accessible path of travel from the c. letterbox to the relevant dwelling, and d. must be lockable by a lock that faces a wheelchair accessible path. (2) If a structure contains multiple letterboxes, the structure must be in a prominent location. (3) At least 20% of the letterboxes on the site must be more than 600mm and less than 1,200mm above ground level (finished).",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 3 – Letterboxes"
+   "note": "Clause 3 \u2013 Letterboxes"
   },
   {
    "id": "C-163",
@@ -2167,11 +2167,11 @@
     "page": 13,
     "clause": "5.4"
    },
-   "text": "The following aspects of the Schedule 4 car parking requirements affect spatial planning at the development application stage (it is inclusive of all requirements - numbering is as per Schedule 4): 2) If parking spaces associated with a class 1, 2 or 3 building under the Building Code of Australia are provided in a common area for use by occupants who are seniors or people with a disability, the following applies— a. for a parking space not in a group—the parking space must comply with AS/NZS2890.6, c. for a group of 8 or more parking spaces— (i) at least 15% of the parking spaces must comply with AS/NZS 2890.6, and (ii) at least 50% of the parking spaces must— (A) comply with AS/NZS 2890.6, or (B) be at least 3.2m wide and have a level surface with a maximum gradient of 1:40 in any direction. 4) At least 5% of any visitor parking spaces must comply with AS/NZS 2890.6.",
+   "text": "The following aspects of the Schedule 4 car parking requirements affect spatial planning at the development application stage (it is inclusive of all requirements - numbering is as per Schedule 4): 2) If parking spaces associated with a class 1, 2 or 3 building under the Building Code of Australia are provided in a common area for use by occupants who are seniors or people with a disability, the following applies\u2014 a. for a parking space not in a group\u2014the parking space must comply with AS/NZS2890.6, c. for a group of 8 or more parking spaces\u2014 (i) at least 15% of the parking spaces must comply with AS/NZS 2890.6, and (ii) at least 50% of the parking spaces must\u2014 (A) comply with AS/NZS 2890.6, or (B) be at least 3.2m wide and have a level surface with a maximum gradient of 1:40 in any direction. 4) At least 5% of any visitor parking spaces must comply with AS/NZS 2890.6.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 4 – Car parking"
+   "note": "Clause 4 \u2013 Car parking"
   },
   {
    "id": "C-164",
@@ -2181,11 +2181,11 @@
     "page": 14,
     "clause": "5.5"
    },
-   "text": "The following requirements apply to the accessible entries – common entrances and individual ILU entrances. 1) The main entrance to a dwelling must have— a. a clear opening that complies with AS 1428.1, and b. a circulation space in front of the door and behind the door that complies with AS 1428.1. 2) This section does not apply to an entry for employees.",
+   "text": "The following requirements apply to the accessible entries \u2013 common entrances and individual ILU entrances. 1) The main entrance to a dwelling must have\u2014 a. a clear opening that complies with AS 1428.1, and b. a circulation space in front of the door and behind the door that complies with AS 1428.1. 2) This section does not apply to an entry for employees.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 6 – Accessible Entry"
+   "note": "Clause 6 \u2013 Accessible Entry"
   },
   {
    "id": "C-165",
@@ -2195,11 +2195,11 @@
     "page": 14,
     "clause": "5.6"
    },
-   "text": "The following requirements apply to the internal layout of the ILU. 1) An internal doorway must have an unobstructed opening that complies with AS 1428.1. 2) An internal corridor must have an unobstructed width of at least 1,000mm. 3) The circulation spaces in front of and behind an internal doorway in the following areas must comply with AS 1428.1— a. a kitchen, b. a laundry, c. a bathroom, d. a toilet, e. a bedroom, f. a living area, g. the main area of private open space. (4) To avoid doubt, subsection (3)(b) does not apply to laundry facilities in a cupboard.",
+   "text": "The following requirements apply to the internal layout of the ILU. 1) An internal doorway must have an unobstructed opening that complies with AS 1428.1. 2) An internal corridor must have an unobstructed width of at least 1,000mm. 3) The circulation spaces in front of and behind an internal doorway in the following areas must comply with AS 1428.1\u2014 a. a kitchen, b. a laundry, c. a bathroom, d. a toilet, e. a bedroom, f. a living area, g. the main area of private open space. (4) To avoid doubt, subsection (3)(b) does not apply to laundry facilities in a cupboard.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 6 – Interior"
+   "note": "Clause 6 \u2013 Interior"
   },
   {
    "id": "C-166",
@@ -2209,11 +2209,11 @@
     "page": 15,
     "clause": "5.7"
    },
-   "text": "At least one bedroom in a dwelling must have the following— a. a clear area, not including a circulation space, sufficient to accommodate— (i) for a hostel—a wardrobe and a single-size bed, or (ii) for an independent living unit—a wardrobe and a queen-size bed, b. a clear area around the area for the bed of at least— (i) 1,200mm at the foot of the bed, and (ii) 1,000mm on each side of the bed, c. at least 2 double general power outlets on the wall where the head of the bed is likely to be, d. at least one general power outlet on the wall opposite the wall where the head of the bed is likely to be.",
+   "text": "At least one bedroom in a dwelling must have the following\u2014 a. a clear area, not including a circulation space, sufficient to accommodate\u2014 (i) for a hostel\u2014a wardrobe and a single-size bed, or (ii) for an independent living unit\u2014a wardrobe and a queen-size bed, b. a clear area around the area for the bed of at least\u2014 (i) 1,200mm at the foot of the bed, and (ii) 1,000mm on each side of the bed, c. at least 2 double general power outlets on the wall where the head of the bed is likely to be, d. at least one general power outlet on the wall opposite the wall where the head of the bed is likely to be.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 7 – Main Bedroom"
+   "note": "Clause 7 \u2013 Main Bedroom"
   },
   {
    "id": "C-167",
@@ -2223,11 +2223,11 @@
     "page": 16,
     "clause": "5.8"
    },
-   "text": "The following requirements apply to the bathroom area within the ILU. 1) At least one bathroom in a dwelling must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The bathroom must have the following— a. a slip resistant floor surface that achieves a minimum rating of P3 in accordance with AS 4586—2013, b. a washbasin with tap ware capable of complying with AS 1428.1, including by future adaptation if the washbasin and tap ware continue to use existing hydraulic lines, c. a shower that— (i) is accessible without a shower-hob or step, and (ii) complies with the requirements of AS 1428.1 for the entry, circulation space, floor gradient to the wastewater outlet and location of the mixer tap, and (iii) is in the corner of a room, and (iv) has a wall capable of accommodating the installation of a grab rail, portable shower head with supporting grab rail and shower seat, in accordance with AS1428.1, d. a wall cabinet with shelving illuminated by an illumination level of at least 300 lux, e. a double general power outlet in an accessible location, in accordance with AS1428.1. 3) Subsection (2)(c) does not prevent the installation of a shower screen that can easily be removed to enable compliance with that paragraph.",
+   "text": "The following requirements apply to the bathroom area within the ILU. 1) At least one bathroom in a dwelling must be located on\u2014 a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The bathroom must have the following\u2014 a. a slip resistant floor surface that achieves a minimum rating of P3 in accordance with AS 4586\u20142013, b. a washbasin with tap ware capable of complying with AS 1428.1, including by future adaptation if the washbasin and tap ware continue to use existing hydraulic lines, c. a shower that\u2014 (i) is accessible without a shower-hob or step, and (ii) complies with the requirements of AS 1428.1 for the entry, circulation space, floor gradient to the wastewater outlet and location of the mixer tap, and (iii) is in the corner of a room, and (iv) has a wall capable of accommodating the installation of a grab rail, portable shower head with supporting grab rail and shower seat, in accordance with AS1428.1, d. a wall cabinet with shelving illuminated by an illumination level of at least 300 lux, e. a double general power outlet in an accessible location, in accordance with AS1428.1. 3) Subsection (2)(c) does not prevent the installation of a shower screen that can easily be removed to enable compliance with that paragraph.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 8 – Bathroom"
+   "note": "Clause 8 \u2013 Bathroom"
   },
   {
    "id": "C-168",
@@ -2237,11 +2237,11 @@
     "page": 17,
     "clause": "5.9"
    },
-   "text": "The following requirements apply to at least one toilet within each ILU. 1) At least one toilet in a dwelling must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The toilet must have the following— a. a water closet pan— (i) in the corner of the room, and (ii) with a centreline set-out in accordance with AS 1428.1, b. a circulation space in front of the water closet pan that is— (i) at least 1,200mm long and at least 900mm wide, and (ii) clear of door swings and fixtures, other than a toilet paper dispenser or grabrails, c. a circulation space around the water closet pan that complies with AS 1428.1, d. a slip resistant floor surface that achieves a minimum rating of P3 in accordance with AS 4586—2013, e. a wall capable of accommodating the installation of a back rest and grab rail that f. will comply with AS 1428.1. 3) A removable shower screen may be located in the circulation space specified in subsection (2)(c).",
+   "text": "The following requirements apply to at least one toilet within each ILU. 1) At least one toilet in a dwelling must be located on\u2014 a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The toilet must have the following\u2014 a. a water closet pan\u2014 (i) in the corner of the room, and (ii) with a centreline set-out in accordance with AS 1428.1, b. a circulation space in front of the water closet pan that is\u2014 (i) at least 1,200mm long and at least 900mm wide, and (ii) clear of door swings and fixtures, other than a toilet paper dispenser or grabrails, c. a circulation space around the water closet pan that complies with AS 1428.1, d. a slip resistant floor surface that achieves a minimum rating of P3 in accordance with AS 4586\u20142013, e. a wall capable of accommodating the installation of a back rest and grab rail that f. will comply with AS 1428.1. 3) A removable shower screen may be located in the circulation space specified in subsection (2)(c).",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 9 –Toilet"
+   "note": "Clause 9 \u2013Toilet"
   },
   {
    "id": "C-169",
@@ -2251,11 +2251,11 @@
     "page": 17,
     "clause": "5.10"
    },
-   "text": "Balconies and external paved areas must have surfaces that are slip resistant and comply with— a. the Building Code of Australia, or b. the Standards Australia Handbook SA HB 198:2014, Guide to the specification and testing of slip resistance of pedestrian surfaces, published on 16 June 2014.",
+   "text": "Balconies and external paved areas must have surfaces that are slip resistant and comply with\u2014 a. the Building Code of Australia, or b. the Standards Australia Handbook SA HB 198:2014, Guide to the specification and testing of slip resistance of pedestrian surfaces, published on 16 June 2014.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 10 – Surface Finishes"
+   "note": "Clause 10 \u2013 Surface Finishes"
   },
   {
    "id": "C-170",
@@ -2269,7 +2269,7 @@
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 11 – Door Hardware"
+   "note": "Clause 11 \u2013 Door Hardware"
   },
   {
    "id": "C-171",
@@ -2279,11 +2279,11 @@
     "page": 18,
     "clause": "5.12"
    },
-   "text": "The following requirements apply to switches and powerpoints within the ILU. 1) Switches and power points must— a. comply with AS 1428.1, or b. be capable of complying with AS 1428.1 through future adaptation. 2) Subsection (1) does not apply to— a. remote controls, or b. power points likely to serve appliances that are not regularly moved or turned off.",
+   "text": "The following requirements apply to switches and powerpoints within the ILU. 1) Switches and power points must\u2014 a. comply with AS 1428.1, or b. be capable of complying with AS 1428.1 through future adaptation. 2) Subsection (1) does not apply to\u2014 a. remote controls, or b. power points likely to serve appliances that are not regularly moved or turned off.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 12 – Switches and power points"
+   "note": "Clause 12 \u2013 Switches and power points"
   },
   {
    "id": "C-172",
@@ -2293,11 +2293,11 @@
     "page": 18,
     "clause": "5.13"
    },
-   "text": "The following requirements apply to private lifts within the ILU. 1) This section applies to a private passenger lift that is required by this schedule to be accessible only from inside a particular dwelling. 2) The private passenger lift must— a. be at least 1,100mm wide and at least 1,400mm long, measured from the lift car floor, and b. have a clear indoor landing on all floors serviced by the lift, other than the floor on which the main area of private open space is located, at least 1,540mm long and at least 2,070mm wide, and c. have controls that comply with the applicable lift standard 3) The width of the door opening of the private passenger lift must be at least 900mm. 4) The private passenger lift must not be a stairway platform lift.",
+   "text": "The following requirements apply to private lifts within the ILU. 1) This section applies to a private passenger lift that is required by this schedule to be accessible only from inside a particular dwelling. 2) The private passenger lift must\u2014 a. be at least 1,100mm wide and at least 1,400mm long, measured from the lift car floor, and b. have a clear indoor landing on all floors serviced by the lift, other than the floor on which the main area of private open space is located, at least 1,540mm long and at least 2,070mm wide, and c. have controls that comply with the applicable lift standard 3) The width of the door opening of the private passenger lift must be at least 900mm. 4) The private passenger lift must not be a stairway platform lift.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 13 – Private passenger lifts"
+   "note": "Clause 13 \u2013 Private passenger lifts"
   },
   {
    "id": "C-173",
@@ -2311,7 +2311,7 @@
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Schedule 4, Clause 14– Application"
+   "note": "Schedule 4, Clause 14\u2013 Application"
   },
   {
    "id": "C-174",
@@ -2321,11 +2321,11 @@
     "page": 18,
     "clause": "5.15"
    },
-   "text": "At least one bedroom in an independent living unit that complies with this schedule, section 7 must be located on— a. the same floor as the entry to the unit, or b. a floor serviced by a private passenger lift accessible only from inside the unit.",
+   "text": "At least one bedroom in an independent living unit that complies with this schedule, section 7 must be located on\u2014 a. the same floor as the entry to the unit, or b. a floor serviced by a private passenger lift accessible only from inside the unit.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 15 – Bedroom"
+   "note": "Clause 15 \u2013 Bedroom"
   },
   {
    "id": "C-175",
@@ -2335,11 +2335,11 @@
     "page": 19,
     "clause": "5.16"
    },
-   "text": "The following requirements apply to living areas within the ILU. 1) A living room in an independent living unit must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The living room must have— a. a circulation space that— (i) is clear of all fixtures, and (ii) has a diameter of at least 2,250mm, and b. a telecommunications or data outlet adjacent to a general power outlet.",
+   "text": "The following requirements apply to living areas within the ILU. 1) A living room in an independent living unit must be located on\u2014 a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The living room must have\u2014 a. a circulation space that\u2014 (i) is clear of all fixtures, and (ii) has a diameter of at least 2,250mm, and b. a telecommunications or data outlet adjacent to a general power outlet.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 16 – Living and Dining Room"
+   "note": "Clause 16 \u2013 Living and Dining Room"
   },
   {
    "id": "C-176",
@@ -2349,11 +2349,11 @@
     "page": 19,
     "clause": "5.17"
    },
-   "text": "The main area of private open space for an independent living unit must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling.",
+   "text": "The main area of private open space for an independent living unit must be located on\u2014 a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 17 – Main area of private open space"
+   "note": "Clause 17 \u2013 Main area of private open space"
   },
   {
    "id": "C-177",
@@ -2363,11 +2363,11 @@
     "page": 19,
     "clause": "5.18"
    },
-   "text": "The following requirements apply to kitchens within the ILU. 1) A kitchen in an independent living unit must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The kitchen must have a circulation space with a diameter of at least 1,200mm between each bench top, cupboard or large appliance and each other bench top, cupboard or large appliance. 3) Each circulation space specified in subsection (2) must be capable of being increased to a diameter of 1,550mm without— a. relocating the sink, or b. moving a load-bearing wall, or c. breaching another circulation requirement. 4) The kitchen must have the following fittings— a. a bench that includes at least one work surface that is— (i) at least 800mm long, and (ii) clear of obstructions, and (iii) not in the corner of the room, b. a lever tap set with the lever and water source that is within 300mm of the front of the bench, c. a cooktop next to the work surface, d. an isolating switch for the cooktop, e. an oven that— (i) has operative elements between 450mm and 1,250mm above the finished floor level, and (ii) is next to the work surface, f. at least one double general power outlet located within 300mm of the front of a work surface. 5) The cupboards must— a. not be entirely located in the corner of the bench or the corner of the room, and b. face where the user of the fixture is likely to be. 6) An overhead cupboard in the kitchen must be capable of being fitted with “D” pull cupboard handles towards the bottom of the cupboard. 7) A below-bench cupboard in the kitchen must be capable of being fitted with “D” pull cupboard handles towards the top of the cupboard. 8) The lever tap set, cooktop, isolating switch, oven and double general power outlet must— a. not be in the corner of the bench or the corner of the room, and b. face where the user of the fixture is likely to be. 9) Cabinetry below a work surface must be able to be easily removed to allow wheelchair access to the work surface.",
+   "text": "The following requirements apply to kitchens within the ILU. 1) A kitchen in an independent living unit must be located on\u2014 a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The kitchen must have a circulation space with a diameter of at least 1,200mm between each bench top, cupboard or large appliance and each other bench top, cupboard or large appliance. 3) Each circulation space specified in subsection (2) must be capable of being increased to a diameter of 1,550mm without\u2014 a. relocating the sink, or b. moving a load-bearing wall, or c. breaching another circulation requirement. 4) The kitchen must have the following fittings\u2014 a. a bench that includes at least one work surface that is\u2014 (i) at least 800mm long, and (ii) clear of obstructions, and (iii) not in the corner of the room, b. a lever tap set with the lever and water source that is within 300mm of the front of the bench, c. a cooktop next to the work surface, d. an isolating switch for the cooktop, e. an oven that\u2014 (i) has operative elements between 450mm and 1,250mm above the finished floor level, and (ii) is next to the work surface, f. at least one double general power outlet located within 300mm of the front of a work surface. 5) The cupboards must\u2014 a. not be entirely located in the corner of the bench or the corner of the room, and b. face where the user of the fixture is likely to be. 6) An overhead cupboard in the kitchen must be capable of being fitted with \u201cD\u201d pull cupboard handles towards the bottom of the cupboard. 7) A below-bench cupboard in the kitchen must be capable of being fitted with \u201cD\u201d pull cupboard handles towards the top of the cupboard. 8) The lever tap set, cooktop, isolating switch, oven and double general power outlet must\u2014 a. not be in the corner of the bench or the corner of the room, and b. face where the user of the fixture is likely to be. 9) Cabinetry below a work surface must be able to be easily removed to allow wheelchair access to the work surface.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 18 – Kitchen"
+   "note": "Clause 18 \u2013 Kitchen"
   },
   {
    "id": "C-178",
@@ -2377,11 +2377,11 @@
     "page": 21,
     "clause": "5.19"
    },
-   "text": "The following requirements apply to laundries within the ILU. 1) A laundry in an independent living unit must be located on— a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The laundry must have the following— a. a circulation space that complies with AS 1428.1 at the approach to any external doors, b. an appropriate space for an automatic washing machine and a clothes dryer, c. a clear space in front of each appliance of at least 1,550mm, d. a slip resistant floor surface that achieves a minimum rating of P3 in accordance with AS 4586—2013, e. continuous accessible path of travel to the main area of private open space or any clothes line provided for the dwelling. 3) The space specified in subsection (2)(c) may overlap with a door swing or the circulation space for a door. 4) For laundry facilities in a cupboard, the cupboard must be capable of being fitted with “D” pull cupboard handles in the following locations— a. for below-bench cupboards—towards the top, b. for overhead cupboards—towards the bottom, c. for floor-to-ceiling doors—between 900mm and 1,100mm above the finished floor level. 5) In this section— laundry includes laundry facilities in a cupboard.",
+   "text": "The following requirements apply to laundries within the ILU. 1) A laundry in an independent living unit must be located on\u2014 a. the same floor as the entry to the dwelling, or b. a floor serviced by a private passenger lift accessible only from inside the dwelling. 2) The laundry must have the following\u2014 a. a circulation space that complies with AS 1428.1 at the approach to any external doors, b. an appropriate space for an automatic washing machine and a clothes dryer, c. a clear space in front of each appliance of at least 1,550mm, d. a slip resistant floor surface that achieves a minimum rating of P3 in accordance with AS 4586\u20142013, e. continuous accessible path of travel to the main area of private open space or any clothes line provided for the dwelling. 3) The space specified in subsection (2)(c) may overlap with a door swing or the circulation space for a door. 4) For laundry facilities in a cupboard, the cupboard must be capable of being fitted with \u201cD\u201d pull cupboard handles in the following locations\u2014 a. for below-bench cupboards\u2014towards the top, b. for overhead cupboards\u2014towards the bottom, c. for floor-to-ceiling doors\u2014between 900mm and 1,100mm above the finished floor level. 5) In this section\u2014 laundry includes laundry facilities in a cupboard.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 19 – Laundry"
+   "note": "Clause 19 \u2013 Laundry"
   },
   {
    "id": "C-179",
@@ -2391,11 +2391,11 @@
     "page": 21,
     "clause": "5.20"
    },
-   "text": "An independent living unit must have a floor-to-ceiling linen storage cupboard that— a. is at least 600mm wide, and b. has adjustable shelving.",
+   "text": "An independent living unit must have a floor-to-ceiling linen storage cupboard that\u2014 a. is at least 600mm wide, and b. has adjustable shelving.",
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 20 – Linen storage"
+   "note": "Clause 20 \u2013 Linen storage"
   },
   {
    "id": "C-180",
@@ -2409,7 +2409,7 @@
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 21 – Lifts access in multi-storey developments"
+   "note": "Clause 21 \u2013 Lifts access in multi-storey developments"
   },
   {
    "id": "C-181",
@@ -2423,7 +2423,7 @@
    "applies_to": [
     "ILUs (independent living units)"
    ],
-   "note": "Clause 21 – Garbage and recycling"
+   "note": "Clause 21 \u2013 Garbage and recycling"
   },
   {
    "id": "C-182",
@@ -2521,7 +2521,7 @@
    "applies_to": [
     "Buildings A, B, C, D, E & F"
    ],
-   "note": "Extent of Access Generally – BCA"
+   "note": "Extent of Access Generally \u2013 BCA"
   },
   {
    "id": "C-189",
@@ -2531,7 +2531,7 @@
     "page": 26,
     "clause": "7.3"
    },
-   "text": "BCA (Clause D4D4) requires the provision of turning spaces and passing areas to corridors to enable wheelchair circulation throughout a building. Turning spaces 1540mm wide by 2070mm long are required within 2m of the end of corridors to enable a wheelchair to turn through 90° and passing areas 1800mm wide by 2000mm long are required every 20m along a corridor unless there is a clear line of sight. Within corridor areas, 1500x1500mm is required to facilitate a 90° turn by a wheelchair. This must be accommodated within accessible areas.",
+   "text": "BCA (Clause D4D4) requires the provision of turning spaces and passing areas to corridors to enable wheelchair circulation throughout a building. Turning spaces 1540mm wide by 2070mm long are required within 2m of the end of corridors to enable a wheelchair to turn through 90\u00b0 and passing areas 1800mm wide by 2000mm long are required every 20m along a corridor unless there is a clear line of sight. Within corridor areas, 1500x1500mm is required to facilitate a 90\u00b0 turn by a wheelchair. This must be accommodated within accessible areas.",
    "applies_to": [
     "Buildings A, B, C, D, E & F"
    ],
@@ -2713,7 +2713,7 @@
     "page": 30,
     "clause": "8.2"
    },
-   "text": "BCA Clause D4D9 states that for a building that is required to be accessible, tactile ground surface indicators must be provided to warn people who are blind or have a vision impairment that they are approaching – in the absence of a suitable barrier – an accessway meeting a vehicular way adjacent to any pedestrian entrance to a building…if there is no kerb or kerb ramp at that point, except for areas exempted by D4D5. If no kerb is provided between the entrance and the driveway area, tactile indicators are required.",
+   "text": "BCA Clause D4D9 states that for a building that is required to be accessible, tactile ground surface indicators must be provided to warn people who are blind or have a vision impairment that they are approaching \u2013 in the absence of a suitable barrier \u2013 an accessway meeting a vehicular way adjacent to any pedestrian entrance to a building\u2026if there is no kerb or kerb ramp at that point, except for areas exempted by D4D5. If no kerb is provided between the entrance and the driveway area, tactile indicators are required.",
    "applies_to": [
     "RAC Building"
    ],
@@ -2731,7 +2731,7 @@
    "applies_to": [
     "RAC Building"
    ],
-   "note": "Extent of Access Generally – BCA"
+   "note": "Extent of Access Generally \u2013 BCA"
   },
   {
    "id": "C-204",
@@ -2741,7 +2741,7 @@
     "page": 31,
     "clause": "8.4"
    },
-   "text": "BCA (Clause D4D4) requires the provision of turning spaces and passing areas to corridors to enable wheelchair circulation throughout a building. Turning spaces 1540mm wide by 2070mm long are required within 2m of the end of corridors to enable a wheelchair to turn through 90° and passing areas 1800mm wide by 2000mm long are required every 20m along a corridor unless there is a clear line of sight. Within corridor areas, 1500x1500mm is required to facilitate a 90° turn by a wheelchair. This must be accommodated within accessible areas.",
+   "text": "BCA (Clause D4D4) requires the provision of turning spaces and passing areas to corridors to enable wheelchair circulation throughout a building. Turning spaces 1540mm wide by 2070mm long are required within 2m of the end of corridors to enable a wheelchair to turn through 90\u00b0 and passing areas 1800mm wide by 2000mm long are required every 20m along a corridor unless there is a clear line of sight. Within corridor areas, 1500x1500mm is required to facilitate a 90\u00b0 turn by a wheelchair. This must be accommodated within accessible areas.",
    "applies_to": [
     "RAC Building"
    ],
@@ -2797,7 +2797,7 @@
     "page": 32,
     "clause": "8.8"
    },
-   "text": "For buildings that are required to be accessible, the BCA (Clause D4D8) requires hearing augmentation systems at service counters where the user is screened from the service provider. We note that this may not be relevant to this project. With the implementation of “sneeze screens” as a COVID-19 mitigation measure, the provision of hearing augmentation at service counters has become a critical accessibility issue for people with hearing impairments.",
+   "text": "For buildings that are required to be accessible, the BCA (Clause D4D8) requires hearing augmentation systems at service counters where the user is screened from the service provider. We note that this may not be relevant to this project. With the implementation of \u201csneeze screens\u201d as a COVID-19 mitigation measure, the provision of hearing augmentation at service counters has become a critical accessibility issue for people with hearing impairments.",
    "applies_to": [
     "RAC Building"
    ],
@@ -2811,7 +2811,7 @@
     "page": 32,
     "clause": "8.9"
    },
-   "text": "For buildings that are required to be accessible, the BCA (Clause D4D8) requires hearing augmentation systems within auditoriums, meeting rooms and the like where an inbuilt amplification system, other than the one used for emergency warning is installed. The following systems can be used: • An induction loop to at least 80% of the floor area; • A system requiring the use of receivers (infrared or the like) to not less than 95%.",
+   "text": "For buildings that are required to be accessible, the BCA (Clause D4D8) requires hearing augmentation systems within auditoriums, meeting rooms and the like where an inbuilt amplification system, other than the one used for emergency warning is installed. The following systems can be used: \u2022 An induction loop to at least 80% of the floor area; \u2022 A system requiring the use of receivers (infrared or the like) to not less than 95%.",
    "applies_to": [
     "RAC Building"
    ],
@@ -2941,7 +2941,7 @@
    "applies_to": [
     "RAC Building"
    ],
-   "note": "Handrails to Passageways – Residential Aged Care Facilities"
+   "note": "Handrails to Passageways \u2013 Residential Aged Care Facilities"
   },
   {
    "id": "C-219",
@@ -2951,7 +2951,7 @@
     "page": 35,
     "clause": "8.19"
    },
-   "text": "Accessible sanitary facilities are required as follows – these are general requirements and not project specific. • A unisex accessible toilet at each level that provides sanitary facilities. Where more than one bank of toilets is provided at any level, at least 50% of those banks will have an accessible toilet facility. • At each bank of toilets where there is one or more toilets in addition to a unisex accessible sanitary compartment at the bank of toilets, a sanitary compartment suitable for a person with an ambulant disability must be provided for use by males and females. • A unisex accessible shower is required where showers are required by F4D7. • A unisex accessible adult change facility must be provided in some public buildings (not applicable to this development)",
+   "text": "Accessible sanitary facilities are required as follows \u2013 these are general requirements and not project specific. \u2022 A unisex accessible toilet at each level that provides sanitary facilities. Where more than one bank of toilets is provided at any level, at least 50% of those banks will have an accessible toilet facility. \u2022 At each bank of toilets where there is one or more toilets in addition to a unisex accessible sanitary compartment at the bank of toilets, a sanitary compartment suitable for a person with an ambulant disability must be provided for use by males and females. \u2022 A unisex accessible shower is required where showers are required by F4D7. \u2022 A unisex accessible adult change facility must be provided in some public buildings (not applicable to this development)",
    "applies_to": [
     "RAC Building"
    ],
@@ -3007,7 +3007,7 @@
     "page": 1,
     "clause": "Schedule 1"
    },
-   "text": "Development: Seniors housing development comprising: • site preparation works, bulk earthworks, demolition of existing buildings and structures, removal of trees and vegetation; • construction of seven buildings, including two single level basements, providing for: o 199 independent living units (ILU) within Buildings A to F; o a 120-bed residential aged care facility (RCF) building; o ancillary communal seniors housing facilities and amenities; • two vehicle entrances, internal circulation roads and pedestrian paths; • 318-322 surface and basement car parking spaces, 23 bicycle spaces and service vehicle, mini-bus and ambulance bays; • communal and private open spaces, hard and soft landscaping, retention of one tree and provision of replacement trees; and • stormwater and flooding infrastructure works and two electrical sub- stations.",
+   "text": "Development: Seniors housing development comprising: \u2022 site preparation works, bulk earthworks, demolition of existing buildings and structures, removal of trees and vegetation; \u2022 construction of seven buildings, including two single level basements, providing for: o 199 independent living units (ILU) within Buildings A to F; o a 120-bed residential aged care facility (RCF) building; o ancillary communal seniors housing facilities and amenities; \u2022 two vehicle entrances, internal circulation roads and pedestrian paths; \u2022 318-322 surface and basement car parking spaces, 23 bicycle spaces and service vehicle, mini-bus and ambulance bays; \u2022 communal and private open spaces, hard and soft landscaping, retention of one tree and provision of replacement trees; and \u2022 stormwater and flooding infrastructure works and two electrical sub- stations.",
    "applies_to": [
     "site-wide",
     "buildings",
@@ -3027,7 +3027,7 @@
     "page": 4,
     "clause": "A1"
    },
-   "text": "A1. The Development must be carried out: (a) in compliance with the conditions of this consent; (b) in accordance with the EIS, including the Applicant’s response to submissions, and the Applicant’s responses to requests for further information; and (c) in accordance with the approved plans in the table below, as modified by the conditions of this consent:",
+   "text": "A1. The Development must be carried out: (a) in compliance with the conditions of this consent; (b) in accordance with the EIS, including the Applicant\u2019s response to submissions, and the Applicant\u2019s responses to requests for further information; and (c) in accordance with the approved plans in the table below, as modified by the conditions of this consent:",
    "applies_to": [
     "all trades"
    ],
@@ -3041,7 +3041,7 @@
     "page": 4,
     "clause": "A1(c)"
    },
-   "text": "Architectural drawings prepared by Plus Architecture Drawing Number Issue Name of Plan Date PLA-DRW- DA-0001 C OVERALL SITE DRAWING SCHEDULE 30.05.2025 PLA-DRW- DA-0040 C OVERALL SITE EXTERNAL FINISHES SCHEDULE 30.05.2025 PLA-DRW- DA-0102 C OVERALL SITE SITE – PROPOSED MASTERPLAN 30.05.2025 PLA-DRW- DA-0104 C OVERALL SITE SITE MASTER PLAN - BASEMENT 30.05.2025 PLA-DRW- DA-0105 C OVERALL SITE SITE MASTER PLAN - GROUND LEVEL 30.05.2025 PLA-DRW- DA-0106 C OVERALL SITE SITE MASTER PLAN - LEVEL 01 30.05.2025 PLA-DRW- DA-0107 C OVERALL SITE SITE MASTER PLAN - LEVEL 02 30.05.2025 PLA-DRW- DA-0108 C OVERALL SITE SITE MASTER PLAN - LEVEL 03 30.05.2025 PLA-DRW- DA-0109 C OVERALL SITE SITE MASTER PLAN - ROOF PLAN 30.05.2025 PLA-DRW- DA-0110 C OVERALL SITE SITE PLAN - STAGE 1 30.05.2025 PLA-DRW- DA-0113 C OVERALL SITE SITE PLAN - STAGE 2 30.05.2025 PLA-DRW- DA-0200 C OVERALL SITE SITE ELEVATION - NORTH 30.05.2025 PLA-DRW- DA-0201 C OVERALL SITE SITE ELEVATION - EAST 30.05.2025 PLA-DRW- DA-0202 C OVERALL SITE SITE ELEVATION - SOUTH 30.05.2025 PLA-DRW- DA-0203 C OVERALL SITE SITE ELEVATION - WEST 30.05.2025 PLA-DRW- DA-0300 C OVERALL SITE SITE SECTION AA 30.05.2025 PLA-DRW- DA-0301 C OVERALL SITE SITE SECTION BB & CC 30.05.2025 PLA-DRW- DA-0302 C OVERALL SITE SITE SECTION DD & EE & FF 30.05.2025 PLA-DRW- DA-0303 A OVERALL SITE SITE SECTION – GG & HH GLAZING SEPARATION 30.05.2025 PLA-DRW- DA-0431 C OVERALL SITE DEEP SOIL ZONES 30.05.2025 PLA-DRW- DA-0440 A OVERALL SITE COMMUNAL OPEN SPACE – STAGE 1 30.05.2025 PLA-DRW- DA-0441 C OVERALL SITE COMMUNAL OPEN SPACE 30.05.2025 PLA-DRW- DA-0451 C OVERALL SITE FLOOR SPACE RATIO 30.05.2025 PLA-DRW- DA-0500 C OVERALL SITE DEVELOPMENT SUMMARY 30.05.2025",
+   "text": "Architectural drawings prepared by Plus Architecture Drawing Number Issue Name of Plan Date PLA-DRW- DA-0001 C OVERALL SITE DRAWING SCHEDULE 30.05.2025 PLA-DRW- DA-0040 C OVERALL SITE EXTERNAL FINISHES SCHEDULE 30.05.2025 PLA-DRW- DA-0102 C OVERALL SITE SITE \u2013 PROPOSED MASTERPLAN 30.05.2025 PLA-DRW- DA-0104 C OVERALL SITE SITE MASTER PLAN - BASEMENT 30.05.2025 PLA-DRW- DA-0105 C OVERALL SITE SITE MASTER PLAN - GROUND LEVEL 30.05.2025 PLA-DRW- DA-0106 C OVERALL SITE SITE MASTER PLAN - LEVEL 01 30.05.2025 PLA-DRW- DA-0107 C OVERALL SITE SITE MASTER PLAN - LEVEL 02 30.05.2025 PLA-DRW- DA-0108 C OVERALL SITE SITE MASTER PLAN - LEVEL 03 30.05.2025 PLA-DRW- DA-0109 C OVERALL SITE SITE MASTER PLAN - ROOF PLAN 30.05.2025 PLA-DRW- DA-0110 C OVERALL SITE SITE PLAN - STAGE 1 30.05.2025 PLA-DRW- DA-0113 C OVERALL SITE SITE PLAN - STAGE 2 30.05.2025 PLA-DRW- DA-0200 C OVERALL SITE SITE ELEVATION - NORTH 30.05.2025 PLA-DRW- DA-0201 C OVERALL SITE SITE ELEVATION - EAST 30.05.2025 PLA-DRW- DA-0202 C OVERALL SITE SITE ELEVATION - SOUTH 30.05.2025 PLA-DRW- DA-0203 C OVERALL SITE SITE ELEVATION - WEST 30.05.2025 PLA-DRW- DA-0300 C OVERALL SITE SITE SECTION AA 30.05.2025 PLA-DRW- DA-0301 C OVERALL SITE SITE SECTION BB & CC 30.05.2025 PLA-DRW- DA-0302 C OVERALL SITE SITE SECTION DD & EE & FF 30.05.2025 PLA-DRW- DA-0303 A OVERALL SITE SITE SECTION \u2013 GG & HH GLAZING SEPARATION 30.05.2025 PLA-DRW- DA-0431 C OVERALL SITE DEEP SOIL ZONES 30.05.2025 PLA-DRW- DA-0440 A OVERALL SITE COMMUNAL OPEN SPACE \u2013 STAGE 1 30.05.2025 PLA-DRW- DA-0441 C OVERALL SITE COMMUNAL OPEN SPACE 30.05.2025 PLA-DRW- DA-0451 C OVERALL SITE FLOOR SPACE RATIO 30.05.2025 PLA-DRW- DA-0500 C OVERALL SITE DEVELOPMENT SUMMARY 30.05.2025",
    "applies_to": [
     "architecture",
     "site-wide"
@@ -3161,7 +3161,7 @@
     "page": 6,
     "clause": "A1(c)"
    },
-   "text": "Landscape drawings prepared by Urbis Drawing Number Rev Name of Plan Date 051-T1 A TREE INVENTORY PLAN 16.04.25 052-T1 A TREE INVENTORY SCHEDULE 16.04.25 URB-LA-000-CSB B COVER SHEET 11.10.24 URB-LA-031-PSB B PLANT SCHEDULE 11.10.24 URB-LA-301-PLB B PLANTING PLAN 11.10.24 URB-LA-302-PLB B PLANTING PLAN 11.10.24 URB-LA-303-PLB B PLANTING PLAN 11.10.24 URB-LA-304-PLB B PLANTING PLAN 11.10.24 URB-LA-305-PLB B PLANTING PLAN 11.10.24 URB-LA-306-PLB B PLANTING PLAN 11.10.24 URB-LA-307-PLB B PLANTING PLAN 11.10.24 URB-LA-308-PLB B PLANTING PLAN 11.10.24 URB-LA-309-PLB B PLANTING PLAN 11.10.24 URB-LA-310-PLB B PLANTING PLAN 11.10.24 URB-LA-311-PLB B PLANTING PLAN 11.10.24 03.11 LANDSCAPE DESIGN STRUCTURE DIAGRAM – PLANTING",
+   "text": "Landscape drawings prepared by Urbis Drawing Number Rev Name of Plan Date 051-T1 A TREE INVENTORY PLAN 16.04.25 052-T1 A TREE INVENTORY SCHEDULE 16.04.25 URB-LA-000-CSB B COVER SHEET 11.10.24 URB-LA-031-PSB B PLANT SCHEDULE 11.10.24 URB-LA-301-PLB B PLANTING PLAN 11.10.24 URB-LA-302-PLB B PLANTING PLAN 11.10.24 URB-LA-303-PLB B PLANTING PLAN 11.10.24 URB-LA-304-PLB B PLANTING PLAN 11.10.24 URB-LA-305-PLB B PLANTING PLAN 11.10.24 URB-LA-306-PLB B PLANTING PLAN 11.10.24 URB-LA-307-PLB B PLANTING PLAN 11.10.24 URB-LA-308-PLB B PLANTING PLAN 11.10.24 URB-LA-309-PLB B PLANTING PLAN 11.10.24 URB-LA-310-PLB B PLANTING PLAN 11.10.24 URB-LA-311-PLB B PLANTING PLAN 11.10.24 03.11 LANDSCAPE DESIGN STRUCTURE DIAGRAM \u2013 PLANTING",
    "applies_to": [
     "landscape",
     "trees"
@@ -3176,7 +3176,7 @@
     "page": 7,
     "clause": "A1(c)"
    },
-   "text": "Civil drawings prepared by Enscape Studio Drawing Number Rev Name of Plan Date C-01 C COVER SHEET AND DRAWING LIST 13.03.24 C-02 C SEDIMENT & EROSION CONTROL PLAN – STAGE 1 12.03.24 C-03 B SEDIMENT & EROSION CONTROL DETAILS 25.10.23 C-04 A SEDIMENT & EROSION CONTROL PLAN – STAGE 2 13.03.24 C-10 E BULK EARTHWORKS PLAN 13.03.24 C-11 D BULK EARTHWORKS SECTIONS 13.03.24 C-20 D STORMWATER MANAGEMENT PLANS – SHEET 1 13.03.24 C-21 D STORMWATER MANAGEMENT PLANS – SHEET 2 13.03.24 C-22 D STORMWATER MANAGEMENT PLANS – SHEET 3 13.03.24 C-23 D STORMWATER MANAGEMENT PLANS – SHEET 4 13.03.24 C-24 C STORMWATER MANAGEMENT PLANS – SHEET 5 11.12.23 C-25 C STORMWATER LONG SECTIONS – SHEET 1 11.12.23 C-26 B STORMWATER LONG SECTIONS – SHEET 2 25.10.23 C-27 B STORMWATER ONSITE DETENTION DETAILS 25.10.23 C-28 B STORMWATER MANAGEMENT DETAILS 25.10.23 C-30 D ROAD CONTROL STRING PLAN 13.03.24 C-31 B ROAD LONG SECTION – SHEET 1 25.10.23 C-32 C ROAD LONG SECTION – SHEET 2 11.12.23 C-100 A OVERALL LAYOUT STAGE 1 01.05.25 SKC-10 A SERVICE CORRIDOR SECTIONS 11.03.25",
+   "text": "Civil drawings prepared by Enscape Studio Drawing Number Rev Name of Plan Date C-01 C COVER SHEET AND DRAWING LIST 13.03.24 C-02 C SEDIMENT & EROSION CONTROL PLAN \u2013 STAGE 1 12.03.24 C-03 B SEDIMENT & EROSION CONTROL DETAILS 25.10.23 C-04 A SEDIMENT & EROSION CONTROL PLAN \u2013 STAGE 2 13.03.24 C-10 E BULK EARTHWORKS PLAN 13.03.24 C-11 D BULK EARTHWORKS SECTIONS 13.03.24 C-20 D STORMWATER MANAGEMENT PLANS \u2013 SHEET 1 13.03.24 C-21 D STORMWATER MANAGEMENT PLANS \u2013 SHEET 2 13.03.24 C-22 D STORMWATER MANAGEMENT PLANS \u2013 SHEET 3 13.03.24 C-23 D STORMWATER MANAGEMENT PLANS \u2013 SHEET 4 13.03.24 C-24 C STORMWATER MANAGEMENT PLANS \u2013 SHEET 5 11.12.23 C-25 C STORMWATER LONG SECTIONS \u2013 SHEET 1 11.12.23 C-26 B STORMWATER LONG SECTIONS \u2013 SHEET 2 25.10.23 C-27 B STORMWATER ONSITE DETENTION DETAILS 25.10.23 C-28 B STORMWATER MANAGEMENT DETAILS 25.10.23 C-30 D ROAD CONTROL STRING PLAN 13.03.24 C-31 B ROAD LONG SECTION \u2013 SHEET 1 25.10.23 C-32 C ROAD LONG SECTION \u2013 SHEET 2 11.12.23 C-100 A OVERALL LAYOUT STAGE 1 01.05.25 SKC-10 A SERVICE CORRIDOR SECTIONS 11.03.25",
    "applies_to": [
     "civil",
     "stormwater",
@@ -3255,7 +3255,7 @@
     "page": 9,
     "clause": "B1(b)"
    },
-   "text": "(b) demonstrate the construction of all basements will be of a ‘tanked’ / fully sealed design and include written confirmation from an engineer;",
+   "text": "(b) demonstrate the construction of all basements will be of a \u2018tanked\u2019 / fully sealed design and include written confirmation from an engineer;",
    "applies_to": [
     "basement",
     "waterproofing",
@@ -3305,7 +3305,7 @@
     "page": 9,
     "clause": "B1(e)"
    },
-   "text": "(e) adoption of planter boxes on the north-facing balconies of: (i) Building D – apartment D.407; (ii) Building E – apartment E.406;",
+   "text": "(e) adoption of planter boxes on the north-facing balconies of: (i) Building D \u2013 apartment D.407; (ii) Building E \u2013 apartment E.406;",
    "applies_to": [
     "balconies",
     "planter boxes",
@@ -3323,7 +3323,7 @@
     "page": 9,
     "clause": "B1(f)"
    },
-   "text": "(f) adoption of obscure glazing on: (i) the east-facing balcony of Building D – apartment D.407; (ii) the north and west-facing portion of the balcony of Building E – apartment E.402, where planter boxes are not proposed; and (iii) the west-facing portion of the balcony of Building D – apartment D.403;",
+   "text": "(f) adoption of obscure glazing on: (i) the east-facing balcony of Building D \u2013 apartment D.407; (ii) the north and west-facing portion of the balcony of Building E \u2013 apartment E.402, where planter boxes are not proposed; and (iii) the west-facing portion of the balcony of Building D \u2013 apartment D.403;",
    "applies_to": [
     "balconies",
     "glazing",
@@ -3356,7 +3356,7 @@
     "page": 9,
     "clause": "B2"
    },
-   "text": "B2. Prior to the issue of the first Construction Certificate for the relevant external façade works, the Applicant must submit to the satisfaction of the Planning Secretary details of final materials and finishes including: (a) final specifications of colour, material and, where relevant, manufacturer; and (b) specifications for all external finishes, colours and glazing including annotated drawings and computer- generated imagery of their application.",
+   "text": "B2. Prior to the issue of the first Construction Certificate for the relevant external fa\u00e7ade works, the Applicant must submit to the satisfaction of the Planning Secretary details of final materials and finishes including: (a) final specifications of colour, material and, where relevant, manufacturer; and (b) specifications for all external finishes, colours and glazing including annotated drawings and computer- generated imagery of their application.",
    "applies_to": [
     "facade",
     "materials",
@@ -3390,7 +3390,7 @@
     "page": 10,
     "clause": "B4"
    },
-   "text": "B4. Prior to the issue of the first Construction Certificate for above ground works, the Applicant must submit to the Certifier a Report demonstrating the development incorporates all design, construction and operation measures, or equivalent, as identified in the ‘Environmentally Sustainable Design SEARS Response Report (Revision 7) ’, prepared by ADP Consulting and dated 8 March 2024.",
+   "text": "B4. Prior to the issue of the first Construction Certificate for above ground works, the Applicant must submit to the Certifier a Report demonstrating the development incorporates all design, construction and operation measures, or equivalent, as identified in the \u2018Environmentally Sustainable Design SEARS Response Report (Revision 7) \u2019, prepared by ADP Consulting and dated 8 March 2024.",
    "applies_to": [
     "ESD",
     "services",
@@ -3516,7 +3516,7 @@
     "page": 10,
     "clause": "B7(g)(iii)"
    },
-   "text": "(iii) provision of 318-322 car parking spaces in alignment with the Transport Impact Assessment by ptc., dated 13 April 2024, comprising up to: • 236 ILU spaces; • 40 RCF spaces; • 23 general spaces; and • 23 church spaces incorporating two accessible spaces.",
+   "text": "(iii) provision of 318-322 car parking spaces in alignment with the Transport Impact Assessment by ptc., dated 13 April 2024, comprising up to: \u2022 236 ILU spaces; \u2022 40 RCF spaces; \u2022 23 general spaces; and \u2022 23 church spaces incorporating two accessible spaces.",
    "applies_to": [
     "car parking",
     "basement",
@@ -3548,7 +3548,7 @@
     "page": 11,
     "clause": "B8"
    },
-   "text": "B8. Prior to the issue of the first Construction Certificate for above ground works, the Applicant must submit to the Certifier a Report demonstrating that the design of the Development has incorporated the Crime Prevention Through Environmental Design (CPTED) assessment management and mitigation measures included at Section 6.6.2 within the ‘Environmental Impact Statement Revision C’ , prepared by Planit Consulting and dated 16 May 2024.",
+   "text": "B8. Prior to the issue of the first Construction Certificate for above ground works, the Applicant must submit to the Certifier a Report demonstrating that the design of the Development has incorporated the Crime Prevention Through Environmental Design (CPTED) assessment management and mitigation measures included at Section 6.6.2 within the \u2018Environmental Impact Statement Revision C\u2019 , prepared by Planit Consulting and dated 16 May 2024.",
    "applies_to": [
     "CPTED",
     "lighting",
@@ -3565,7 +3565,7 @@
     "page": 11,
     "clause": "B9"
    },
-   "text": "B9. Prior to the issue of the Construction Certificate for above ground works, the Applicant must submit a Report to the Certifier from an acoustic Engineer demonstrating that the design of the Development has incorporated all performance parameters, requirements, engineering assumptions and recommendations contained in the ‘SEARs Construction and Operational Noise and Vibration Assessment Revision 06’ prepared by ADP Consulting and dated 06 June 2025.",
+   "text": "B9. Prior to the issue of the Construction Certificate for above ground works, the Applicant must submit a Report to the Certifier from an acoustic Engineer demonstrating that the design of the Development has incorporated all performance parameters, requirements, engineering assumptions and recommendations contained in the \u2018SEARs Construction and Operational Noise and Vibration Assessment Revision 06\u2019 prepared by ADP Consulting and dated 06 June 2025.",
    "applies_to": [
     "facade",
     "glazing",
@@ -3682,7 +3682,7 @@
     "page": 11,
     "clause": "B16"
    },
-   "text": "B16. Prior to the issue of the first Construction Certificate for the ‘fit-out’ of on-site communal amenities in which food is to be prepared and served, a certificate or statement must be obtained from a suitably qualified and experienced Food Safety Consultant or Council’s Environmental Health Officer, which confirms that the proposed design and construction satisfies the relevant requirements of the Food Act 2003 , the Australian and New Zealand Food Standards Code and AS 4674-(2004) - Design, construction and fit-out of food premises (or its latest version).",
+   "text": "B16. Prior to the issue of the first Construction Certificate for the \u2018fit-out\u2019 of on-site communal amenities in which food is to be prepared and served, a certificate or statement must be obtained from a suitably qualified and experienced Food Safety Consultant or Council\u2019s Environmental Health Officer, which confirms that the proposed design and construction satisfies the relevant requirements of the Food Act 2003 , the Australian and New Zealand Food Standards Code and AS 4674-(2004) - Design, construction and fit-out of food premises (or its latest version).",
    "applies_to": [
     "kitchen",
     "fit-out",
@@ -3698,7 +3698,7 @@
     "page": 11,
     "clause": "B17(a)"
    },
-   "text": "B17. Prior to the issue of the first Construction Certificate, the Applicant must submit to the Certifier details of an operational stormwater management system for the Development designed by a suitably qualified and experienced person(s). The management system must: (a) demonstrate that it has incorporated all requirements, infrastructure, performance parameters, engineering assumptions and the recommendations (including finished floor levels) contained within: (i) the ‘Flood Impact Assessment Report (Version 5)’ , prepared by Venant Solutions and dated 27 September 2024; (ii) the ‘Stormwater Management Plan’ , prepared by Enscape Studio and dated 13 March 2024 (as amended by conditions of this consent);",
+   "text": "B17. Prior to the issue of the first Construction Certificate, the Applicant must submit to the Certifier details of an operational stormwater management system for the Development designed by a suitably qualified and experienced person(s). The management system must: (a) demonstrate that it has incorporated all requirements, infrastructure, performance parameters, engineering assumptions and the recommendations (including finished floor levels) contained within: (i) the \u2018Flood Impact Assessment Report (Version 5)\u2019 , prepared by Venant Solutions and dated 27 September 2024; (ii) the \u2018Stormwater Management Plan\u2019 , prepared by Enscape Studio and dated 13 March 2024 (as amended by conditions of this consent);",
    "applies_to": [
     "stormwater",
     "flood",
@@ -3715,7 +3715,7 @@
     "page": 12,
     "clause": "B17(b)-(e)"
    },
-   "text": "(b) be in accordance with Council’s stormwater requirements and specifications as set out in the Tweed Urban Stormwater Quality Management Plan and Council's Development Design Specification D7 - Stormwater Quality; (c) be in accordance with applicable Australian Standards; (d) ensure that the system capacity has been designed in accordance with Australian Rainfall and Runoff (Engineers Australia, 2016) and Managing Urban Stormwater: Council Handbook (EPA, 1997) guidelines; (e) ensure any treatment basins provided include a facility to bypass major stormwater flow events (greater than the Q3 month storm event), or otherwise cater for major storm flows without disturbing captured pollutants or damaging the structure;",
+   "text": "(b) be in accordance with Council\u2019s stormwater requirements and specifications as set out in the Tweed Urban Stormwater Quality Management Plan and Council's Development Design Specification D7 - Stormwater Quality; (c) be in accordance with applicable Australian Standards; (d) ensure that the system capacity has been designed in accordance with Australian Rainfall and Runoff (Engineers Australia, 2016) and Managing Urban Stormwater: Council Handbook (EPA, 1997) guidelines; (e) ensure any treatment basins provided include a facility to bypass major stormwater flow events (greater than the Q3 month storm event), or otherwise cater for major storm flows without disturbing captured pollutants or damaging the structure;",
    "applies_to": [
     "stormwater",
     "civil",
@@ -3731,7 +3731,7 @@
     "page": 12,
     "clause": "B19"
    },
-   "text": "B19. Prior to the issue of the Construction Certificate for bulk excavation works, the Applicant must submit evidence to the Certifier that a Dewatering Management Plan has been submitted to and endorsed by the NSW Department of Climate Change, Energy, the Environment and Water – Water Group. The DMP must: (a) be prepared in accordance with the guideline ‘Minimum requirements for building site groundwater investigations and reporting (DPE 2022)’; (b) include process for monitoring and managing dewatering impacts on basic rights bores within 500m of the proposed dewatering activity and include the provision of Make Good provisions consistent with the NSW Aquifer Interference Policy; (c) include contingencies should the predicted dewatering timeframe need to be extended; (d) include a statement of commitment for the submissions of a dewatering completion report; and (e) be submitted to Council for its information.",
+   "text": "B19. Prior to the issue of the Construction Certificate for bulk excavation works, the Applicant must submit evidence to the Certifier that a Dewatering Management Plan has been submitted to and endorsed by the NSW Department of Climate Change, Energy, the Environment and Water \u2013 Water Group. The DMP must: (a) be prepared in accordance with the guideline \u2018Minimum requirements for building site groundwater investigations and reporting (DPE 2022)\u2019; (b) include process for monitoring and managing dewatering impacts on basic rights bores within 500m of the proposed dewatering activity and include the provision of Make Good provisions consistent with the NSW Aquifer Interference Policy; (c) include contingencies should the predicted dewatering timeframe need to be extended; (d) include a statement of commitment for the submissions of a dewatering completion report; and (e) be submitted to Council for its information.",
    "applies_to": [
     "basement",
     "dewatering",
@@ -3747,7 +3747,7 @@
     "page": 12,
     "clause": "B20(b)"
    },
-   "text": "(b) consider directing the development’s entire sewer load directly to the Sewer Pump Station.",
+   "text": "(b) consider directing the development\u2019s entire sewer load directly to the Sewer Pump Station.",
    "applies_to": [
     "sewer",
     "hydraulic",
@@ -3827,7 +3827,7 @@
     "page": 13,
     "clause": "B21(e)-(f)"
    },
-   "text": "(e) trees and other landscaping that will grow to over one metre in height at maturity are not permitted to be planted within the sewer easement or within one metre of the sewer if no easement exists to prevent the tree roots intruding into sewer mains and internal sewer pipes. Landscaping over the sewer shall be of a minor nature designed to ensure they do not damage or interfere with any part of the pipeline; and (f) deep soil planting zones are not permitted within the sewer easement or within one metre of the sewer if no easement exists to ensure adequate protection of council’s public sewer infrastructure.",
+   "text": "(e) trees and other landscaping that will grow to over one metre in height at maturity are not permitted to be planted within the sewer easement or within one metre of the sewer if no easement exists to prevent the tree roots intruding into sewer mains and internal sewer pipes. Landscaping over the sewer shall be of a minor nature designed to ensure they do not damage or interfere with any part of the pipeline; and (f) deep soil planting zones are not permitted within the sewer easement or within one metre of the sewer if no easement exists to ensure adequate protection of council\u2019s public sewer infrastructure.",
    "applies_to": [
     "landscape",
     "trees",
@@ -3844,7 +3844,7 @@
     "page": 13,
     "clause": "B23(a)"
    },
-   "text": "(a) include engineering detail of the ‘non return value’ to prevent backflow effects from the proposed piped stormwater drainage system through the development;",
+   "text": "(a) include engineering detail of the \u2018non return value\u2019 to prevent backflow effects from the proposed piped stormwater drainage system through the development;",
    "applies_to": [
     "stormwater",
     "civil"
@@ -3939,7 +3939,7 @@
     "page": 14,
     "clause": "B26(b)"
    },
-   "text": "(b) a pump system must be designed: (i) for a storm event with a 10-year average return interval (ARI 10) and shall have failsafe measures in place such that property (onsite and adjacent) is protected against pump failure. Consequences of the 1% AEP storm event must also be addressed; and (ii) installed in accordance with Section 9 of AS/NZS3500.3.2 1998 ‘National Plumbing and Drainage - Part 3.2: Stormwater Drainage - Acceptable Solutions’.",
+   "text": "(b) a pump system must be designed: (i) for a storm event with a 10-year average return interval (ARI 10) and shall have failsafe measures in place such that property (onsite and adjacent) is protected against pump failure. Consequences of the 1% AEP storm event must also be addressed; and (ii) installed in accordance with Section 9 of AS/NZS3500.3.2 1998 \u2018National Plumbing and Drainage - Part 3.2: Stormwater Drainage - Acceptable Solutions\u2019.",
    "applies_to": [
     "basement",
     "hydraulic",
@@ -4066,7 +4066,7 @@
     "page": 18,
     "clause": "C19"
    },
-   "text": "C19. Trees approved for removal must be lopped to minimise the risk of injury or mortality to fauna, such as top-down lopping, with lopped sections gently lowered to the ground, and/or by lowering whole trees to the ground with the “grab” attachment of a machine. During tree removal and vegetation clearing (including the removal of exotic weeds), an experienced wildlife handler is to be present to re-locate any displaced fauna that may be disturbed during this activity. Any injured fauna is to be appropriately cared for and released on site or an appropriate nearby location when re-habilitated.",
+   "text": "C19. Trees approved for removal must be lopped to minimise the risk of injury or mortality to fauna, such as top-down lopping, with lopped sections gently lowered to the ground, and/or by lowering whole trees to the ground with the \u201cgrab\u201d attachment of a machine. During tree removal and vegetation clearing (including the removal of exotic weeds), an experienced wildlife handler is to be present to re-locate any displaced fauna that may be disturbed during this activity. Any injured fauna is to be appropriately cared for and released on site or an appropriate nearby location when re-habilitated.",
    "applies_to": [
     "demolition",
     "trees",
@@ -4082,7 +4082,7 @@
     "page": 19,
     "clause": "C22"
    },
-   "text": "C22. Prior to the commencement of any earthworks, remediation works (but excluding demolition works), the Applicant must conduct additional site investigation works to confirm the full nature and extent of the potential contamination on the site and comply with the following requirements: (a) additional site investigations relating to sub-surface material beneath existing slab-on ground development and also considering historic pesticide treatment; (b) the site investigations must be undertaken and the subsequent report(s) must be prepared (including a Remedial Action Plan, if necessary) in accordance with relevant guidelines made or approved by the EPA under section 105 of the Contaminated Land Management Act 1997; and (c) the recommendations of the ‘Stage 1 Preliminary Site Investigation for Due Diligence’ , prepared by ADG and dated 27 March 2025 and the unexpected finds procedure must be updated following results of further site investigations and implemented throughout duration of project work.",
+   "text": "C22. Prior to the commencement of any earthworks, remediation works (but excluding demolition works), the Applicant must conduct additional site investigation works to confirm the full nature and extent of the potential contamination on the site and comply with the following requirements: (a) additional site investigations relating to sub-surface material beneath existing slab-on ground development and also considering historic pesticide treatment; (b) the site investigations must be undertaken and the subsequent report(s) must be prepared (including a Remedial Action Plan, if necessary) in accordance with relevant guidelines made or approved by the EPA under section 105 of the Contaminated Land Management Act 1997; and (c) the recommendations of the \u2018Stage 1 Preliminary Site Investigation for Due Diligence\u2019 , prepared by ADG and dated 27 March 2025 and the unexpected finds procedure must be updated following results of further site investigations and implemented throughout duration of project work.",
    "applies_to": [
     "contamination",
     "earthworks",
@@ -4114,7 +4114,7 @@
     "page": 19,
     "clause": "C24"
    },
-   "text": "C24. Upon completion of the remediation works and prior to the commencement of construction of the development, a Site Audit Report and a Site Audit Statement, prepared in accordance with the NSW Contaminated Land Management – Guidelines for the NSW Site Auditor Scheme 2017, which demonstrates the site is suitable for its approved land use, must be submitted to the Planning Secretary for information.",
+   "text": "C24. Upon completion of the remediation works and prior to the commencement of construction of the development, a Site Audit Report and a Site Audit Statement, prepared in accordance with the NSW Contaminated Land Management \u2013 Guidelines for the NSW Site Auditor Scheme 2017, which demonstrates the site is suitable for its approved land use, must be submitted to the Planning Secretary for information.",
    "applies_to": [
     "remediation",
     "programme"
@@ -4338,7 +4338,7 @@
     "page": 23,
     "clause": "D18"
    },
-   "text": "D18. While site or building work is being carried out, the Applicant must maintain all tree protection measures required under this consent, in accordance with relevant requirements of applicable Australian Standards and any arborist’s report approved under this consent. This includes maintaining adequate soil grades and ensuring all machinery, builders refuse, spoil and materials remain outside tree protection zones.",
+   "text": "D18. While site or building work is being carried out, the Applicant must maintain all tree protection measures required under this consent, in accordance with relevant requirements of applicable Australian Standards and any arborist\u2019s report approved under this consent. This includes maintaining adequate soil grades and ensuring all machinery, builders refuse, spoil and materials remain outside tree protection zones.",
    "applies_to": [
     "trees",
     "tree protection",
@@ -4354,7 +4354,7 @@
     "page": 23,
     "clause": "D19"
    },
-   "text": "D19. All erosion and sediment control measures must be effectively implemented and maintained at or above design capacity for the duration of the construction works and until such time as all ground disturbed by the works have been stabilised and rehabilitated so that it no longer acts as a source of sediment. Erosion and sediment control techniques are, as a minimum, to be in accordance with the publication Managing Urban Stormwater: Soils & Construction (4th edition, Landcom, 2004) commonly referred to as the ‘Blue Book’ and must comply with the CSWMSP.",
+   "text": "D19. All erosion and sediment control measures must be effectively implemented and maintained at or above design capacity for the duration of the construction works and until such time as all ground disturbed by the works have been stabilised and rehabilitated so that it no longer acts as a source of sediment. Erosion and sediment control techniques are, as a minimum, to be in accordance with the publication Managing Urban Stormwater: Soils & Construction (4th edition, Landcom, 2004) commonly referred to as the \u2018Blue Book\u2019 and must comply with the CSWMSP.",
    "applies_to": [
     "erosion and sediment control",
     "civil",
@@ -4370,7 +4370,7 @@
     "page": 23,
     "clause": "D20"
    },
-   "text": "D20. While building work is being carried out, the Certifier must be satisfied all soil removed from or imported to the site is managed in accordance with the following requirements: (a) all excavated material removed from the site must be classified in accordance with the EPA’s Waste Classification Guidelines before it is disposed of at an approved waste management facility; and (b) the classification and the volume of material removed must be reported to the Certifier.",
+   "text": "D20. While building work is being carried out, the Certifier must be satisfied all soil removed from or imported to the site is managed in accordance with the following requirements: (a) all excavated material removed from the site must be classified in accordance with the EPA\u2019s Waste Classification Guidelines before it is disposed of at an approved waste management facility; and (b) the classification and the volume of material removed must be reported to the Certifier.",
    "applies_to": [
     "earthworks",
     "spoil disposal"
@@ -4416,7 +4416,7 @@
     "page": 24,
     "clause": "D24"
    },
-   "text": "D24. A separate written approval from Council is required to be obtained in relation to any proposed discharge of groundwater into Council’s drainage system external to the site, in accordance with the requirements of section 138 of the Roads Act 1993 .",
+   "text": "D24. A separate written approval from Council is required to be obtained in relation to any proposed discharge of groundwater into Council\u2019s drainage system external to the site, in accordance with the requirements of section 138 of the Roads Act 1993 .",
    "applies_to": [
     "dewatering",
     "groundwater"
@@ -4481,7 +4481,7 @@
     "page": 25,
     "clause": "D37 (lead)-(a)"
    },
-   "text": "D37. All earthworks and filling shall be carried out in accordance with AS 3798 (current version) to a Level 1 inspection regime and testing in accordance with Table 8.1. The earthworks and filling shall also be in accordance with the following: (a) be undertaken in accordance with the recommendations provided in the ‘ Geotechnical Report: Proposed Aged Care Redevelopment Version 4’ prepared by Pacific Geotech and dated 15 March 2024 and monitored by a Registered Geotechnical Testing Consultant;",
+   "text": "D37. All earthworks and filling shall be carried out in accordance with AS 3798 (current version) to a Level 1 inspection regime and testing in accordance with Table 8.1. The earthworks and filling shall also be in accordance with the following: (a) be undertaken in accordance with the recommendations provided in the \u2018 Geotechnical Report: Proposed Aged Care Redevelopment Version 4\u2019 prepared by Pacific Geotech and dated 15 March 2024 and monitored by a Registered Geotechnical Testing Consultant;",
    "applies_to": [
     "earthworks",
     "fill",
@@ -4497,7 +4497,7 @@
     "page": 25,
     "clause": "D37(b)"
    },
-   "text": "(b) where the soft to firm natural clays are present on-site, they must be removed as part of the bulk earthwork’s operation;",
+   "text": "(b) where the soft to firm natural clays are present on-site, they must be removed as part of the bulk earthwork\u2019s operation;",
    "applies_to": [
     "earthworks",
     "bulk excavation",
@@ -4546,7 +4546,7 @@
     "page": 26,
     "clause": "D39"
    },
-   "text": "D39. All waters pumped from the site in the dewatering process are to be treated with an effective deodoriser to the satisfaction of the Principal Certifier to neutralise any offensive odours. The point of discharge shall be approved by Council’s General Manager or delegate prior to installation and shall include a water sampling outlet.",
+   "text": "D39. All waters pumped from the site in the dewatering process are to be treated with an effective deodoriser to the satisfaction of the Principal Certifier to neutralise any offensive odours. The point of discharge shall be approved by Council\u2019s General Manager or delegate prior to installation and shall include a water sampling outlet.",
    "applies_to": [
     "dewatering"
    ],
@@ -4560,7 +4560,7 @@
     "page": 26,
     "clause": "D40"
    },
-   "text": "D40. All construction phase mitigation measures detailed in Table 24 titled Summary of proposed mitigation measures for residual impacts (direct, indirect and prescribed) in the ‘Biodiversity Development Assessment Report – 24A Kingscliff Street Kingscliff ’, prepared by Biodiversity Assessments & Solutions and dated 21 May 2025 must be implemented during the works.",
+   "text": "D40. All construction phase mitigation measures detailed in Table 24 titled Summary of proposed mitigation measures for residual impacts (direct, indirect and prescribed) in the \u2018Biodiversity Development Assessment Report \u2013 24A Kingscliff Street Kingscliff \u2019, prepared by Biodiversity Assessments & Solutions and dated 21 May 2025 must be implemented during the works.",
    "applies_to": [
     "ecology",
     "site clearing",
@@ -4576,7 +4576,7 @@
     "page": 26,
     "clause": "D41"
    },
-   "text": "D41. All works shall be carried out in accordance with the ‘Acid Sulfate Soil Investigation and Management Plan Uniting Redevelopment at 24A Kingscliff Street, Kingscliff Revision 2Final’ , prepared by SMEC Australia and dated 17 December 2024.",
+   "text": "D41. All works shall be carried out in accordance with the \u2018Acid Sulfate Soil Investigation and Management Plan Uniting Redevelopment at 24A Kingscliff Street, Kingscliff Revision 2Final\u2019 , prepared by SMEC Australia and dated 17 December 2024.",
    "applies_to": [
     "earthworks",
     "acid sulfate soils",
@@ -4593,7 +4593,7 @@
     "page": 26,
     "clause": "D42"
    },
-   "text": "D42. Electrical power must be maintained to the Sewer Pump Station at all times during the construction and it’s connection to the new on-site padmount electrical sub-station.",
+   "text": "D42. Electrical power must be maintained to the Sewer Pump Station at all times during the construction and it\u2019s connection to the new on-site padmount electrical sub-station.",
    "applies_to": [
     "electrical",
     "sewer pump station",
@@ -4640,7 +4640,7 @@
     "page": 28,
     "clause": "E19"
    },
-   "text": "E19. Prior to the occupation or commencement of use of the Development, the Applicant must submit to the Certifier a Report demonstrating that installed lighting associated with the Development: (a) is generally in accordance with the recommendations of the ‘Lighting Impact Statement (Revision R02)’ , prepared by ADP Consulting and dated 11 October 2024; (b) achieves the objective of minimising light spillage: (i) beyond the property boundary; and (ii) to any adjoining or adjacent Sensitive Receivers; (c) complies with the latest version of AS 4282-2019 - Control of the obtrusive effects of outdoor lighting (Standards Australia, 1997); and (d) complies with AS 1158: Lighting for Roads and Public Spaces; (e) includes lighting at all entrances to, and exits from the premises and provides coverage of the premises and surrounding areas for visibility and to reduce hidden areas (f) ensures that lighting does not flash or intermittently illuminate unless required for safe ingress/egress of vehicles crossing a pedestrian footway or approved vehicle entrance; and (g) has been mounted, screened and directed in such a manner that it does not create a nuisance to surrounding properties or the public road network.",
+   "text": "E19. Prior to the occupation or commencement of use of the Development, the Applicant must submit to the Certifier a Report demonstrating that installed lighting associated with the Development: (a) is generally in accordance with the recommendations of the \u2018Lighting Impact Statement (Revision R02)\u2019 , prepared by ADP Consulting and dated 11 October 2024; (b) achieves the objective of minimising light spillage: (i) beyond the property boundary; and (ii) to any adjoining or adjacent Sensitive Receivers; (c) complies with the latest version of AS 4282-2019 - Control of the obtrusive effects of outdoor lighting (Standards Australia, 1997); and (d) complies with AS 1158: Lighting for Roads and Public Spaces; (e) includes lighting at all entrances to, and exits from the premises and provides coverage of the premises and surrounding areas for visibility and to reduce hidden areas (f) ensures that lighting does not flash or intermittently illuminate unless required for safe ingress/egress of vehicles crossing a pedestrian footway or approved vehicle entrance; and (g) has been mounted, screened and directed in such a manner that it does not create a nuisance to surrounding properties or the public road network.",
    "applies_to": [
     "external lighting",
     "electrical"
@@ -4733,7 +4733,7 @@
     "page": 34,
     "clause": "F22"
    },
-   "text": "F22. The Applicant must update the ‘Flood Emergency Response Plan Uniting Kingscliff Seniors Housing FERP’ , prepared by Water Technology and dated 10 June 2025 to include details of how excess sewage, food, sanitary waste and medical waste is to be collected and stored for a period of one week or until such time as normal disposal can be undertaken. The Applicant must implement the updated plan and adhere to it at all times following the issue of the Occupation Certificate. A copy of the updated plan must be made available to all occupants.",
+   "text": "F22. The Applicant must update the \u2018Flood Emergency Response Plan Uniting Kingscliff Seniors Housing FERP\u2019 , prepared by Water Technology and dated 10 June 2025 to include details of how excess sewage, food, sanitary waste and medical waste is to be collected and stored for a period of one week or until such time as normal disposal can be undertaken. The Applicant must implement the updated plan and adhere to it at all times following the issue of the Occupation Certificate. A copy of the updated plan must be made available to all occupants.",
    "applies_to": [
     "waste storage",
     "flood",
@@ -4825,7 +4825,7 @@
     "page": 14,
     "clause": "3.2.2 Constructions"
    },
-   "text": "Table 4 (Construction | Reference Building Total R value | Proposed Building Total R value | Proposed Building Comments): External Walls | Total R1.0 | Total R1.47 | R1.5 insulation with | thermal bridging | Solar absorptance ≤ 0.60",
+   "text": "Table 4 (Construction | Reference Building Total R value | Proposed Building Total R value | Proposed Building Comments): External Walls | Total R1.0 | Total R1.47 | R1.5 insulation with | thermal bridging | Solar absorptance \u2264 0.60",
    "applies_to": [
     "RAC Building",
     "external walls",
@@ -4842,7 +4842,7 @@
     "page": 14,
     "clause": "3.2.2 Constructions"
    },
-   "text": "Table 4 (Construction | Reference Building Total R value | Proposed Building Total R value | Proposed Building Comments): External Walls between | conditioned spaces and | staircases | Total R1.0 | Total R1.57 | R1.1 insulation without | thermal bridging | Solar absorptance ≤ 0.60",
+   "text": "Table 4 (Construction | Reference Building Total R value | Proposed Building Total R value | Proposed Building Comments): External Walls between | conditioned spaces and | staircases | Total R1.0 | Total R1.57 | R1.1 insulation without | thermal bridging | Solar absorptance \u2264 0.60",
    "applies_to": [
     "RAC Building",
     "external walls",
@@ -4875,7 +4875,7 @@
     "page": 14,
     "clause": "3.2.2 Constructions"
    },
-   "text": "Table 4 (Construction | Reference Building Total R value | Proposed Building Total R value | Proposed Building Comments): Exposed Roof / Ceilings | Total R3.7 | Solar absorptance ≤ 0.45 | Total R3.12 | R3.50 insulation to ceiling | Solar absorptance ≤ 0.60",
+   "text": "Table 4 (Construction | Reference Building Total R value | Proposed Building Total R value | Proposed Building Comments): Exposed Roof / Ceilings | Total R3.7 | Solar absorptance \u2264 0.45 | Total R3.12 | R3.50 insulation to ceiling | Solar absorptance \u2264 0.60",
    "applies_to": [
     "RAC Building",
     "roofing",
@@ -4941,7 +4941,7 @@
     "page": 14,
     "clause": "3.2.2 Constructions"
    },
-   "text": "Roof insulation – including below gutters, with full sealing around all penetrations",
+   "text": "Roof insulation \u2013 including below gutters, with full sealing around all penetrations",
    "applies_to": [
     "RAC Building",
     "roofing",
@@ -5005,7 +5005,7 @@
     "page": 15,
     "clause": "3.3 Glazed windows"
    },
-   "text": "The window and glazing types proposed in the J1V3 assessment are with AFRC whole window system performance specifications as follows: Table 5: Proposed Building External Glazing | ≤ 5.00 | ≤ 0.33 (U-Value | SHGC, Whole Window System Performance (Glass plus frame- total))",
+   "text": "The window and glazing types proposed in the J1V3 assessment are with AFRC whole window system performance specifications as follows: Table 5: Proposed Building External Glazing | \u2264 5.00 | \u2264 0.33 (U-Value | SHGC, Whole Window System Performance (Glass plus frame- total))",
    "applies_to": [
     "RAC Building",
     "glazing",
@@ -5037,7 +5037,7 @@
     "page": 15,
     "clause": "3.3 Glazed windows"
    },
-   "text": "The contractor must engage a façade specialist or the window supplier to provide AFRC testing data to confirm that the window performance criteria noted above are satisfied for all external glazed elements. If glazing U- values or SHGC values increase above the values noted above, selections should be reassessed by the energy consultant.",
+   "text": "The contractor must engage a fa\u00e7ade specialist or the window supplier to provide AFRC testing data to confirm that the window performance criteria noted above are satisfied for all external glazed elements. If glazing U- values or SHGC values increase above the values noted above, selections should be reassessed by the energy consultant.",
    "applies_to": [
     "RAC Building",
     "glazing",
@@ -5071,7 +5071,7 @@
     "page": 16,
     "clause": "3.4.2-3.4.3 Building sealing"
    },
-   "text": "All miscellaneous exhaust fans must be fitted with a self-closing damper or the like. For this development compliance should be covered by the mechanical engineer’s design and signoff. 3.4.3 Construction of roofs, walls and floors Roofs, ceilings, walls, floors and any opening such as a window frame, door frame roof light frame or the like located on the external fabric must be constructed to minimise air leakage. Therefore, they must be either: > Enclosed by internal lining systems that are close fitting at ceiling, wall and floor junctions; or > Sealed by caulking, skirting, architraves, cornices or the like.",
+   "text": "All miscellaneous exhaust fans must be fitted with a self-closing damper or the like. For this development compliance should be covered by the mechanical engineer\u2019s design and signoff. 3.4.3 Construction of roofs, walls and floors Roofs, ceilings, walls, floors and any opening such as a window frame, door frame roof light frame or the like located on the external fabric must be constructed to minimise air leakage. Therefore, they must be either: > Enclosed by internal lining systems that are close fitting at ceiling, wall and floor junctions; or > Sealed by caulking, skirting, architraves, cornices or the like.",
    "applies_to": [
     "RAC Building",
     "mechanical",
@@ -5120,7 +5120,7 @@
     "page": 18,
     "clause": "4.2 Air-conditioning and ventilation"
    },
-   "text": "Efficiencies of the Deemed-To-Satisfy services have been modelled in accordance with Minimum Energy Performance Standards (MEPS) requirements pertinent for the types of systems as used in this project. When modelling the proposed building with is intended services, the air conditioning system should aim to surpass the minimum MEPS requirements as this can significantly influence the buildings total energy demand. > Part J6 – Airconditioning and ventilation needs to be assessed by the mechanical contractor or installer based on either minimum energy performance standard (for systems <65kW system) or specific requirements (for systems > 65kW) as listed in section J6D12 of the relevant section of NCC volume 1. Part J6D1, J6D2, J6D3, J6D4, J6D5, J6D6, J6D7, J6D10 and J6D11, and specifications must be assessed by mechanical contractor, installer, or supplier. > The relevant mechanical contractor must ensure the compliance with the aforementioned parts of Section J.",
+   "text": "Efficiencies of the Deemed-To-Satisfy services have been modelled in accordance with Minimum Energy Performance Standards (MEPS) requirements pertinent for the types of systems as used in this project. When modelling the proposed building with is intended services, the air conditioning system should aim to surpass the minimum MEPS requirements as this can significantly influence the buildings total energy demand. > Part J6 \u2013 Airconditioning and ventilation needs to be assessed by the mechanical contractor or installer based on either minimum energy performance standard (for systems <65kW system) or specific requirements (for systems > 65kW) as listed in section J6D12 of the relevant section of NCC volume 1. Part J6D1, J6D2, J6D3, J6D4, J6D5, J6D6, J6D7, J6D10 and J6D11, and specifications must be assessed by mechanical contractor, installer, or supplier. > The relevant mechanical contractor must ensure the compliance with the aforementioned parts of Section J.",
    "applies_to": [
     "RAC Building",
     "mechanical",
@@ -5152,7 +5152,7 @@
     "page": 18,
     "clause": "4.4 Energy monitoring"
    },
-   "text": "Part J9D3 - A building or sole-occupancy unit with a floor area of more than 500m2 must have an energy meter configured to record the time-of-use consumption of gas and electricity- If the facility is more than 2500m2, then individual energy monitoring is required as per J9D3.3. – air-conditioning plant including, where appropriate, heating plant, cooling plant and air handling fans; and – artificial lighting; and – appliance power; and – central hot water supply; and – internal transport devices including lifts, escalators and moving walkways where there is more than one serving the building; and – on-site renewable energy equipment; and – on-site electrical vehicle charging equipment; and – on-site battery systems; and – other ancillary plant. J9D3.3- Energy meters required for this, must be interlinked by a communication system that collates the time-of-use energy consumption data to a single interface monitoring system where it can be stored, analysed, and reviewed.",
+   "text": "Part J9D3 - A building or sole-occupancy unit with a floor area of more than 500m2 must have an energy meter configured to record the time-of-use consumption of gas and electricity- If the facility is more than 2500m2, then individual energy monitoring is required as per J9D3.3. \u2013 air-conditioning plant including, where appropriate, heating plant, cooling plant and air handling fans; and \u2013 artificial lighting; and \u2013 appliance power; and \u2013 central hot water supply; and \u2013 internal transport devices including lifts, escalators and moving walkways where there is more than one serving the building; and \u2013 on-site renewable energy equipment; and \u2013 on-site electrical vehicle charging equipment; and \u2013 on-site battery systems; and \u2013 other ancillary plant. J9D3.3- Energy meters required for this, must be interlinked by a communication system that collates the time-of-use energy consumption data to a single interface monitoring system where it can be stored, analysed, and reviewed.",
    "applies_to": [
     "RAC Building",
     "electrical",
@@ -5238,6 +5238,110 @@
     "energy"
    ],
    "note": "2.2.2 Weather file and climate zone (PDF page 10, printed page 9)"
+  },
+  {
+   "id": "C-363",
+   "type": "DA condition",
+   "source": {
+    "doc": "SSD-47105958 Development Consent (IPC)",
+    "page": 16,
+    "clause": "C3"
+   },
+   "text": "Prior to the commencement of any work, the Applicant must submit to the Certifier a final Construction Traffic and Pedestrian Management Sub-Plan (CTPMP) for the Development with measures to reduce environmental impacts and harm during construction of the Development arising from construction traffic, including, at a minimum, the following information: (a) location of proposed work zone(s); (b) light and heavy construction vehicle access arrangements, parking and haulage routes; (c) details of any required tree protection measures; (d) predicted number and timing of light and heavy construction vehicle movements and vehicle types; and (e) identification of potential conflicts between vehicle movements required for construction and general traffic, cyclists, pedestrians, bus services within the vicinity of the site from construction vehicles.",
+   "applies_to": [
+    "site",
+    "construction traffic"
+   ],
+   "note": "Added in the protocol-2 rework after the verifiers found it missing"
+  },
+  {
+   "id": "C-364",
+   "type": "DA condition",
+   "source": {
+    "doc": "SSD-47105958 Development Consent (IPC)",
+    "page": 18,
+    "clause": "C13(a)"
+   },
+   "text": "Prior to the commencement of works, the Applicant must: (a) submit to the Certifier a Pre-Construction Dilapidation Report, prepared by an Engineer, which details the structural condition of all adjoining land, buildings, infrastructure and roads (including the public domain site frontages, the footpath, kerb and gutter, driveway crossovers and laybacks, kerb ramps, road carriageway, street trees and plantings, parking restrictions and traffic signs, and all other existing infrastructure along the street) within the \u2018zone of influence\u2019",
+   "applies_to": [
+    "site",
+    "adjoining property"
+   ],
+   "note": "Added in the protocol-2 rework after the verifiers found it missing"
+  },
+  {
+   "id": "C-365",
+   "type": "DA condition",
+   "source": {
+    "doc": "SSD-47105958 Development Consent (IPC)",
+    "page": 18,
+    "clause": "C14"
+   },
+   "text": "Where only part of a building on privately affected land may fall within the \u2018zone of influence\u2019, any Pre- Construction Dilapidation Report for that building must include details of the whole building.",
+   "applies_to": [
+    "site",
+    "adjoining property"
+   ],
+   "note": "Added in the protocol-2 rework after the verifiers found it missing"
+  },
+  {
+   "id": "C-366",
+   "type": "DA condition",
+   "source": {
+    "doc": "SSD-47105958 Development Consent (IPC)",
+    "page": 19,
+    "clause": "C27"
+   },
+   "text": "If the construction or operation of the Development is to be staged, the Applicant must notify the Department in writing at least 48 hours before the commencement of each stage, of the date of commencement and the development to be carried out in that stage.",
+   "applies_to": [
+    "programme",
+    "staging"
+   ],
+   "note": "Added in the protocol-2 rework after the verifiers found it missing"
+  },
+  {
+   "id": "C-367",
+   "type": "DA condition",
+   "source": {
+    "doc": "SSD-47105958 Development Consent (IPC)",
+    "page": 27,
+    "clause": "E3"
+   },
+   "text": "If the occupation or use of the Development is to be staged, the Applicant must notify the Department in writing of the date of commencement of the occupation or use of the relevant stage at least one month before that date.",
+   "applies_to": [
+    "programme",
+    "staging"
+   ],
+   "note": "Added in the protocol-2 rework after the verifiers found it missing"
+  },
+  {
+   "id": "C-368",
+   "type": "DA condition",
+   "source": {
+    "doc": "SSD-47105958 Development Consent (IPC)",
+    "page": 27,
+    "clause": "E4"
+   },
+   "text": "Before the issue of any Occupation Certificate, the Applicant is to provide a Report (Post-Construction Dilapidation Report) to the Certifier: (a) stating whether, based on a comparison of the Pre-Construction Dilapidation Report and Post-Construction Dilapidation Report, there has been any structural damage to any adjoining buildings, infrastructure or roads; (b) if there has been structural damage to any adjoining buildings, infrastructure or roads, the structural damage that is the result of the carrying out of Development; (c) whether relevant authorities have confirmed that there is no adverse structural damage to their infrastructure and roads.",
+   "applies_to": [
+    "site",
+    "adjoining property"
+   ],
+   "note": "Added in the protocol-2 rework after the verifiers found it missing"
+  },
+  {
+   "id": "C-369",
+   "type": "DA condition",
+   "source": {
+    "doc": "SSD-47105958 Development Consent (IPC)",
+    "page": 28,
+    "clause": "E16"
+   },
+   "text": "Prior to the issue of any Occupation Certificate, the Applicant must submit to the Certifier a Landscape Practical Completion Report prepared by the consultant responsible for the landscape design plan which: (a) verifies that all landscape works have been carried out generally in accordance with the comprehensive landscape design plan and specifications that were required to be included in documentation for a Construction Certificate application; (b) verifies that a maintenance program under the Landscape Plan required under Condition B6 has been commenced; (c) includes details of plant maintenance and watering for the first 12 months; and (d) includes details of plant maintenance and watering for the life of the Development.",
+   "applies_to": [
+    "landscape"
+   ],
+   "note": "Added in the protocol-2 rework after the verifiers found it missing"
   }
  ]
 }

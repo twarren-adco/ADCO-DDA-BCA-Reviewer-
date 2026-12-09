@@ -453,3 +453,13 @@ def test_top_trades_need_two_passes(tmp_path, monkeypatch):
     assert len(errs) == 1 and "BIG" in errs[0]
     cov["trades"]["BIG"]["passes"] = 2
     assert ve.trade_coverage("J", [], cov, protocol=2)[1] == []
+
+
+def test_priced_row_mentioning_by_others_is_not_excluded():
+    """A priced row such as 'mirror cabinet, electrical connection by others' is priced scope with a
+    part left out, not an exclusion (a run-2 verifier found 20 such rows mislabelled)."""
+    priced = {"desc": "LED mirror cabinet, electrical connection by others", "qty": 10, "rate": 900, "amount": 9000}
+    assert ve._status(priced) == "Priced"
+    assert ve._status({"desc": "Fire hydrant booster - by others"}) == "Explicitly excluded"
+    rows = ve.boq_classify([{"row": 1, "code": "1", "desc": priced["desc"], "qty": 10, "rate": 900, "amount": 9000}])
+    assert rows[0].get("part_excluded") is True

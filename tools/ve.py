@@ -209,7 +209,9 @@ def _status(row):
     amt, qty, rate = row.get("amount"), row.get("qty"), row.get("rate")
     if re.search(r"\bn/?a\b|not applicable", texts):
         return "Not applicable"
-    if re.search(r"\bexcl(uded)?\b|by others|\bnic\b", texts):
+    if re.search(r"\bexcl(uded)?\b|by others|\bnic\b", texts) and not amt:
+        # A priced row that mentions 'by others' or 'excluded' (e.g. 'connection by others') is priced
+        # scope with a part left out, not an exclusion: boq_classify flags it part_excluded instead.
         return "Explicitly excluded"
     if re.search(r"\bincl(uded)?\b|included elsewhere|refer to", texts) and not amt:
         return "Included elsewhere"
@@ -276,6 +278,9 @@ def boq_classify(rows):
             r["role"] = "leaf"
             r["trade"] = trade
             r["status"] = _status(r)
+            if r["status"] != "Explicitly excluded" and r.get("amount") and re.search(
+                    r"\bexcl(uded)?\b|by others|\bnic\b", " ".join(str(r.get(k) or "") for k in ("desc", "note")).lower()):
+                r["part_excluded"] = True
             amt = r.get("amount") or 0
             r["credit"] = bool(amt < 0 or (amt and re.search(r"\bcredit\b|\bsaving\b|\bve\b|\bvm\b|deduct", desc + " " + (trade or ""), re.I)))
     return rows
