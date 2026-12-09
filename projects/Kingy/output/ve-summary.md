@@ -88,8 +88,8 @@ basement raft slab) were not re-claimed.
   | VE-R18 | 125 | It relies on a J1V3 report that covers only the RAC |
   | VE-R19 | 108 | The admix in lieu of the membrane needs the waterproofing consultant (spec p.88) |
 
-- **Every item rewritten in four plain lines:** the money, what's wrong, how it was found,
-  what to do.
+- **Every item rewritten in four plain lines:** the money, the saving details (or, for a risk, what's not
+  covered), how it was found, what to do.
 - **Rule outcomes rebuilt.** Rules not actually tested are now "Not yet reviewed" (154), instead
   of the earlier bulk "reviewed, no finding". This includes services rules the team found
   savings on (aluminium submains R-014, lighting R-013).
@@ -97,3 +97,42 @@ basement raft slab) were not re-claimed.
   checks above against the matching items.
 - **Trades nobody has reviewed yet** (each over 0.5% of the BOQ): ADCO design fees,
   reinforcement fix, post-tensioning, lifts, modular construction, door supply, control joints.
+
+## Run 2 (09/12/2026): the trades run 1 didn't cover, reviewed blind
+
+Six reviewers, one per trade group, each told to read every BOQ line in its trades plus the
+reports and drawings. They were **not** shown the team's VM register, the lessons from it or
+the run-1 findings, so the result is a fair test of what the tool picks up on its own.
+
+- **177 new items: 149 savings (21 of them client options) and 28 risks**, VE-032 to
+  VE-180 and VE-R20 to VE-R47. Seven duplicates found by two reviewers were merged.
+- By trade group: electrical, lifts and fire 24, hydraulics, mechanical and ff&e 27, external works and landscape 44, fit-out and finishes 39, structure and masonry 31, commercial and scope 12.
+- **Every BOQ trade over 0.5% of the cost is now covered** (`ve.py check` passes), against
+  seven unreviewed after run 1.
+- **Rule outcomes:** 55 rules now have a finding, 13 were tested with no finding, 14 don't
+  apply, 23 are blocked, and 90 are still not yet reviewed.
+- **Checked by hand before publishing:** the "Explicitly excluded" lines (VE-172) really are
+  in the tender total; security is priced only to the basement and Building A (VE-R20); the
+  PV plinths are a 200 mm slab under the whole array area (VE-032).
+- VE-181 (cost by part of the scheme) was taken off the register: it's reference
+  information, not a saving. It is kept in the git-ignored `output/ve/cost-by-part.txt`.
+
+### Biggest new items (values on the hub only)
+
+- VE-172: lines marked "Explicitly excluded" are still in the tender total.
+- VE-R20: no security priced for Buildings B, C and RAC.
+- VE-163: masonry "potential under-measure" allowances to confirm by remeasure.
+- VE-115: plasterboard ceiling rates to retest.
+- VE-150: one soffit formwork rate used for both 200 mm floors and the transfer slab.
+- VE-148: concrete for hobs, upstands and core lids priced at over three times the slab rate.
+- VE-144: door installation rates in the partitions package to retest.
+- VE-167: temporary commercial kitchen.
+- VE-116 / VE-117: cheaper R3.5 ceiling insulation in place of Kooltherm board.
+- VE-032: PV plinths as discrete pads.
+- VE-175 (client option): defer Building A to Stage 2.
+
+### How run 1 + run 2 compare with the team's register
+
+See `ve-run2-comparison.md`. Of the team's 82 distinct ideas (124 rows, many repeated per
+building), the two runs found 29, partly found 14 and took the opposite view on 1. They
+missed 38. On the hub, each team item now says "Did Claude find it?".

@@ -2593,6 +2593,7 @@ function renderVEPane(f, v) {
   if (v === "ideas") {
     kv("Details", f.description); kv("Status", f.status || "Awaiting review"); kv("Raised", f.createdAt ? new Date(f.createdAt).toLocaleDateString("en-AU") : "");
     if (f.finding_id) kv("Became finding", f.finding_id);
+    kv("Did Claude find it? (blind run)", f.claude_match);
     const del = el("button", "btn btn-danger btn-sm", "Delete idea"); del.type = "button";
     del.onclick = async () => { if (!confirm("Delete this idea?")) return; try { await db.doc(`ve/${current}/ideas/${f.id}`).delete(); } catch (e) { alert("Couldn't delete it: " + (e.message || e)); } };
     p.append(del); return;

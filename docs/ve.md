@@ -72,6 +72,30 @@ of them. The causes, and the rules that now stop them:
    project's own list into `ve/<job>/ideas` so the next run checks each item
    against the reports (e.g. a deletion that breaks a Performance Solution).
 
+## Lessons from Kingscliff run 2 (09/12/2026, blind test)
+
+Run 2 reviewed every trade without seeing the team's register. Together with run 1 it
+found 29 of the team's 82 ideas, partly found 14 and missed 38
+(`projects/Kingy/output/ve-run2-comparison.md`). It also found large items the team
+didn't have. What each review agent must now do as well:
+
+7. **Products, not just rates.** For every product family priced inside a $/m2 rate
+   or an item rate (light fittings, AC units, exhaust fans, pipework, tanks, tiles,
+   joinery carcasses, cladding boards), propose an equal, cheaper product, even when
+   the schedule isn't in the pack. Say which schedule would confirm it.
+8. **Read the structural drawings as design.** List fold lines, set-downs, column and
+   wall sizes, cores that change size, precast vs in-situ, transfer zones and the
+   basement level, and ask whether each could be simpler.
+9. **Read the joinery elevations.** Waterfall ends, door heights, handles, overhead
+   doors, laundry joinery and headboards are only visible there.
+10. **List every amenity as a client option** (generator, DAS, sculptures, boulders,
+    shade structures, TVs, feature lighting, water features, pool) and every
+    commercial risk that could be transferred (weather, escalation).
+11. **A pure deletion still needs its workings.** Record the alternative as an explicit
+    zero line ({desc: "Nothing: line deleted or not needed", qty 1, unit item, rate 0});
+    an empty alternative counts as unpriced.
+12. **Rule evidence is a list of {doc, page|sheet|row|clause}**, never free text.
+
 ## Writing each item plainly (owner's direction 09/12/2026)
 
 Every finding has four plain lines (owner's direction 09/12/2026), and `ve.py check` rejects an item without them:

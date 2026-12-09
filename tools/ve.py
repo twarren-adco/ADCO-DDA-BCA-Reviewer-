@@ -448,7 +448,7 @@ def validate_rules(rules, finding_ids=()):
             errs.append(f"{rid}: outcome '{o}' not in {RULE_OUTCOMES}"); continue
         if o in RULE_NEEDS_EVIDENCE:
             ev = r.get("evidence") or []
-            if not ev or not all(e.get("doc") and (e.get("page") or e.get("sheet") or e.get("row") or e.get("clause")) for e in ev):
+            if not ev or not all(isinstance(e, dict) and e.get("doc") and (e.get("page") or e.get("sheet") or e.get("row") or e.get("clause")) for e in ev):
                 errs.append(f"{rid}: '{o}' needs evidence (doc + page/sheet/row/clause); if it wasn't tested, use 'Not yet reviewed'")
             if not r.get("note"):
                 errs.append(f"{rid}: '{o}' needs a note saying what was checked")
