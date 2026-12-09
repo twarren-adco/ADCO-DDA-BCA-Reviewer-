@@ -355,6 +355,19 @@ body { background: var(--ground) }
 .verow .iid { font: 700 13px/1.2 var(--sans); color: var(--adco); white-space: nowrap }
 .verow .itm { font-weight: 700; min-width: 0 } .verow .itm small { display: block; font-weight: 400; color: var(--ink-2); margin-top: 2px; font-size: 12.5px }
 .verow .na { font-size: 12.5px; color: var(--ink-2); grid-column: 2 / -1; margin-top: -6px }
+.vewrap { position: relative; border-bottom: 1px solid var(--line) } .vewrap:last-child { border-bottom: 0 }
+.vewrap .verow { border-bottom: 0; padding-right: 52px }
+.vexp { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink-2); font: 700 16px/1 var(--sans); cursor: pointer }
+.vexp:hover { color: var(--adco); border-color: var(--adco) } .vexp:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+.ipane .vexp { position: static; justify-self: end; width: auto; padding: 0 12px; gap: 6px; font-size: 13px; display: inline-flex; align-items: center }
+dialog.vedlg { width: min(1100px, calc(100vw - 32px)); max-height: 90vh; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.35) }
+dialog.vedlg::backdrop { background: rgba(10,20,30,.55) }
+.vedlg .dlg-bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; background: var(--paper); border-bottom: 1px solid var(--line) }
+.vedlg .dlg-bar b { font: 700 13px/1.2 var(--sans); color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase }
+.vedlg .ipane { position: static; border: 0; border-radius: 0; padding: 20px 28px 28px; gap: 14px }
+.vedlg .ipane h3 { font-size: 24px } .vedlg .ipane .v { font-size: 15.5px; line-height: 1.6 } .vedlg .ipane .pre { font-size: 14px }
+.vedlg .ipane > .vexp { display: none }
+@media (max-width: 760px) { dialog.vedlg { width: 100vw; max-width: 100vw; max-height: 100vh; height: 100vh; border-radius: 0 } .vedlg .ipane { padding: 16px } }
 .money { font: 700 14px/1.2 var(--sans); text-align: right; white-space: nowrap } .money.up { color: var(--ok) } .money.down { color: #C0262D } .money.un { color: var(--ink-2); font-weight: 400; font-style: italic }
 .vestats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 12px }
 .vestat { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px }
@@ -876,6 +889,7 @@ td.acts { white-space: nowrap } td.acts .btn + .btn { margin-left: 6px }
         <label class="chip"><input type="radio" name="ve-view" value="cov"><span>Review coverage</span></label>
       </div>
       <div class="idesk" id="ve-desk" hidden><div class="itable" id="ve-list"></div><aside class="ipane" id="ve-pane" aria-label="Selected item"></aside></div>
+      <dialog class="vedlg" id="ve-dlg" aria-labelledby="ve-dlg-t"><div class="dlg-bar"><b id="ve-dlg-t">VE item</b><button type="button" class="btn btn-sm" id="ve-dlg-x">Close ✕</button></div><div class="ipane" id="ve-dlg-body"></div></dialog>
       <div class="vecov" id="ve-cov" hidden></div>
       <div class="empty" id="ve-empty">No VE review yet. Press Run VE review, or add your own ideas first.</div>
     </div>
@@ -2574,9 +2588,13 @@ function renderVE() {
     b.append(el("span", "iid", f.id.startsWith("idea-") ? "Idea" : f.id), itm, m, el("span", "conf muted", v === "ideas" ? "" : v === "opp" ? vKey(f) : a.confidence || "–"), el("span", "dec muted", v === "ideas" ? (f.finding_id || "") : vDec(f)));
     if ((a.action || a.next_action) && v !== "ideas") b.append(el("span", "na", "Do: " + (a.action || a.next_action)));
     b.onclick = () => { ve.sel = f.id; renderVE(); };
-    box.append(b);
+    const w = el("div", "vewrap"), x = el("button", "vexp", "⤢"); x.type = "button"; x.title = "Expand"; x.setAttribute("aria-label", `Expand ${f.id.startsWith("idea-") ? "idea" : f.id} in a larger view`);
+    x.onclick = () => openVEDlg(f.id);
+    w.append(b, x); box.append(w);
   }
   renderVEPane(list.find((x) => x.id === ve.sel), v);
+  const dlg = $("ve-dlg");
+  if (dlg.open) { const xf = list.find((x) => x.id === ve.exp); if (xf) renderVEPane(xf, v, $("ve-dlg-body"), "vx-"); else dlg.close(); }
 }
 function renderVECov() {
   const c = $("ve-cov"); c.textContent = ""; if (!ve.cov) return;
@@ -2588,8 +2606,18 @@ function renderVECov() {
   for (const [t, x] of Object.entries(ve.cov.trades || {})) row(`BOQ trade: ${t}${x.note ? " — " + x.note : ""}`, x.status || "");
   if (ve.cov.boq) row(`Pricing baseline: ${ve.cov.boq.file || ""}`, ve.cov.boq.reconciles ? "Reconciled" : ve.cov.boq.reconciles === false ? "Doesn't reconcile" : "Not used");
 }
-function renderVEPane(f, v) {
-  const p = $("ve-pane"); p.textContent = ""; if (!f) return;
+function openVEDlg(id) {
+  ve.sel = id; ve.exp = id; const d = $("ve-dlg");
+  if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+  renderVE(); $("ve-dlg-body").scrollTop = 0; d.scrollTop = 0;
+}
+$("ve-dlg-x").onclick = () => $("ve-dlg").close();
+$("ve-dlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$("ve-dlg").addEventListener("close", () => { ve.exp = null; });
+function renderVEPane(f, v, p = $("ve-pane"), idp = "vu-") {
+  p.textContent = ""; if (!f) return;
+  if (idp === "vu-") { const x = el("button", "btn btn-sm vexp", "⤢ Expand"); x.type = "button"; x.setAttribute("aria-label", "Open this item in a larger view"); x.onclick = () => openVEDlg(f.id); p.append(x); }
+  else $("ve-dlg-t").textContent = v === "ideas" ? "Idea" : f.id;
   const a = v === "ideas" ? f : vA(f), u = vU(f);
   const kv = (k, val, cls) => { if (val == null || val === "" || (Array.isArray(val) && !val.length)) return; p.append(el("span", "k", k)); p.append(el("div", "v" + (cls ? " " + cls : ""), Array.isArray(val) ? val.join("; ") : String(val))); };
   p.append(el("span", "k", v === "ideas" ? "Your idea" : `${f.id} · ${a.type || (a.kind === "risk" ? "Scope risk" : "Opportunity")}`), el("h3", null, a.title || ""));
@@ -2635,13 +2663,13 @@ function renderVEPane(f, v) {
   if (a.needs_review) p.append(el("p", "hint warn", "The latest review changed this item's scope. Check your decision still applies."));
   // the user's side: never overwritten by a review
   const form = el("div", "grid"); form.style.marginTop = "6px";
-  const fld = (lab, ctl) => { const d = el("div", "f"); const l = el("label", null, lab); ctl.id = "vu-" + lab.replace(/\W+/g, "").toLowerCase(); l.htmlFor = ctl.id; d.append(l, ctl); form.append(d); return ctl; };
+  const fld = (lab, ctl) => { const d = el("div", "f"); const l = el("label", null, lab); ctl.id = idp + lab.replace(/\W+/g, "").toLowerCase(); l.htmlFor = ctl.id; d.append(l, ctl); form.append(d); return ctl; };
   const sel = (opts, val) => { const s = el("select"); opts.forEach((o) => { const op = el("option", null, o); op.value = o; s.append(op); }); s.value = val; return s; };
   const dec = fld("Decision", sel(VE_DECISIONS, vDec(f)));
   const real = a.kind === "risk" ? null : fld("Realisation", sel(VE_REAL, u.realisation || a.realisation || "Forecast"));
   const key = a.kind === "risk" ? null : fld("Status", sel(VE_KEYS, vKey(f)));
   const own = fld("Owner", Object.assign(el("input"), { type: "text", maxLength: 60, value: u.owner || "" }));
-  const nt = el("textarea"); nt.value = u.notes || ""; const nd = el("div", "f wide"); const nl = el("label", null, "Notes"); nt.id = "vu-notes"; nl.htmlFor = nt.id; nd.append(nl, nt); form.append(nd);
+  const nt = el("textarea"); nt.value = u.notes || ""; const nd = el("div", "f wide"); const nl = el("label", null, "Notes"); nt.id = idp + "notes"; nl.htmlFor = nt.id; nd.append(nl, nt); form.append(nd);
   let pkg = null;
   if (a.kind !== "risk") { const lab = el("label", "f wide"); lab.style.display = "flex"; lab.style.gap = "8px"; lab.style.alignItems = "center"; pkg = el("input"); pkg.type = "checkbox"; pkg.checked = vSel(f); lab.append(pkg, el("span", null, "Include in package")); form.append(lab); }
   const save = el("button", "btn btn-primary btn-sm", "Save decision"); save.type = "button"; const sst = el("span", "dz-status"); sst.setAttribute("role", "status");
