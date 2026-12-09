@@ -96,6 +96,29 @@ didn't have. What each review agent must now do as well:
     an empty alternative counts as unpriced.
 12. **Rule evidence is a list of {doc, page|sheet|row|clause}**, never free text.
 
+## Pricing an unpriced item: Claude estimates (owner's direction 09/12/2026)
+
+"Not priced" is a last resort. Where the BOQ doesn't give the number, estimate it and show the
+workings:
+
+1. **Quantity:** printed on the drawings or schedules; else measured from vector geometry on a
+   sheet with a confirmed scale (CLAUDE.md hierarchy); else the BOQ quantity for the element; else
+   a stated assumption with a wide range.
+2. **Rate:** the job's own BOQ rate for the item (cite the row); else a comparable BOQ rate,
+   adjusted (show the adjustment); else a published market price (page title, URL, date read).
+   A supplier price is usually supply only: add labour and say where it came from.
+3. **Record it** as `estimate: {by, date, confidence (Low|Medium|High), method, assumptions,
+   sources: [{what, ref | url + accessed}], lines (risks)}` with full cost lines (qty_source and
+   rate_source on every line) and a range (`cost.range` or `exposure` low/base/high). `money`
+   says "Claude estimate". `ve.py check` rejects an estimate without these.
+4. Estimates are totalled **separately** (`estimated_savings`, `estimated_exposure`) and never
+   added to the Probable / Possible / exposure totals priced from the BOQ. The hub shows them on
+   their own line, with the workings and sources in the item pane.
+5. **Web searches are generic.** The BOQ and project are Confidential: never put the project,
+   client, address, consultants, quantities or BOQ rates into a search or URL.
+6. If an item can't honestly be estimated (a lump sum with no description), leave it unpriced
+   and say what would price it.
+
 ## Writing each item plainly (owner's direction 09/12/2026)
 
 Every finding has four plain lines (owner's direction 09/12/2026), and `ve.py check` rejects an item without them:

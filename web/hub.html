@@ -341,6 +341,8 @@ body { background: var(--ground) }
 .ipane h3 { margin: 0; font: 700 18px/1.3 var(--narrow) }
 .ipane .k { font: 700 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2) }
 .ipane .v { font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere }
+.ipane .pre { white-space: pre-wrap; font-size: 12.5px }
+.ipane ul.v { margin: 0; padding-left: 18px }
 .ipane .quote { font-style: italic; color: var(--ink-2); border-left: 3px solid var(--adco-40); padding-left: 10px }
 .ipane img { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff }
 /* value engineering */
@@ -2503,14 +2505,15 @@ function vePackage() {
   return { sel, problems, unpriced, total };
 }
 function veTotals() {
-  const t = { review: 0, approved: 0, real: 0, exposure: 0, unpricedO: 0, unpricedR: 0, probable: 0, possible: 0, excluded: 0, options: 0 };
+  const t = { review: 0, approved: 0, real: 0, exposure: 0, unpricedO: 0, unpricedR: 0, probable: 0, possible: 0, excluded: 0, options: 0, estS: 0, estR: 0, estN: 0 };
   for (const f of ve.findings) {
     if (["Rejected", "Withdrawn"].includes(vDec(f))) continue;
     if (vA(f).withdrawn_by_review) continue;
-    if (vA(f).kind === "risk") { const b = (vA(f).exposure || {}).base; b == null ? t.unpricedR++ : t.exposure += b; continue; }
+    if (vA(f).kind === "risk") { const b = (vA(f).exposure || {}).base; if (b == null) t.unpricedR++; else if (vA(f).estimate) { t.estR += b; t.estN++; } else t.exposure += b; continue; }
     if (vA(f).client_option) { t.options++; continue; }
     if (!["Probable", "Possible"].includes(vKey(f))) { t.excluded++; continue; }
     const n = vNet(f); if (n == null) { t.unpricedO++; continue; }
+    if (vA(f).estimate) { t.estS += n; t.estN++; continue; }
     vKey(f) === "Probable" ? t.probable += n : t.possible += n;
     const r = vU(f).realisation || vA(f).realisation || "Forecast";
     if (["Committed adjustment", "Realised and reconciled"].includes(r)) t.real += n; else if (["Approved", "Implemented"].includes(vDec(f))) t.approved += n; else t.review += n;
@@ -2542,6 +2545,7 @@ function renderVE() {
     stat(String(t.unpricedO + t.unpricedR), "Not yet priced (not zero)");
     if (t.excluded) stat(String(t.excluded), "Check / rate / lever / upside only (not in totals)");
     if (t.options) stat(String(t.options), "Client options: brief changes for the client to choose (not in totals)");
+    if (t.estN) { stat(money(t.estS), `Claude estimates: savings (${t.estN} items, take-off and market rates; not in the totals above)`); stat(money(t.estR), "Claude estimates: scope risk exposure"); }
   }
   st.hidden = !ve.findings.length;
   // package
@@ -2600,7 +2604,17 @@ function renderVEPane(f, v) {
   }
   if (a.withdrawn_by_review) p.append(el("p", "hint warn", "Withdrawn by the review: " + (a.withdrawn_reason || "see below")));
   if (a.client_option) p.append(el("p", "hint", "Client option: a change to the brief for the client to choose. Not counted in the totals."));
+  if (a.estimate) p.append(el("p", "hint warn", "Claude estimate: quantity and rate worked out by Claude, not taken from the BOQ. Check the workings below before relying on it."));
   if (a.what) { kv(a.kind === "risk" ? "The risk" : "The saving", a.money); kv(a.kind === "risk" ? "What's not covered" : "Saving details", a.what); kv("How we found it", a.how_found); kv("What to do", a.action); }
+  if (a.estimate) {
+    const e = a.estimate, L = [...((a.cost || {}).baseline || []).map((x) => ["Now", x]), ...((a.cost || {}).alternative || []).map((x) => ["Instead", x]), ...((a.cost || {}).implementation || []).map((x) => ["To make the change", x]), ...(e.lines || []).map((x) => ["Exposure", x])];
+    kv("Estimate method", e.method); kv("Confidence", e.confidence);
+    if (L.length) kv("Workings", L.map(([k, x]) => `${k}: ${x.desc || ""}: ${x.qty ?? "?"} ${x.unit || ""} x ${x.rate == null ? "?" : money(x.rate)} = ${x.qty != null && x.rate != null ? money(x.qty * x.rate) : "?"} (qty: ${x.qty_source || "?"}; rate: ${x.rate_source || "?"})`).join("\n"), "pre");
+    const ex = a.exposure || {}; if (a.kind === "risk" && ex.base != null) kv("Range", `${money(ex.low ?? ex.base)} to ${money(ex.high ?? ex.base)}, likely ${money(ex.base)}`);
+    const rg = (a.cost || {}).range; if (rg && rg.low != null) kv("Range", `${money(rg.low)} to ${money(rg.high)}`);
+    if ((e.assumptions || []).length) kv("Assumptions", e.assumptions);
+    if ((e.sources || []).length) { p.append(el("span", "k", "Sources")); const ul = el("ul", "v"); for (const x of e.sources) { const li = el("li"); if (x.url && /^https:\/\//.test(x.url)) { const aa = el("a", null, x.what || x.url); aa.href = x.url; aa.target = "_blank"; aa.rel = "noopener noreferrer"; li.append(aa, document.createTextNode(x.accessed ? ` (read ${x.accessed})` : "")); } else li.textContent = [x.what, x.ref].filter(Boolean).join(": "); ul.append(li); } p.append(ul); }
+  }
   else { kv("Current requirement", a.current_requirement); kv(a.kind === "risk" ? "What may be missing" : "Proposal", a.proposal); }
   if (a.kind === "risk") { const e = a.exposure || {}; kv("Exposure (low / likely / high)", e.base == null ? "Unpriced" : [e.low, e.base, e.high].map(money).join(" / ")); }
   else {

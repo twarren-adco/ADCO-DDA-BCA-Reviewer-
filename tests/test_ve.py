@@ -148,7 +148,8 @@ def test_maturity_views_separate():
     assert m == {"priced_under_review": 30, "approved_forecast": 50, "committed_or_realised": 10,
                  "scope_exposure_base": 400, "unpriced_opportunities": 1, "unpriced_risks": 0,
                  "probable": 90, "possible": 0, "excluded_from_totals": 0,
-                 "client_options": 0, "client_options_value": 0}
+                 "client_options": 0, "client_options_value": 0,
+                 "estimated_savings": 0, "estimated_exposure": 0, "estimated_items": 0}
     lever = F("L", 100, 0); lever["ai"]["status_key"] = "Lever only"
     p = F("P", 100, 60); p["ai"]["status_key"] = "Possible"
     m = ve.maturity_totals([lever, p])
@@ -300,3 +301,18 @@ def test_rules_add_refuses_prices_and_keeps_register_rules(tmp_path):
     src.write_text(json.dumps({"source": "J", "rules": [{"category": "Landscape", "opportunity": "Delete palms saving $149,626"}]}))
     with pytest.raises(SystemExit):
         ve.rules_add(src, lib)
+
+
+def test_estimate_needs_workings_and_stays_separate():
+    f = good()
+    f["money"] = "Saving about $1k"
+    f["cost"] = {"baseline": [{"desc": "x", "qty": 10, "unit": "m2", "rate": 100, "qty_source": "A-1000 take-off", "rate_source": "BOQ row 5"}],
+                 "alternative": [{"desc": "y", "qty": 10, "unit": "m2", "rate": 0, "qty_source": "A-1000 take-off", "rate_source": "deletion"}]}
+    f["estimate"] = {"method": "take-off", "confidence": "Medium", "sources": [{"url": "https://x"}]}
+    errs = ve.validate([f])
+    assert any("accessed" in e for e in errs) and any("say it is an estimate" in e for e in errs)
+    f["money"] = "Saving about $1k (Claude estimate)"
+    f["estimate"]["sources"] = [{"url": "https://x", "accessed": "2026-12-09"}]
+    assert ve.validate([f]) == []
+    t = ve.maturity_totals([f])
+    assert t["estimated_items"] == 1 and t["probable"] == 0 and t["possible"] == 0

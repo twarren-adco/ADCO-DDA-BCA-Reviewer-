@@ -354,7 +354,8 @@ def maturity_totals(findings):
     out = {"priced_under_review": 0.0, "approved_forecast": 0.0, "committed_or_realised": 0.0,
            "scope_exposure_base": 0.0, "unpriced_opportunities": 0, "unpriced_risks": 0,
            "probable": 0.0, "possible": 0.0, "excluded_from_totals": 0,
-           "client_options": 0, "client_options_value": 0.0}
+           "client_options": 0, "client_options_value": 0.0,
+           "estimated_savings": 0.0, "estimated_exposure": 0.0, "estimated_items": 0}
     for f in findings:
         a, u = f.get("ai", f), f.get("user", {})
         dec = u.get("decision", a.get("decision", "Identified"))
@@ -365,6 +366,8 @@ def maturity_totals(findings):
             ex = (a.get("exposure") or {}).get("base")
             if ex is None:
                 out["unpriced_risks"] += 1
+            elif a.get("estimate"):         # Claude's own estimate: shown on its own line, never mixed in
+                out["estimated_exposure"] += ex; out["estimated_items"] += 1
             else:
                 out["scope_exposure_base"] += ex
             continue
@@ -380,6 +383,8 @@ def maturity_totals(findings):
         n = finding_calc(f)["net"]
         if n is None:
             out["unpriced_opportunities"] += 1; continue
+        if a.get("estimate"):
+            out["estimated_savings"] += n; out["estimated_items"] += 1; continue
         out["probable" if key == "Probable" else "possible"] += n
         if real in ("Committed adjustment", "Realised and reconciled"):
             out["committed_or_realised"] += n
@@ -397,6 +402,43 @@ REQ = ["id", "kind", "title", "trade", "location", "current_requirement", "propo
 def key_of(a):
     base = "|".join(str(a.get(k) or "").lower().strip() for k in ("kind", "type", "trade", "location", "title"))
     return hashlib.sha1(base.encode()).hexdigest()[:10]
+
+
+EST_CONF = ("Low", "Medium", "High")
+
+
+def validate_estimate(a, est):
+    """A Claude estimate (quantity from a take-off or the documents, rate from the BOQ or the market)
+    must show its workings: method, confidence, every source with a reference or a URL and the date
+    it was read, and every cost line with qty_source and rate_source. It is labelled as an estimate."""
+    errs = []
+    if not est.get("method"):
+        errs.append("estimate needs a method (how the quantity and rate were found)")
+    if est.get("confidence") not in EST_CONF:
+        errs.append(f"estimate confidence must be one of {EST_CONF}")
+    src = est.get("sources") or []
+    if not src:
+        errs.append("estimate needs sources")
+    for x in src:
+        if not isinstance(x, dict) or not (x.get("ref") or x.get("url")):
+            errs.append("each estimate source needs a ref (doc/sheet/row) or a url"); break
+        if x.get("url") and not x.get("accessed"):
+            errs.append("a web source needs the date it was accessed"); break
+    lines = []
+    c = a.get("cost") or {}
+    for side in ("baseline", "alternative", "implementation"):
+        lines += c.get(side) or []
+    lines += est.get("lines") or []
+    for ln in lines:
+        if ln.get("qty") is not None and not ln.get("qty_source"):
+            errs.append("estimate line without qty_source"); break
+        if ln.get("rate") is not None and not ln.get("rate_source"):
+            errs.append("estimate line without rate_source"); break
+    if "estimate" not in (a.get("money") or "").lower():
+        errs.append("money must say it is an estimate, e.g. 'Saving about $40k (Claude estimate, range ...)'")
+    if a.get("kind") == "risk" and (a.get("exposure") or {}).get("base") is None:
+        errs.append("an estimated risk needs exposure {low, base, high}")
+    return errs
 
 
 def validate(findings):
@@ -430,6 +472,9 @@ def validate(findings):
         for ev in a.get("evidence") or []:
             if not (ev.get("doc") and (ev.get("page") or ev.get("sheet") or ev.get("row") or ev.get("clause"))):
                 errs.append(f"{fid}: evidence needs a document and a page/sheet/row/clause (filename alone is not enough)")
+        est = a.get("estimate")
+        if est:
+            errs += [f"{fid}: {e}" for e in validate_estimate(a, est)]
         c = a.get("cost") or {}
         for side in ("baseline", "alternative"):
             for ln in c.get(side) or []:
