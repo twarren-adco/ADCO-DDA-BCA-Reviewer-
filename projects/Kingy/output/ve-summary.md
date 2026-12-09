@@ -158,7 +158,7 @@ assumptions and sources. Values are on the hub only.
 - **Corrections found while pricing:**
   - VE-R31: the pool plant is in an enclosed basement room, so the risk is vents and mounts, not an outdoor screen.
   - VE-R40: the flooring headings say "complete with preparation", so the item is now "confirm the rates include grinding and levelling over PT slabs".
-  - VE-R44: the temporary-works strengthening rows are two $5k rows under Building A, not one per building.
+  - VE-R44: the temporary-works strengthening allowance is two rows under Building A, not one per building.
   - VE-R30: the landscape BOQ uses the landscape legends and planting plan; only some items were measured from the civil sheet.
   - VE-R01: treatment is already in BOQ row 389 (surface water treatment hire), so the gap is approvals, testing and reporting.
 - **Queries raised while pricing:**
