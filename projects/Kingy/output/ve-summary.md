@@ -136,3 +136,34 @@ the run-1 findings, so the result is a fair test of what the tool picks up on it
 See `ve-run2-comparison.md`. Of the team's 82 distinct ideas (124 rows, many repeated per
 building), the two runs found 29, partly found 14 and took the opposite view on 1. They
 missed 38. On the hub, each team item now says "Did Claude find it?".
+
+## Pricing the unpriced items (09/12/2026): Claude estimates
+
+The 45 items left "not priced" after run 2 were priced as Claude estimates (method in
+docs/ve.md). The quantity comes from the drawings (confirmed scale only), the BOQ or a stated
+assumption. The rate comes from the BOQ first, then published market prices (generic web
+searches only, with links and dates). Each item on the hub shows its workings, range,
+assumptions and sources. Values are on the hub only.
+
+- **41 priced, 4 still unpriced:**
+  - VE-005: no evidence of a saving; the BOQ piling rates already look keen; downgraded to Check only.
+  - VE-008: the N50 supply rows carry no rate.
+  - VE-028: duplicate wall codes already share a rate; the TBC build-ups need the re-rated schedule.
+  - VE-R45: the tender conditions' novation clause is needed.
+- **Confidence:** 1 High (VE-R17), 7 Medium, 33 Low. Many market rates are thin, so labour,
+  fees and specialist rates are labelled ASSUMPTION in the workings.
+- **Estimates are totalled on their own line** on the hub, never added to the BOQ-priced totals.
+  VE-001 and VE-012 overlap (a thinner mat leaves less to reuse). VE-R17 to VE-R19 only arise if
+  the team's items 106, 125 and 108 are adopted.
+- **Corrections found while pricing:**
+  - VE-R31: the pool plant is in an enclosed basement room, so the risk is vents and mounts, not an outdoor screen.
+  - VE-R40: the flooring headings say "complete with preparation", so the item is now "confirm the rates include grinding and levelling over PT slabs".
+  - VE-R44: the temporary-works strengthening rows are two $5k rows under Building A, not one per building.
+  - VE-R30: the landscape BOQ uses the landscape legends and planting plan; only some items were measured from the civil sheet.
+  - VE-R01: treatment is already in BOQ row 389 (surface water treatment hire), so the gap is approvals, testing and reporting.
+- **Queries raised while pricing:**
+  - Building B laundry walls look under-measured.
+  - Building A access panel rate is higher than elsewhere.
+  - RAC wall panelling height may be over-measured.
+  - The RAC curved precast is priced at the straight rate.
+  - The flyscreen / security screen note also applies to the RAC.
