@@ -87,6 +87,7 @@ DESIGN_QUESTIONS = {
     "D11": "Could repeating units (apartments, rooms, bathrooms, kitchens) be standardised or reduced in type count?",
     "D12": "Could the construction sequence or staging cut time-related preliminaries?",
 }
+WARN_ONLY = ("programme_rate",)     # reported, never blocking: needs an input only the team has
 DESIGN_OUTCOMES = ["Finding raised", "Reviewed, no finding", "Not applicable", "Blocked - missing evidence"]
 INPUT_TYPES = {
     "boq": "Priced BOQ or estimate",
@@ -335,6 +336,8 @@ def affected_cost(lines):
     tot = 0.0
     for ln in lines:
         q, r, u = ln.get("qty"), ln.get("rate"), ln.get("unit")
+        if ln.get("programme") and r is None:     # weeks recorded, weekly preliminaries rate not set yet: priced later
+            continue
         if ln.get("amount") is not None and q is None and r is None:      # agreed lump sum / quote
             tot += float(ln["amount"]); continue
         if q is None or r is None or not u:
@@ -366,7 +369,9 @@ def finding_calc(f):
     base, alt = affected_cost(c.get("baseline")), affected_cost(c.get("alternative"))
     net = net_saving(c) if c else None
     rng = c.get("range") or {}
-    return {"baseline_cost": base, "alternative_cost": alt, "net": net,
+    pend = sum(float(ln.get("qty") or 0) * (1 if side == "programme_benefit" else -1)
+               for side in ("implementation", "programme_benefit") for ln in c.get(side) or [] if ln.get("programme") and ln.get("rate") is None)
+    return {"baseline_cost": base, "alternative_cost": alt, "net": net, "programme_weeks_unpriced": pend or None,
             "low": rng.get("low"), "high": rng.get("high"),
             "direction": "Unpriced" if net is None else ("Reduction" if net > 0 else "Increase" if net < 0 else "Neutral")}
 
@@ -628,9 +633,12 @@ def validate_v2(f, constraint_ids=None):
             e.append(("programme", "programme {effect_weeks (+ delay, - saving), critical_path true|false, note} is required"))
         elif pg["critical_path"] and pg["effect_weeks"]:
             side = "implementation" if pg["effect_weeks"] > 0 else "programme_benefit"
-            if not any(ln.get("programme") for ln in c.get(side) or []):
+            pl = [ln for ln in c.get(side) or [] if ln.get("programme")]
+            if not pl:
                 e.append(("programme", f"a critical-path {'delay' if pg['effect_weeks'] > 0 else 'saving'} needs a {side} line "
                           "marked programme: true (weeks x time-related preliminaries per week)"))
+            elif any(ln.get("rate") is None for ln in pl):
+                e.append(("programme_rate", "programme weeks not priced: enter time-related preliminaries per week (hub, Review inputs)"))
         if a.get("meets_spec") not in MEETS:
             e.append(("meets_spec", f"meets_spec must be one of {MEETS} (detail goes in meets_spec_note)"))
         cs = a.get("compliance_status")
@@ -938,6 +946,10 @@ def full_check(job, d):
         v2 += [(k, f"{f.get('id')}: {m}") for k, m in validate_v2(f, cids)]
     cerr, warns = validate_coverage_v2(job, cov, fs)
     v2 += [("coverage", x) for x in cerr]
+    soft = [x for x in v2 if x[0] in WARN_ONLY]
+    v2 = [x for x in v2 if x[0] not in WARN_ONLY]
+    if soft:
+        warns.append(f"{len(soft)} items have programme weeks with no weekly preliminaries rate: enter it in the hub's Review inputs")
     if proto >= 2:
         errs += [m for _, m in v2]
     else:
