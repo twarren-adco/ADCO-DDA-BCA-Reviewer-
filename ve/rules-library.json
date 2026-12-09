@@ -3701,7 +3701,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-166",
@@ -3726,7 +3727,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-167",
@@ -3751,7 +3753,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-168",
@@ -3776,7 +3779,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-169",
@@ -3801,7 +3805,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-170",
@@ -3826,7 +3831,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-171",
@@ -3851,7 +3857,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-172",
@@ -3876,7 +3883,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-173",
@@ -3901,7 +3909,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-174",
@@ -3926,7 +3935,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-175",
@@ -3951,7 +3961,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-176",
@@ -3976,7 +3987,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-177",
@@ -4001,7 +4013,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-178",
@@ -4026,7 +4039,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-179",
@@ -4051,7 +4065,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-180",
@@ -4076,7 +4091,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-181",
@@ -4101,7 +4117,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-182",
@@ -4126,7 +4143,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-183",
@@ -4151,7 +4169,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-184",
@@ -4176,7 +4195,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-185",
@@ -4201,7 +4221,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-186",
@@ -4226,7 +4247,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-187",
@@ -4251,7 +4273,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-188",
@@ -4276,7 +4299,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-189",
@@ -4301,7 +4325,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-190",
@@ -4326,7 +4351,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-191",
@@ -4351,7 +4377,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-192",
@@ -4376,7 +4403,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-193",
@@ -4401,7 +4429,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-194",
@@ -4426,7 +4455,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-195",
@@ -4451,7 +4481,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-196",
@@ -4476,7 +4507,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-197",
@@ -4501,7 +4533,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-198",
@@ -4526,7 +4559,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-199",
@@ -4551,7 +4585,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-200",
@@ -4576,7 +4611,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-201",
@@ -4601,7 +4637,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-202",
@@ -4626,7 +4663,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-203",
@@ -4651,7 +4689,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-204",
@@ -4676,7 +4715,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-205",
@@ -4701,7 +4741,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-206",
@@ -4726,7 +4767,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-207",
@@ -4751,7 +4793,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-208",
@@ -4776,7 +4819,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-209",
@@ -4801,7 +4845,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-210",
@@ -4826,7 +4871,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-211",
@@ -4851,7 +4897,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-212",
@@ -4876,7 +4923,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-213",
@@ -4901,7 +4949,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-214",
@@ -4926,7 +4975,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-215",
@@ -4951,7 +5001,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-216",
@@ -4976,7 +5027,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-217",
@@ -5001,7 +5053,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-218",
@@ -5026,7 +5079,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-219",
@@ -5051,7 +5105,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   },
   {
    "rule_id": "R-220",
@@ -5076,7 +5131,8 @@
    "specialist": "",
    "duplicate_of": null,
    "incomplete": false,
-   "origin": "register"
+   "origin": "register",
+   "source_job": "Kingy"
   }
  ]
 }

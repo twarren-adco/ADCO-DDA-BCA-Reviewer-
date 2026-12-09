@@ -1,14 +1,102 @@
-{"source": "Kingscliff blind run 2 misses (Dec 2026)", "rules": [
- {"category": "Electrical", "discipline": "Electrical services", "opportunity": "Offer an alternative downlight and light fitting specification of equal performance", "benefit": "Lower fitting cost across every apartment", "applies_when": "Residential lighting priced inside a $/m2 rate or a fittings schedule names premium fittings", "check": "Lighting schedule or electrical spec; ask the electrical trade for its fittings allowance"},
- {"category": "Mechanical", "discipline": "Mechanical services", "opportunity": "Offer an alternative air conditioning manufacturer of equal capacity and efficiency", "benefit": "Lower equipment cost; wider supplier competition", "applies_when": "AC units are specified by brand", "check": "Mechanical spec and equipment schedule"},
- {"category": "Mechanical", "discipline": "Mechanical services", "opportunity": "Use header-box exhaust fans to toilets and laundries in place of the specified ducted fans", "benefit": "Lower fan and duct cost", "applies_when": "Apartment wet-area exhaust is individually ducted", "check": "Mechanical drawings and acoustic report (fan noise)"},
- {"category": "Structure", "discipline": "Structural engineering", "opportunity": "Raise the basement level to cut excavation and the clearance from slab to soffit", "benefit": "Less excavation, shoring and dewatering", "applies_when": "Basement headroom exceeds what the car park and services need", "check": "Sections, car park clearances (AS 2890.1), services zones, flood levels"},
- {"category": "Structure", "discipline": "Structural engineering", "opportunity": "Reduce column and wall sizes where the engineer's design allows", "benefit": "Less concrete and formwork; more saleable area", "applies_when": "Typical columns are thicker than load or fire rating needs", "check": "Structural drawings, FRL required, engineer's confirmation"},
- {"category": "Structure", "discipline": "Structural engineering", "opportunity": "Precast columns, core and stair walls in place of in-situ", "benefit": "Faster cycle, less formwork on the deck", "applies_when": "Repetitive columns and cores over several storeys", "check": "Structural drawings, crane capacity, precaster's input"},
- {"category": "Structure", "discipline": "Structural engineering", "opportunity": "Simplify slab fold lines, set-downs and stepped cores so each floor and core repeats", "benefit": "Simpler formwork and fewer pours", "applies_when": "Wet-area set-downs, offsets in fold lines or a core that changes size between floors", "check": "Structural slab plans and set-down details"},
- {"category": "Structure", "discipline": "Structural engineering", "opportunity": "Pour slab edge upstands in situ with the deck in place of precast edge units", "benefit": "Deletes precast supply, cranage and fixing", "applies_when": "Precast slab-edge profiles or upstands to every floor", "check": "Facade sections, finish required, engineer and architect"},
- {"category": "Waterproofing", "discipline": "Waterproofing", "opportunity": "Crystalline waterproofing admixture in the raft in place of a sheet membrane under it", "benefit": "Deletes membrane, protection and blinding", "applies_when": "Basement raft below the water table with a sheet membrane specified", "check": "Waterproofing consultant, geotech water level, spec warranty requirements"},
- {"category": "Facade", "discipline": "Architecture", "opportunity": "Brick slip or fibre cement cladding in place of 110mm face brick on framed walls", "benefit": "Lighter, faster, less structure", "applies_when": "Face brick skins on upper floors", "check": "BCA report (combustibility C1.9 or equivalent), architect, colour board"},
- {"category": "Finishes", "discipline": "Architecture", "opportunity": "Offer an alternative balcony and external tile of the same look and slip rating", "benefit": "Lower tile supply cost", "applies_when": "Imported or premium external tiles specified", "check": "Finishes schedule, slip rating required"},
- {"category": "Scope", "discipline": "Architecture", "opportunity": "Delete the basement under one building and park elsewhere on the site", "benefit": "Less excavation, shoring and dewatering", "applies_when": "Basement spreads under several buildings and parking numbers allow", "check": "DA consent conditions (parking), traffic report, client"}
-]}
+{
+ "source": "Kingscliff blind run 2 misses (Dec 2026)",
+ "rules": [
+  {
+   "category": "Electrical",
+   "discipline": "Electrical services",
+   "opportunity": "Offer an alternative downlight and light fitting specification of equal performance",
+   "benefit": "Lower fitting cost across every apartment",
+   "applies_when": "Residential lighting priced inside a $/m2 rate or a fittings schedule names premium fittings",
+   "check": "Lighting schedule or electrical spec; ask the electrical trade for its fittings allowance"
+  },
+  {
+   "category": "Mechanical",
+   "discipline": "Mechanical services",
+   "opportunity": "Offer an alternative air conditioning manufacturer of equal capacity and efficiency",
+   "benefit": "Lower equipment cost; wider supplier competition",
+   "applies_when": "AC units are specified by brand",
+   "check": "Mechanical spec and equipment schedule"
+  },
+  {
+   "category": "Mechanical",
+   "discipline": "Mechanical services",
+   "opportunity": "Use header-box exhaust fans to toilets and laundries in place of the specified ducted fans",
+   "benefit": "Lower fan and duct cost",
+   "applies_when": "Apartment wet-area exhaust is individually ducted",
+   "check": "Mechanical drawings and acoustic report (fan noise)"
+  },
+  {
+   "category": "Structure",
+   "discipline": "Structural engineering",
+   "opportunity": "Raise the basement level to cut excavation and the clearance from slab to soffit",
+   "benefit": "Less excavation, shoring and dewatering",
+   "applies_when": "Basement headroom exceeds what the car park and services need",
+   "check": "Sections, car park clearances (AS 2890.1), services zones, flood levels"
+  },
+  {
+   "category": "Structure",
+   "discipline": "Structural engineering",
+   "opportunity": "Reduce column and wall sizes where the engineer's design allows",
+   "benefit": "Less concrete and formwork; more saleable area",
+   "applies_when": "Typical columns are thicker than load or fire rating needs",
+   "check": "Structural drawings, FRL required, engineer's confirmation"
+  },
+  {
+   "category": "Structure",
+   "discipline": "Structural engineering",
+   "opportunity": "Precast columns, core and stair walls in place of in-situ",
+   "benefit": "Faster cycle, less formwork on the deck",
+   "applies_when": "Repetitive columns and cores over several storeys",
+   "check": "Structural drawings, crane capacity, precaster's input"
+  },
+  {
+   "category": "Structure",
+   "discipline": "Structural engineering",
+   "opportunity": "Simplify slab fold lines, set-downs and stepped cores so each floor and core repeats",
+   "benefit": "Simpler formwork and fewer pours",
+   "applies_when": "Wet-area set-downs, offsets in fold lines or a core that changes size between floors",
+   "check": "Structural slab plans and set-down details"
+  },
+  {
+   "category": "Structure",
+   "discipline": "Structural engineering",
+   "opportunity": "Pour slab edge upstands in situ with the deck in place of precast edge units",
+   "benefit": "Deletes precast supply, cranage and fixing",
+   "applies_when": "Precast slab-edge profiles or upstands to every floor",
+   "check": "Facade sections, finish required, engineer and architect"
+  },
+  {
+   "category": "Waterproofing",
+   "discipline": "Waterproofing",
+   "opportunity": "Crystalline waterproofing admixture in the raft in place of a sheet membrane under it",
+   "benefit": "Deletes membrane, protection and blinding",
+   "applies_when": "Basement raft below the water table with a sheet membrane specified",
+   "check": "Waterproofing consultant, geotech water level, spec warranty requirements"
+  },
+  {
+   "category": "Facade",
+   "discipline": "Architecture",
+   "opportunity": "Brick slip or fibre cement cladding in place of 110mm face brick on framed walls",
+   "benefit": "Lighter, faster, less structure",
+   "applies_when": "Face brick skins on upper floors",
+   "check": "BCA report (combustibility C1.9 or equivalent), architect, colour board"
+  },
+  {
+   "category": "Finishes",
+   "discipline": "Architecture",
+   "opportunity": "Offer an alternative balcony and external tile of the same look and slip rating",
+   "benefit": "Lower tile supply cost",
+   "applies_when": "Imported or premium external tiles specified",
+   "check": "Finishes schedule, slip rating required"
+  },
+  {
+   "category": "Scope",
+   "discipline": "Architecture",
+   "opportunity": "Delete the basement under one building and park elsewhere on the site",
+   "benefit": "Less excavation, shoring and dewatering",
+   "applies_when": "Basement spreads under several buildings and parking numbers allow",
+   "check": "DA consent conditions (parking), traffic report, client"
+  }
+ ],
+ "source_job": "Kingy"
+}

@@ -149,7 +149,8 @@ def test_maturity_views_separate():
                  "scope_exposure_base": 400, "unpriced_opportunities": 1, "unpriced_risks": 0,
                  "probable": 90, "possible": 0, "excluded_from_totals": 0,
                  "client_options": 0, "client_options_value": 0,
-                 "estimated_savings": 0, "estimated_exposure": 0, "estimated_items": 0}
+                 "estimated_savings": 0, "estimated_exposure": 0, "estimated_items": 0,
+                 "alternatives_excluded": 0, "alternatives_savings": 0, "alternatives_exposure": 0}
     lever = F("L", 100, 0); lever["ai"]["status_key"] = "Lever only"
     p = F("P", 100, 60); p["ai"]["status_key"] = "Possible"
     m = ve.maturity_totals([lever, p])
@@ -316,3 +317,139 @@ def test_estimate_needs_workings_and_stays_separate():
     assert ve.validate([f]) == []
     t = ve.maturity_totals([f])
     assert t["estimated_items"] == 1 and t["probable"] == 0 and t["possible"] == 0
+
+
+# ----------------------------------------------------------------------------- protocol 2
+
+
+def V2(i="X", net_base=100000, net_alt=40000, **over):
+    """A complete protocol-2 opportunity; tests knock one field out at a time."""
+    a = {"kind": "opportunity", "status_key": "Probable", "confidence": "Moderate", "contract_status": "Meets requirement",
+         "cost": {"basis": "BOQ rate (as priced)", "baseline": [L(1, "item", net_base)], "alternative": [L(1, "item", net_alt)],
+                  "implementation": [{"desc": "None: no redesign", "qty": 1, "unit": "item", "rate": 0, "rate_source": "none needed"}]},
+         "programme": {"effect_weeks": 0, "critical_path": False, "note": "no change"},
+         "meets_spec": "Yes", "compliance_status": "Not affected",
+         "whole_of_life": {"effect": "Same", "note": "same product life"}, "end_user": {"effect": "None", "note": "not visible"},
+         "knock_on": [], "knock_on_note": "checked structure and services", "deadline": {"stage": "Before the trade is let", "note": ""},
+         "constraints": [], "constraints_note": "none apply",
+         "qty_check": {"method": "Printed dimension", "ref": "A-201", "note": "matches"},
+         "verification": {"date": "2026-12-09", "result": "Confirmed", "checks": ["row read"], "note": ""}}
+    a.update(over)
+    return {"id": i, "ai": a, "user": {}}
+
+
+def codes(f, cids=frozenset({"C-01"})):
+    return {k for k, _ in ve.validate_v2(f, set(cids))}
+
+
+def test_v2_complete_item_passes():
+    assert codes(V2()) == set()
+
+
+def test_overlap_group_counts_once_largest_or_lead():
+    a, b = F("A", 100, 50, overlap_group="g"), F("B", 100, 20, overlap_group="g")
+    m = ve.maturity_totals([a, b])
+    assert m["probable"] == 80 and m["alternatives_excluded"] == 1 and m["alternatives_savings"] == 50
+    a["ai"]["dependencies"]["lead"] = True
+    assert ve.maturity_totals([a, b])["probable"] == 50
+    r1 = {"id": "R1", "ai": {"kind": "risk", "exposure": {"base": 300}, "dependencies": {"overlap_group": "x"}}, "user": {}}
+    r2 = {"id": "R2", "ai": {"kind": "risk", "exposure": {"base": 500}, "dependencies": {"overlap_group": "x"}}, "user": {}}
+    m = ve.maturity_totals([r1, r2])
+    assert m["scope_exposure_base"] == 500 and m["alternatives_exposure"] == 300
+
+
+def test_implementation_is_mandatory_but_can_be_explicit_zero():
+    f = V2(); f["ai"]["cost"].pop("implementation")
+    assert "implementation" in codes(f)
+    assert ve.finding_calc(V2())["net"] == 60000
+
+
+def test_critical_path_delay_needs_programme_line():
+    f = V2(programme={"effect_weeks": 3, "critical_path": True, "note": "redesign"})
+    assert "programme" in codes(f)
+    f["ai"]["cost"]["implementation"].append({"desc": "3 weeks prelims", "qty": 3, "unit": "wk", "rate": 1000, "rate_source": "settings", "programme": True})
+    assert "programme" not in codes(f)
+
+
+def test_controlled_values():
+    f = V2(meets_spec="Yes - needs engineer acceptance", confidence="medium")
+    assert "meets_spec" in codes(f)
+    ve.normalise(f)
+    assert f["ai"]["confidence"] == "Moderate"
+    assert any("confidence" in e for e in ve.validate([{"id": "Z", "ai": {"confidence": "Medium-ish"}}]))
+
+
+def test_evidence_supports_needs_verbatim_refs():
+    f = V2(compliance_status="Evidence supports")
+    assert "compliance" in codes(f)
+    f["ai"]["compliance_refs"] = [{"doc": "AS 3740-2021", "clause": "3.8", "quote": "..."}]
+    assert "compliance" not in codes(f)
+
+
+def test_constraint_change_forces_departure():
+    f = V2(constraints=[{"id": "C-01", "effect": "Changes - approval needed"}])
+    assert "constraints" in codes(f)
+    f["ai"]["contract_status"] = "Departure required"
+    assert "constraints" not in codes(f)
+    assert "constraints" in codes(V2(constraints=[{"id": "C-99", "effect": "Kept"}]))
+
+
+def test_qty_check_and_verification_on_priced_items():
+    f = V2(); f["ai"].pop("qty_check")
+    assert "qty_check" in codes(f)
+    assert "qty_check" not in codes(V2(net_base=20000, net_alt=0, qty_check=None))
+    assert "qty_check" in codes(V2(qty_check={"method": "Not possible", "note": "no sheet"}, confidence="High"))
+    assert "verification" in codes(V2(verification={"date": "x", "result": "Rejected", "checks": ["a"]}))
+
+
+def test_possible_needs_consultant_and_scope_gap_needs_boq_search():
+    assert "consultant" in codes(V2(status_key="Possible"))
+    r = {"id": "R", "ai": {"kind": "risk", "type": "Scope gap", "exposure": {"base": 1000}, "constraints": [], "constraints_note": "n",
+                           "verification": {"date": "d", "result": "Confirmed", "checks": ["c"]}}}
+    assert {"probability", "boq_search"} <= codes(r)
+
+
+def test_boq_crosscheck():
+    boq = {"rows": [{"row": 10, "role": "leaf", "qty": 50, "rate": 100}, {"row": 11, "role": "heading", "qty": None, "rate": None}]}
+    def G(rate_src, rate=100, qty=50, qty_src="BOQ row 10", ev_row="10"):
+        return {"id": "G", "ai": {"evidence": [{"doc": "Synthetic BoQ.xlsx", "row": ev_row}],
+                "cost": {"baseline": [{"desc": "x", "qty": qty, "unit": "m", "rate": rate, "rate_source": rate_src, "qty_source": qty_src}]}}}
+    assert ve.boq_crosscheck([G("BOQ row 10")], boq) == []
+    assert "doesn't match" in ve.boq_crosscheck([G("BOQ row 10", rate=150)], boq)[0]
+    assert ve.boq_crosscheck([G("BOQ row 10 less 20%", rate=80)], boq) == []
+    assert "more than" in ve.boq_crosscheck([G("BOQ row 10", qty=60)], boq)[0]
+    assert ve.boq_crosscheck([G("BOQ row 10", qty=60, qty_src="BOQ rows 10 + 12")], boq)[-1].endswith("isn't in the BOQ")
+    assert "isn't in the BOQ" in ve.boq_crosscheck([G("BOQ row 10", ev_row="99")], boq)[0]
+
+
+def test_coverage_v2_design_pass_inputs_benchmark(tmp_path, monkeypatch):
+    lib = tmp_path / "lib.json"
+    lib.write_text(json.dumps({"rules": [{"rule_id": "R-1", "source_job": "J"}]}))
+    monkeypatch.setattr(ve, "LIB", lib)
+    errs, warns = ve.validate_coverage_v2("J", {"benchmark": "blind", "data_handling": {"boq_used": True, "approval": "pending"}}, [])
+    assert any("D1" in e for e in errs) and any("input 'boq'" in e for e in errs) and any("open-book" in e for e in errs)
+    assert warns
+    cov = {"benchmark": "open-book", "data_handling": {"boq_used": False},
+           "design_pass": [{"q": q, "outcome": "Not applicable", "note": "n"} for q in ve.DESIGN_QUESTIONS],
+           "inputs": {k: {"status": "Present"} for k in ve.INPUT_TYPES}}
+    assert ve.validate_coverage_v2("J", cov, []) == ([], [])
+
+
+def test_rank_skips_alternatives_and_client_options():
+    a, b = V2("A"), V2("B", 100000, 90000)
+    a["ai"]["dependencies"] = {"overlap_group": "g"}; b["ai"]["dependencies"] = {"overlap_group": "g"}
+    c = V2("C", 500000, 0, client_option=True)
+    p = V2("P", 100000, 0, status_key="Possible", contract_status="Departure required")
+    r = ve.rank([a, b, c, p])
+    assert [x["id"] for x in r["shortlist"]] == ["A", "P"] and r["shortlist"][1]["score"] == 20000
+
+
+def test_top_trades_need_two_passes(tmp_path, monkeypatch):
+    monkeypatch.setattr(ve, "vedir", lambda job: tmp_path)
+    (tmp_path / "boq.json").write_text(json.dumps({"rows": [], "reconciliation": {"leaf_sum": 100, "trades": {
+        "BIG": {"amount": 70}, "SMALL": {"amount": 30}}}}))
+    cov = {"trades": {"BIG": {"status": "Reviewed", "note": "n", "passes": 1}, "SMALL": {"status": "Reviewed", "note": "n"}}}
+    _, errs = ve.trade_coverage("J", [], cov, protocol=2)
+    assert len(errs) == 1 and "BIG" in errs[0]
+    cov["trades"]["BIG"]["passes"] = 2
+    assert ve.trade_coverage("J", [], cov, protocol=2)[1] == []

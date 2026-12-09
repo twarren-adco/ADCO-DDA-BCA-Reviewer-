@@ -10,6 +10,12 @@ ve.py - the Value Engineering engine for ADCO Drawing Tools (docs/ve.md).
   python3 tools/ve.py check <job>                             # validate findings, rule outcomes and trade coverage; costs and package
   python3 tools/ve.py coverage <job>                          # BOQ trades by value: finding, reasoned no-finding, or NOT REVIEWED
   python3 tools/ve.py publish <job> [--hub-dir .tmp/ve-hub]   # writes for the hub (ve/<job>, findings, ideas untouched)
+  python3 tools/ve.py intake <job>                            # which VE inputs exist; ask for the missing ones before the scan
+  python3 tools/ve.py boq search <job> "lintel|bond beam"     # every BOQ row matching, incl. Incl / N/A lines (scope gaps)
+  python3 tools/ve.py boq rows <job> "389 10566"              # the full record of cited rows
+  python3 tools/ve.py verify-pack <job> [--ids VE-001,...]    # one pack per priced item for the independent verifier
+  python3 tools/ve.py stamp <job> | stale <job>               # record source fingerprints; list findings whose sources changed
+  python3 tools/ve.py precision <job> | calibration <job>     # team grades of Claude's items; estimate error by trade
 
 Working files live in projects/<job>/output/ve/ and are git-ignored (rates and BOQ
 values are commercially sensitive). The hub's database holds the authoritative records:
@@ -45,7 +51,62 @@ RULE_NEEDS_EVIDENCE = ("Applicable - reviewed, no finding", "Not applicable")
 # a risk, what's not covered), how it was found and what to do; the title starts with the money.
 PLAIN = ["money", "what", "how_found", "action"]
 TITLE_RX = re.compile(r"^(Saving|Possible saving|Risk|Withdrawn|Client option)\b[^:]{0,80}:", re.I)
+TOP_TRADES_SHARE = 0.6  # trades making up the first 60% of cost get two independent review passes (protocol 2)
 TRADE_SHARE = 0.005     # a BOQ trade over 0.5% of the leaf total must be reviewed (finding or reasoned no-finding)
+PROTOCOL = 2            # findings.json run.protocol; v2 adds the checks in validate_v2 (docs/ve.md "Protocol 2")
+CONF_MAP = {"high": "High", "moderate": "Moderate", "medium": "Moderate", "low-moderate": "Low", "low": "Low"}
+COST_BASIS = ["BOQ rate (as priced)", "BOQ rate, adjusted", "Subcontract quote", "Market price, installed",
+              "Market price, supply only + labour added", "Mixed (see each line)"]
+MEETS = ["Yes", "Yes, subject to approval", "No - departure", "Unknown - needs verification", "Not applicable"]
+COMPLIANCE_V2 = COMPLIANCE + ["Not affected"]
+CON_TYPES = ["DA condition", "Approved plans", "Performance Solution", "BASIX", "NatHERS", "Section J", "Acoustic",
+             "Fire safety", "Accessibility", "Brief", "Operator", "Planning", "Geotechnical", "Structural", "Other"]
+CON_EFFECTS = ["Not affected", "Kept", "Changes - approval needed", "Breaks"]
+WOL = ["Lower", "Same", "Higher", "Unknown"]
+END_USER = ["None", "Minor", "Significant", "Unknown"]
+STAGES = ["Now (before design develops further)", "Before DD sign-off", "Before CC / permit documents",
+          "Before the trade is let", "Before shop drawings / fabrication", "Before the work starts on site", "Any time"]
+QTY_METHODS = ["Printed dimension", "Take-off (confirmed scale)", "Schedule", "BOQ quantity checked against drawings",
+               "Not possible"]
+VERIFY = ["Confirmed", "Corrected", "Rejected"]
+PROBABILITY = ["Low", "Medium", "High"]
+LIKELIHOOD = {"Probable": 0.8, "Possible": 0.4}
+QTY_CHECK_MIN = 50000   # a priced item at or over this value needs its quantity checked against the drawings
+SHORTLIST = 20
+DESIGN_QUESTIONS = {
+    "D1": "Could a building, wing, level or basement be deleted, deferred or staged?",
+    "D2": "Could the basement extent, depth or RL change (raise it, shrink it, or delete it under one building)?",
+    "D3": "Could apartments, plant or amenity be relocated to cut structure, excavation or facade?",
+    "D4": "Is the structural grid regular? Could columns align to remove transfers, or be smaller?",
+    "D5": "Could slab fold lines, set-downs, steps and thickness changes be simplified?",
+    "D6": "Could cores, stairs and lift shafts be smaller, fewer or precast?",
+    "D7": "Precast or in-situ: is the choice right for each element (columns, walls, edges, stairs)?",
+    "D8": "Is the facade-to-floor-area ratio high? Could articulation, curves or setbacks be simplified?",
+    "D9": "Could the roof form or roof structure be lighter or simpler?",
+    "D10": "Do the ground conditions suit the foundation and retention system chosen?",
+    "D11": "Could repeating units (apartments, rooms, bathrooms, kitchens) be standardised or reduced in type count?",
+    "D12": "Could the construction sequence or staging cut time-related preliminaries?",
+}
+DESIGN_OUTCOMES = ["Finding raised", "Reviewed, no finding", "Not applicable", "Blocked - missing evidence"]
+INPUT_TYPES = {
+    "boq": "Priced BOQ or estimate",
+    "arch_ga": "Architectural GA plans, sections and elevations",
+    "finishes": "Finishes schedules (FF&E, tiles, floor and wall finishes)",
+    "joinery": "Joinery elevations and details",
+    "door_window": "Door, window and glazing schedules",
+    "structural": "Structural GA plans, sections and details",
+    "civil": "Civil and stormwater drawings",
+    "landscape": "Landscape drawings and planting schedule",
+    "electrical": "Electrical layouts, lighting schedule and single-line diagram",
+    "mechanical": "Mechanical layouts and equipment schedule",
+    "hydraulic": "Hydraulic and fire services layouts",
+    "specs": "Specifications",
+    "da": "DA consent and conditions",
+    "reports": "Consultant reports (BCA, access, FER, Section J, BASIX/NatHERS, acoustic, geotechnical)",
+    "brief": "Client brief and operator requirements",
+    "tender": "ADCO tender clarifications, qualifications and trade build-ups",
+}
+INPUT_STATUS = ["Present", "Requested", "Not available"]
 BOQ_STATUSES = ["Priced", "Included elsewhere", "Composite allowance", "Provisional sum", "Not applicable",
                 "Explicitly excluded", "Unpriced", "Zero-priced", "Coverage unresolved"]
 
@@ -349,6 +410,38 @@ def package(findings, shared_costs=None):
             "gross_before_shared": total, "shared_costs": shared, "problems": problems}
 
 
+def _live(f):
+    a, u = f.get("ai", f), f.get("user", {})
+    return not (u.get("decision", a.get("decision")) in ("Rejected", "Withdrawn") or a.get("withdrawn_by_review"))
+
+
+def _value(f):
+    a = f.get("ai", f)
+    return (a.get("exposure") or {}).get("base") if a.get("kind") == "risk" else finding_calc(f)["net"]
+
+
+def overlap_alternatives(findings):
+    """Findings in one overlap_group save on (or expose) the same scope. Only one counts: the one
+    marked dependencies.lead, else the largest priced one. Returns the ids of the others."""
+    groups = {}
+    for f in findings:
+        a = f.get("ai", f)
+        g = (a.get("dependencies") or {}).get("overlap_group")
+        if g and _live(f):
+            groups.setdefault((a.get("kind"), bool(a.get("client_option")), g), []).append(f)
+    skip = set()
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        lead = [m for m in members if (m.get("ai", m).get("dependencies") or {}).get("lead")]
+        if not lead:
+            priced = [m for m in members if _value(m) is not None]
+            lead = [max(priced, key=_value)] if priced else members[:1]
+        keep = lead[0].get("id")
+        skip |= {m.get("id") for m in members if m.get("id") != keep}
+    return skip
+
+
 def maturity_totals(findings):
     """Separate views of value that must not be added together (brief s.17)."""
     out = {"priced_under_review": 0.0, "approved_forecast": 0.0, "committed_or_realised": 0.0,
@@ -356,11 +449,19 @@ def maturity_totals(findings):
            "probable": 0.0, "possible": 0.0, "excluded_from_totals": 0,
            "client_options": 0, "client_options_value": 0.0,
            "estimated_savings": 0.0, "estimated_exposure": 0.0, "estimated_items": 0}
+    out.update({"alternatives_excluded": 0, "alternatives_savings": 0.0, "alternatives_exposure": 0.0})
+    skip = overlap_alternatives(findings)
     for f in findings:
         a, u = f.get("ai", f), f.get("user", {})
         dec = u.get("decision", a.get("decision", "Identified"))
         real = u.get("realisation", a.get("realisation", "Forecast"))
         if dec in ("Rejected", "Withdrawn") or a.get("withdrawn_by_review"):
+            continue
+        fid = f.get("id") or a.get("id")
+        if fid in skip:                     # another way of saving on the same scope: listed, counted once
+            out["alternatives_excluded"] += 1
+            v = (a.get("exposure") or {}).get("base") if a.get("kind") == "risk" else finding_calc(f)["net"]
+            out["alternatives_exposure" if a.get("kind") == "risk" else "alternatives_savings"] += v or 0.0
             continue
         if a.get("kind") == "risk":
             ex = (a.get("exposure") or {}).get("base")
@@ -459,6 +560,8 @@ def validate(findings):
             errs.append(f"{fid}: category must be one of {CATEGORIES}")
         if a.get("kind") == "opportunity" and a.get("status_key") not in STATUS_KEYS:
             errs.append(f"{fid}: status_key must be one of {STATUS_KEYS}")
+        if a.get("confidence") is not None and a.get("confidence") not in CONFIDENCE and not a.get("withdrawn_by_review"):
+            errs.append(f"{fid}: confidence must be one of {CONFIDENCE}")
         if a.get("type") and a["type"] not in TYPES:
             errs.append(f"{fid}: type '{a['type']}' not in {TYPES}")
         if not (a.get("withdrawn_by_review")):
@@ -483,6 +586,228 @@ def validate(findings):
     return errs
 
 
+def normalise(f):
+    """Controlled values only: fold confidence spellings onto CONFIDENCE."""
+    a = f.get("ai", f)
+    c = a.get("confidence")
+    if isinstance(c, str) and c.strip().lower() in CONF_MAP:
+        a["confidence"] = CONF_MAP[c.strip().lower()]
+    return f
+
+
+def _lines(a):
+    c = a.get("cost") or {}
+    out = []
+    for side in ("baseline", "alternative", "implementation", "programme_benefit"):
+        out += [(side, ln) for ln in c.get(side) or []]
+    out += [("estimate", ln) for ln in (a.get("estimate") or {}).get("lines") or []]
+    return out
+
+
+def _priced(f):
+    return _value(f) is not None
+
+
+def validate_v2(f, constraint_ids=None):
+    """Protocol 2: what an item must carry before the team sees it (docs/ve.md, Protocol 2)."""
+    a = f.get("ai", f)
+    if a.get("withdrawn_by_review"):
+        return []
+    e = []
+    opp = a.get("kind") == "opportunity"
+    val = _value(f)
+    if opp:
+        c = a.get("cost") or {}
+        if c and c.get("basis") not in COST_BASIS:
+            e.append(("cost_basis", f"cost.basis must be one of {COST_BASIS}"))
+        if not c.get("implementation"):
+            e.append(("implementation", "cost.implementation is required: redesign, re-certification, approvals, re-testing. "
+                      "If none, one explicit zero line saying why ({desc: 'None: <why>', qty 1, unit item, rate 0, rate_source 'none needed'})"))
+        pg = a.get("programme")
+        if not isinstance(pg, dict) or not isinstance(pg.get("effect_weeks"), (int, float)) or "critical_path" not in pg or not pg.get("note"):
+            e.append(("programme", "programme {effect_weeks (+ delay, - saving), critical_path true|false, note} is required"))
+        elif pg["critical_path"] and pg["effect_weeks"]:
+            side = "implementation" if pg["effect_weeks"] > 0 else "programme_benefit"
+            if not any(ln.get("programme") for ln in c.get(side) or []):
+                e.append(("programme", f"a critical-path {'delay' if pg['effect_weeks'] > 0 else 'saving'} needs a {side} line "
+                          "marked programme: true (weeks x time-related preliminaries per week)"))
+        if a.get("meets_spec") not in MEETS:
+            e.append(("meets_spec", f"meets_spec must be one of {MEETS} (detail goes in meets_spec_note)"))
+        cs = a.get("compliance_status")
+        if cs not in COMPLIANCE_V2:
+            e.append(("compliance", f"compliance_status must be one of {COMPLIANCE_V2}"))
+        elif cs == "Evidence supports":
+            refs = a.get("compliance_refs") or []
+            if not refs or not all(isinstance(r, dict) and r.get("doc") and (r.get("clause") or r.get("page")) and r.get("quote") for r in refs):
+                e.append(("compliance", "'Evidence supports' needs compliance_refs [{doc, clause|page, quote}] copied verbatim "
+                          "from the standards library or a report (never from memory)"))
+        elif cs == "Technical verification pending" and not (a.get("consultant") or {}).get("who"):
+            e.append(("compliance", "'Technical verification pending' needs consultant {who, question}"))
+        for k, allowed in (("whole_of_life", WOL), ("end_user", END_USER)):
+            x = a.get(k)
+            if not isinstance(x, dict) or x.get("effect") not in allowed or not x.get("note"):
+                e.append((k, f"{k} {{effect: one of {allowed}, note}} is required"))
+        ko = a.get("knock_on")
+        if not isinstance(ko, list) or (not ko and not a.get("knock_on_note")):
+            e.append(("knock_on", "knock_on [{trade, effect, finding_id?}] is required; if none, [] and knock_on_note saying what was checked"))
+        dl = a.get("deadline")
+        if not isinstance(dl, dict) or dl.get("stage") not in STAGES:
+            e.append(("deadline", f"deadline {{stage: one of {STAGES}, note}} is required"))
+        if a.get("status_key") == "Possible" and not ((a.get("consultant") or {}).get("who") and (a.get("consultant") or {}).get("question")):
+            e.append(("consultant", "a Possible item needs consultant {who, question}: who must confirm what"))
+    else:
+        ex = a.get("exposure") or {}
+        if ex.get("base") is not None and ex.get("probability") not in PROBABILITY:
+            e.append(("probability", f"exposure.probability must be one of {PROBABILITY}"))
+        if a.get("type") == "Scope gap":
+            bs = a.get("boq_search")
+            if not isinstance(bs, dict) or not bs.get("terms") or "hits" not in bs or not bs.get("note"):
+                e.append(("boq_search", "a scope gap needs boq_search {terms, hits (rows found, incl. 'Incl' lines), note "
+                          "saying why the hits don't cover it} from 've.py boq search'"))
+    # constraints (both kinds)
+    if constraint_ids is not None:
+        cl = a.get("constraints")
+        if not isinstance(cl, list) or (not cl and not a.get("constraints_note")):
+            e.append(("constraints", "constraints [{id, effect}] from constraints.json is required; if none apply, [] and constraints_note"))
+        else:
+            for x in cl:
+                if not isinstance(x, dict) or x.get("id") not in constraint_ids or x.get("effect") not in CON_EFFECTS:
+                    e.append(("constraints", f"constraint entry {x} needs an id from constraints.json and effect one of {CON_EFFECTS}")); break
+            if opp and any(isinstance(x, dict) and x.get("effect") in ("Changes - approval needed", "Breaks") for x in cl) \
+                    and a.get("contract_status") != "Departure required":
+                e.append(("constraints", "it changes or breaks a constraint: contract_status must be 'Departure required'"))
+    # measurement and verification (priced items)
+    if val is not None and abs(val) >= QTY_CHECK_MIN:
+        q = a.get("qty_check")
+        if not isinstance(q, dict) or q.get("method") not in QTY_METHODS or not q.get("note") or (q.get("method") != "Not possible" and not q.get("ref")):
+            e.append(("qty_check", f"priced at ${QTY_CHECK_MIN:,} or more: qty_check {{method: one of {QTY_METHODS}, ref (sheet/page), note}} is required"))
+        elif q.get("method") == "Not possible" and a.get("confidence") == "High":
+            e.append(("qty_check", "quantity not checked against the drawings: confidence can't be High"))
+    if val is not None or a.get("client_option"):
+        v = a.get("verification")
+        if not isinstance(v, dict) or v.get("result") not in VERIFY or not v.get("checks") or not v.get("date"):
+            e.append(("verification", "a priced item needs verification {date, result: Confirmed|Corrected|Rejected, checks [...], note} "
+                      "from an independent verifier (docs/ve.md, Verify)"))
+        elif v["result"] == "Rejected":
+            e.append(("verification", "the verifier rejected it: withdraw it (withdrawn_by_review) or rework and re-verify"))
+    return e
+
+
+ROW_RX = re.compile(r"\brows?\s+(\d{2,6})(?:\s*(?:-|–|to)\s*(\d{2,6}))?", re.I)
+ADJ_RX = re.compile(r"adjust|less|plus|minus|%|\bx\s*\d|×|discount|factor|average|comparable|similar|benchmark|"
+                    r"pro.?rata|share|part of|portion|derived|from row|excl|incl|sum of|total|apportion|split|per |assum|[+,/&]|\band\b|\bto\b", re.I)
+
+
+def cited_rows(src):
+    """Every BOQ row named in a source string: 'row 10', 'rows 9551 (16) + 9752 (1)', 'rows 10155-10362'.
+    Parenthesised notes, dollar amounts and quantities with units are not rows."""
+    m = re.search(r"\brows?\b", str(src or ""), re.I)
+    if not m:
+        return set()
+    t = re.sub(r"\([^)]*\)|\$[\d,.]+[kKmM]?|\d[\d,.]*\s*(?:m2|m3|m\b|mm|no\b|nr\b|%|kg|t\b|item|wk|week|lm|ea\b)", " ", src[m.end():])
+    t = re.split(r"[;:]|\b(?:at|x|×|less|plus|of|per)\b", t, maxsplit=1)[0]
+    out = set()
+    for lo, hi in re.findall(r"\b(\d{2,6})\b(?:\s*(?:-|–|to)\s*(\d{2,6})\b)?", t):
+        out.add(int(lo))
+        if hi:
+            out.add(int(hi))
+    return out
+
+
+def boq_crosscheck(findings, boq):
+    """Every BOQ row a finding cites must exist and be a priced leaf; a line whose rate (or quantity)
+    source cites exactly one row with no adjustment must match that row (rate within 1%, quantity no more
+    than the row's). Catches mistyped rows, headings cited as prices and mislabelled lines."""
+    rows = {r["row"]: r for r in boq["rows"]}
+    errs = []
+    for f in findings:
+        a = f.get("ai", f)
+        if a.get("withdrawn_by_review"):
+            continue
+        fid = f.get("id") or a.get("id")
+        cited = set()
+        for ev in a.get("evidence") or []:
+            if not re.search(r"boq|costx|bill of quant", str(ev.get("doc", "")), re.I):
+                continue
+            for lo, hi in re.findall(r"(\d{2,6})(?:\s*(?:-|–|to)\s*(\d{2,6}))?", str(ev.get("row") or "")):
+                cited.add(int(lo)); hi and cited.add(int(hi))
+        for side, ln in _lines(a):
+            for key in ("rate_source", "qty_source"):
+                src = str(ln.get(key) or "")
+                if not re.search(r"boq|row", src, re.I):
+                    continue
+                m = ROW_RX.findall(src)
+                cited |= cited_rows(src)
+                if len(m) != 1 or m[0][1] or ADJ_RX.search(src):
+                    continue
+                r = rows.get(int(m[0][0]))
+                if not r or r.get("role") != "leaf":
+                    continue                     # reported below
+                if key == "rate_source" and ln.get("rate") is not None and r.get("rate"):
+                    if abs(abs(float(ln["rate"])) - abs(r["rate"])) > max(0.01 * abs(r["rate"]), 0.01):
+                        errs.append(f"{fid}: {side} line '{str(ln.get('desc'))[:40]}' rate {ln['rate']} doesn't match BOQ row {r['row']} rate {r['rate']} "
+                                    "(say how it was adjusted in rate_source, or correct it)")
+                if key == "qty_source" and ln.get("qty") is not None and r.get("qty") and side in ("baseline",):
+                    if float(ln["qty"]) > r["qty"] * 1.01 + 0.01:
+                        errs.append(f"{fid}: baseline quantity {ln['qty']} is more than BOQ row {r['row']} holds ({r['qty']})")
+        for n in sorted(cited):
+            r = rows.get(n)
+            if not r:
+                errs.append(f"{fid}: cites BOQ row {n}, which isn't in the BOQ")
+            elif r.get("role") not in ("leaf", "heading", "total"):
+                errs.append(f"{fid}: BOQ row {n} has role {r.get('role')}")
+    return errs
+
+
+def validate_constraints(cons):
+    errs, ids = [], set()
+    for c in cons.get("constraints", []):
+        cid = c.get("id")
+        if not cid or cid in ids:
+            errs.append(f"constraint {cid}: missing or duplicate id")
+        ids.add(cid)
+        if c.get("type") not in CON_TYPES:
+            errs.append(f"constraint {cid}: type must be one of {CON_TYPES}")
+        s = c.get("source") or {}
+        if not (s.get("doc") and (s.get("page") or s.get("clause") or s.get("sheet"))):
+            errs.append(f"constraint {cid}: source needs doc and page/clause/sheet")
+        if not c.get("text"):
+            errs.append(f"constraint {cid}: text (verbatim) is required")
+    return errs, ids
+
+
+def validate_coverage_v2(job, cov, findings):
+    errs, warns = [], []
+    ids = {f.get("id") for f in findings}
+    dp = {x.get("q"): x for x in cov.get("design_pass") or [] if isinstance(x, dict)}
+    for q, text in DESIGN_QUESTIONS.items():
+        x = dp.get(q)
+        if not x or x.get("outcome") not in DESIGN_OUTCOMES:
+            errs.append(f"design pass {q} ('{text}') needs an outcome: one of {DESIGN_OUTCOMES}")
+        elif x["outcome"] == "Finding raised" and not (x.get("finding_ids") and all(i in ids for i in x["finding_ids"])):
+            errs.append(f"design pass {q}: 'Finding raised' must list existing finding_ids")
+        elif x["outcome"] != "Finding raised" and not x.get("note"):
+            errs.append(f"design pass {q}: say what was checked (note)")
+    inp = cov.get("inputs") or {}
+    for k, text in INPUT_TYPES.items():
+        x = inp.get(k) or {}
+        if x.get("status") not in INPUT_STATUS:
+            errs.append(f"input '{k}' ({text}) needs status one of {INPUT_STATUS} (run 've.py intake {job}' and ask for what's missing)")
+    lib = json.loads(LIB.read_text()) if LIB.exists() else {"rules": []}
+    own = sum(1 for r in lib["rules"] if r.get("source_job") == job)
+    bm = cov.get("benchmark")
+    if bm not in ("blind", "open-book"):
+        errs.append("coverage.benchmark must be 'blind' or 'open-book'")
+    elif own and bm == "blind" and not cov.get("excluded_own_rules"):
+        errs.append(f"the library holds {own} rules learnt from {job}'s own VM register: this run is 'open-book', not blind")
+    dh = cov.get("data_handling") or {}
+    if "boq_used" not in dh:
+        errs.append("coverage.data_handling {boq_used, approval} is required")
+    elif dh.get("boq_used") and str(dh.get("approval", "")).strip().lower() in ("", "pending", "none"):
+        warns.append("a Confidential BOQ was used and no Approved AI Tools Register decision is recorded (coverage.data_handling.approval)")
+    return errs, warns
+
+
 def validate_rules(rules, finding_ids=()):
     """A rule outcome is a claim. 'Reviewed, no finding' and 'Not applicable' need the rule's own
     evidence; 'finding raised' must name findings that exist. Untested rules say so."""
@@ -504,7 +829,7 @@ def validate_rules(rules, finding_ids=()):
     return errs
 
 
-def trade_coverage(job, findings, cov=None, share=TRADE_SHARE):
+def trade_coverage(job, findings, cov=None, share=TRADE_SHARE, protocol=1):
     """Every BOQ trade above `share` of the leaf total needs a finding (evidence citing one of its
     rows) or a reasoned entry in coverage.json 'trades'. Returns (table, errors)."""
     p = vedir(job) / "boq.json"
@@ -525,15 +850,103 @@ def trade_coverage(job, findings, cov=None, share=TRADE_SHARE):
                     by_trade.setdefault(t, set()).add(f.get("id") or a.get("id"))
     reviewed = (cov or {}).get("trades") or {}
     table, errs = [], []
+    cum = 0.0
     for t, v in sorted(b["reconciliation"]["trades"].items(), key=lambda kv: -kv[1]["amount"]):
         pct = v["amount"] / total
+        top = cum < TOP_TRADES_SHARE; cum += pct
         fs = sorted(by_trade.get(t, []))
         rv = reviewed.get(t) or {}
         state = "finding" if fs else (rv.get("status") or "")
         table.append({"trade": t, "amount": v["amount"], "share": round(pct * 100, 2), "findings": fs, "review": state, "note": rv.get("note", "")})
         if pct >= share and not fs and not (rv.get("status") and rv.get("note")):
             errs.append(f"trade '{t}' ({pct*100:.1f}% of cost) has no finding and no reviewed entry in coverage.json 'trades'")
+        if protocol >= 2 and top and int(rv.get("passes") or 0) < 2:
+            errs.append(f"trade '{t}' is in the top {int(TOP_TRADES_SHARE*100)}% of cost: it needs two independent review passes "
+                        "(coverage.json trades[t].passes = 2) because single runs miss different things")
     return table, errs
+
+
+def rank(findings):
+    """The shortlist: live, priced, counted opportunities that aren't overlap alternatives, ordered by
+    net x likelihood (Probable 0.8, Possible 0.4), halved if it needs a departure. Top risks by
+    exposure x probability. Implementation and programme costs are already inside net."""
+    skip = overlap_alternatives(findings)
+    pw = {"Low": 0.2, "Medium": 0.5, "High": 0.8}
+    opps, risks = [], []
+    for f in findings:
+        a, u = f.get("ai", f), f.get("user", {})
+        if not _live(f) or f.get("id") in skip:
+            continue
+        v = _value(f)
+        if v is None:
+            continue
+        if a.get("kind") == "risk":
+            risks.append({"id": f["id"], "score": round(v * pw.get((a.get("exposure") or {}).get("probability"), 0.5), 2)})
+            continue
+        key = u.get("status_key", a.get("status_key"))
+        if a.get("client_option") or key not in LIKELIHOOD or v <= 0:
+            continue
+        sc = v * LIKELIHOOD[key] * (0.5 if a.get("contract_status") == "Departure required" else 1.0)
+        opps.append({"id": f["id"], "score": round(sc, 2), "deadline": (a.get("deadline") or {}).get("stage", "")})
+    opps.sort(key=lambda x: -x["score"]); risks.sort(key=lambda x: -x["score"])
+    return {"shortlist": opps[:SHORTLIST], "top_risks": risks[:10]}
+
+
+def source_fingerprints(job):
+    """What the run read: each restored file's sha256 (source_manifest.json) and the BOQ's hash."""
+    out = {}
+    mp = ROOT / "projects" / job / "output" / "source_manifest.json"
+    if mp.exists():
+        for r in json.loads(mp.read_text()).get("restored", []):
+            out[r.get("local") or r.get("path")] = r.get("sha256")
+    bp = vedir(job) / "boq.json"
+    if bp.exists():
+        out["BOQ"] = json.loads(bp.read_text()).get("sha12")
+    return out
+
+
+def protocol_of(d):
+    return int((d.get("run") or {}).get("protocol") or 1)
+
+
+def full_check(job, d):
+    """All checks. Protocol-2 rules are errors on a protocol-2 run; on an older run they are
+    reported as gaps (counts by check), so the register still publishes with the gap shown."""
+    fs = [normalise(f) for f in d.get("findings", [])]
+    proto = protocol_of(d)
+    errs, warns, gaps = validate(fs), [], {}
+    ids = {f.get("id") for f in fs}
+    rp, cp = vedir(job) / "rules.json", vedir(job) / "coverage.json"
+    if rp.exists():
+        errs += validate_rules(json.loads(rp.read_text()).get("outcomes", []), ids)
+    cov = json.loads(cp.read_text()) if cp.exists() else {}
+    _, terrs = trade_coverage(job, fs, cov, protocol=proto)
+    errs += terrs
+    bp = vedir(job) / "boq.json"
+    if bp.exists():
+        errs += boq_crosscheck(fs, json.loads(bp.read_text()))
+    conp = ROOT / "projects" / job / "output" / "constraints.json"
+    cids = None
+    v2 = []
+    if conp.exists():
+        cerrs, cids = validate_constraints(json.loads(conp.read_text()))
+        v2 += [("constraints_file", x) for x in cerrs]
+    else:
+        v2.append(("constraints_file", f"projects/{job}/output/constraints.json is missing: build the constraints register first"))
+        cids = set()
+    for f in fs:
+        v2 += [(k, f"{f.get('id')}: {m}") for k, m in validate_v2(f, cids)]
+    cerr, warns = validate_coverage_v2(job, cov, fs)
+    v2 += [("coverage", x) for x in cerr]
+    if proto >= 2:
+        errs += [m for _, m in v2]
+    else:
+        for k, _ in v2:
+            gaps[k] = gaps.get(k, 0) + 1
+        if v2:
+            warns.append(f"made under protocol {proto}: {len(v2)} protocol-2 gaps ({', '.join(f'{k} {n}' for k, n in sorted(gaps.items()))}); "
+                         "they block publishing once run.protocol is 2")
+    return fs, errs, warns, gaps, v2
 
 
 def load_findings(job):
@@ -545,20 +958,14 @@ def load_findings(job):
 
 def cmd_check(a):
     d = load_findings(a.job)
-    fs = d.get("findings", [])
-    errs = validate(fs)
+    fs, errs, warns, gaps, v2 = full_check(a.job, d)
     for f in fs:
         f["calc"] = finding_calc(f)
-    pk = package(fs, d.get("shared_costs"))
-    mt = maturity_totals(fs)
-    ids = {f.get("id") for f in fs}
-    rp, cp = vedir(a.job) / "rules.json", vedir(a.job) / "coverage.json"
-    if rp.exists():
-        errs += validate_rules(json.loads(rp.read_text()).get("outcomes", []), ids)
-    cov = json.loads(cp.read_text()) if cp.exists() else {}
-    _, terrs = trade_coverage(a.job, fs, cov)
-    errs += terrs
-    print(json.dumps({"findings": len(fs), "errors": errs, "package": pk, "maturity": mt}, indent=1))
+    out = {"findings": len(fs), "protocol": protocol_of(d), "errors": errs, "warnings": warns, "protocol2_gaps": gaps,
+           "package": package(fs, d.get("shared_costs")), "maturity": maturity_totals(fs), **rank(fs)}
+    if a.gaps:
+        out["protocol2_gap_list"] = [m for _, m in v2]
+    print(json.dumps(out, indent=1))
     if errs:
         sys.exit(1)
 
@@ -568,8 +975,7 @@ def cmd_publish(a):
     owners, written on the page) is copied back unchanged and the write is pinned with if_version.
     Pass --hub-dir with an ArtifactData list of ve/<job>/findings saved there, so versions are pinned."""
     d = load_findings(a.job)
-    fs = d.get("findings", [])
-    errs = validate(fs)
+    fs, errs, warns, gaps, _ = full_check(a.job, d)
     if errs:
         sys.exit("fix findings.json first:\n  " + "\n  ".join(errs))
     existing = {}
@@ -606,7 +1012,9 @@ def cmd_publish(a):
     head = {"updatedAt": now(), "last_run": d.get("run", {}), "counts": {
                 "opportunities": sum(1 for f in fs if f.get("kind") == "opportunity"),
                 "risks": sum(1 for f in fs if f.get("kind") == "risk")},
-            "maturity": maturity_totals(fs), "package": package(fs, d.get("shared_costs"))}
+            "maturity": maturity_totals(fs), "package": package(fs, d.get("shared_costs")),
+            "protocol": protocol_of(d), "protocol2_gaps": gaps, "warnings": warns,
+            "alternatives": sorted(overlap_alternatives(fs)), "sources": source_fingerprints(a.job), **rank(fs)}
     hp = out / "_head.json"; hp.write_text(json.dumps(head))
     writes.append({"op": "update" if a.head_exists else "set", "collection": "ve", "doc_id": a.job, "file_path": str(hp)})
     for name in ("coverage", "rules"):
@@ -644,7 +1052,8 @@ def rules_add(path, out=LIB):
                              "row": None, "raw_source": x, "raw_text": text, "review_question": x.get("check", ""),
                              "discipline": x.get("discipline", ""), "tags": x.get("tags", []), "applicability": x.get("applies_when", ""),
                              "evidence_needed": x.get("check", ""), "cost_mechanism": x.get("benefit", ""), "constraints": x.get("constraints", ""),
-                             "specialist": x.get("specialist", ""), "duplicate_of": None, "incomplete": False, "origin": "register"})
+                             "specialist": x.get("specialist", ""), "duplicate_of": None, "incomplete": False, "origin": "register",
+                             "source_job": new.get("source_job", "")})
         added += 1
     lib["records"] = len(lib["rules"]); lib["distinct"] = sum(1 for r in lib["rules"] if not r["duplicate_of"])
     lib["per_sheet"]["(learnt from VM registers)"] = sum(1 for r in lib["rules"] if r.get("origin") == "register")
@@ -675,6 +1084,10 @@ def _cols(s):
 
 
 def cmd_boq(a):
+    if a.action == "search":
+        return cmd_boq_search(a)
+    if a.action == "rows":
+        return cmd_boq_rows(a)
     if a.action == "import":
         out = boq_import(a.job, a.path, a.sheet, _cols(a.cols), a.header_row, a.total)
         print(json.dumps(out["reconciliation"], indent=1, default=str))
@@ -683,13 +1096,173 @@ def cmd_boq(a):
         print(json.dumps(b["reconciliation"], indent=1, default=str))
 
 
+def cmd_boq_search(a):
+    """Search every BOQ row (incl. 'Incl', N/A and zero lines) for terms, before calling scope 'not priced'."""
+    b = json.loads((vedir(a.job) / "boq.json").read_text())
+    rx = re.compile(a.path, re.I)
+    hits = [r for r in b["rows"] if rx.search(" ".join(str(r.get(k) or "") for k in ("desc", "note", "element", "code")))]
+    for r in hits:
+        print(f"row {r['row']:>6}  {r.get('role',''):7} {r.get('status',''):22} {r.get('trade','')[:18]:18} {str(r.get('desc'))[:70]}")
+    print(f"{len(hits)} rows match /{a.path}/. Record them in boq_search {{terms, hits, note}}.")
+
+
+def cmd_boq_rows(a):
+    b = json.loads((vedir(a.job) / "boq.json").read_text())
+    rows = {r["row"]: r for r in b["rows"]}
+    for n in re.findall(r"\d+", a.path or ""):
+        r = rows.get(int(n))
+        print(json.dumps(r, default=str) if r else f"row {n}: not in the BOQ")
+
+
+def cmd_intake(a):
+    """Which VE inputs the job has (from the sheet index and restored files), and what to ask for."""
+    out = ROOT / "projects" / a.job / "output"
+    names = []
+    si = out / "sheet-index.json"
+    if si.exists():
+        j = json.loads(si.read_text())
+        rows = j if isinstance(j, list) else j.get("sheets", [])
+        names += [" ".join(str(r.get(k) or "") for k in ("file", "title", "number", "drawing_no")) for r in rows if isinstance(r, dict)]
+    for sub in ("drawings", "reports", "pricing"):
+        d = ROOT / "projects" / a.job / sub
+        if d.exists():
+            names += [str(p.relative_to(d.parent)) for p in d.rglob("*") if p.is_file()]
+    if (vedir(a.job) / "boq.json").exists():
+        names.append("pricing/boq.json (imported)")
+    blob = "\n".join(names).lower()
+    hints = {"boq": r"pricing/|boq|estimate|costx", "arch_ga": r"architect|general arrangement|floor plan|\bga\b",
+             "finishes": r"finish|ff&e|tile schedule|\bt-\d", "joinery": r"joinery", "door_window": r"door|window|glaz",
+             "structural": r"structur|\bs-\d", "civil": r"civil|stormwater|\bc-\d", "landscape": r"landscape|planting",
+             "electrical": r"electrical|lighting|single.?line|\be-\d", "mechanical": r"mechanical|\bm-\d",
+             "hydraulic": r"hydraulic|fire services|sprinkler|\bh-\d", "specs": r"specification|\bspec\b",
+             "da": r"consent|\bda\b|condition", "reports": r"reports/", "brief": r"brief", "tender": r"clarification|qualification|tender"}
+    for k, text in INPUT_TYPES.items():
+        seen = bool(re.search(hints[k], blob))
+        print(f"{'found  ' if seen else 'MISSING'}  {k:12} {text}")
+    print("\nAsk the user for the MISSING inputs before the scan (hub Drawings tab), then record each in coverage.json "
+          "inputs {key: {status: Present|Requested|Not available, ref|note}}.")
+
+
+def cmd_verify_pack(a):
+    """One file per priced finding for an independent verifier: the finding and the text of every BOQ row it cites."""
+    d = load_findings(a.job)
+    bp = vedir(a.job) / "boq.json"
+    rows = {r["row"]: r for r in json.loads(bp.read_text())["rows"]} if bp.exists() else {}
+    want = set(a.ids.split(",")) if a.ids else None
+    od = ROOT / ".tmp" / "ve" / "verify" / a.job; od.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for f in d.get("findings", []):
+        a2 = f.get("ai", f)
+        if a2.get("withdrawn_by_review") or (want and f["id"] not in want):
+            continue
+        if not want and _value(f) is None and not a2.get("client_option"):
+            continue
+        cited = set()
+        for ev in a2.get("evidence") or []:
+            cited |= {int(x) for x in re.findall(r"\d{2,6}", str(ev.get("row") or ""))}
+        for _, ln in _lines(a2):
+            for k in ("rate_source", "qty_source"):
+                for lo, hi in ROW_RX.findall(str(ln.get(k) or "")):
+                    cited.add(int(lo)); hi and cited.add(int(hi))
+        pack = {"finding": f, "calc": finding_calc(f), "boq_rows": [rows[r] for r in sorted(cited) if r in rows][:60]}
+        (od / f"{f['id']}.json").write_text(json.dumps(pack, indent=1, default=str)); n += 1
+    print(f"{n} verification packs in {od} (git-ignored; Confidential). Brief: docs/ve.md, Verify.")
+
+
+def cmd_stale(a):
+    """Findings whose cited sources changed since the run (new drawing revision or a new BOQ)."""
+    d = load_findings(a.job)
+    then = (d.get("run") or {}).get("sources") or {}
+    now_ = source_fingerprints(a.job)
+    changed = {k for k in set(then) | set(now_) if then.get(k) != now_.get(k)}
+    if not then:
+        print("this run recorded no source fingerprints (run.sources); record them with 've.py stamp'"); return
+    if not changed:
+        print("no source has changed since the run"); return
+    print("changed: " + ", ".join(sorted(changed)))
+    stems = {pathlib.Path(k).stem.split(" [")[0].lower() for k in changed if k != "BOQ"}
+    hit = []
+    for f in d.get("findings", []):
+        a2 = f.get("ai", f)
+        docs = " ".join(str(e.get("doc", "")) for e in a2.get("evidence") or []).lower()
+        if ("BOQ" in changed and re.search(r"boq|costx", docs)) or any(s and s in docs for s in stems):
+            hit.append(f["id"])
+    print(f"{len(hit)} findings cite a changed source and need re-checking (set needs_review): " + ", ".join(hit))
+
+
+def cmd_stamp(a):
+    d = load_findings(a.job)
+    d.setdefault("run", {})["sources"] = source_fingerprints(a.job)
+    (vedir(a.job) / "findings.json").write_text(json.dumps(d, indent=1))
+    print(f"recorded {len(d['run']['sources'])} source fingerprints in run.sources")
+
+
+def _hub_findings(job, hub_dir):
+    hd = ROOT / hub_dir / "ve" / job / "findings"
+    out = []
+    for p in sorted(hd.glob("*.json")) if hd.exists() else []:
+        j = json.loads(p.read_text()); j = j.get("data") or j
+        out.append((p.stem, j.get("ai") or {}, j.get("user") or {}))
+    return out
+
+
+def cmd_precision(a):
+    """The team's grading of Claude's items (hub: Your decision, Team grade): how many are useful."""
+    g = {}
+    by_reason = {}
+    for fid, ai, u in _hub_findings(a.job, a.hub_dir):
+        k = u.get("grade")
+        if k:
+            g[k] = g.get(k, 0) + 1
+            if k == "Reject" and u.get("grade_reason"):
+                by_reason.setdefault(u["grade_reason"], []).append(fid)
+    n = sum(g.values())
+    if not n:
+        print("no items graded yet: ask the team to grade at least 30 (hub, Value engineering, item, Team grade)"); return
+    useful = g.get("Accept", 0) + g.get("Accept with changes", 0)
+    print(json.dumps({"graded": n, "grades": g, "useful_share": round(useful / n, 3),
+                      "new_to_team_share": round(sum(v for k, v in g.items() if k != "Already known" and k != "Reject") / n, 3),
+                      "reject_reasons": by_reason}, indent=1))
+
+
+def cmd_calibration(a):
+    """Claude estimates against the quotes or actuals the team recorded (user.actual_net): % error by trade.
+    Writes ve/calibration.json (percentages only, no prices) so the next estimate can be adjusted."""
+    rows = []
+    for fid, ai, u in _hub_findings(a.job, a.hub_dir):
+        act = u.get("actual_net")
+        if act in (None, "") or not ai.get("estimate"):
+            continue
+        est = (ai.get("calc") or {}).get("net") if ai.get("kind") != "risk" else (ai.get("exposure") or {}).get("base")
+        if not est:
+            continue
+        rows.append({"id": fid, "trade": ai.get("trade", ""), "confidence": ai["estimate"].get("confidence"),
+                     "error_pct": round((float(est) - float(act)) / abs(float(act)) * 100, 1) if float(act) else None})
+    by = {}
+    for r in rows:
+        if r["error_pct"] is not None:
+            by.setdefault(r["trade"], []).append(r["error_pct"])
+    summary = {t: {"n": len(v), "mean_error_pct": round(sum(v) / len(v), 1)} for t, v in by.items()}
+    cp = ROOT / "ve" / "calibration.json"
+    allc = json.loads(cp.read_text()) if cp.exists() else {}
+    allc[a.job] = {"updated": now(), "by_trade": summary, "items": len(rows)}
+    cp.write_text(json.dumps(allc, indent=1))
+    print(json.dumps(allc[a.job], indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("rules"); s.add_argument("action", choices=["import", "show", "add"]); s.add_argument("path", nargs="?"); s.set_defaults(f=cmd_rules)
-    s = sub.add_parser("boq"); s.add_argument("action", choices=["import", "summary"]); s.add_argument("job"); s.add_argument("path", nargs="?")
+    s = sub.add_parser("boq"); s.add_argument("action", choices=["import", "summary", "search", "rows"]); s.add_argument("job"); s.add_argument("path", nargs="?")
     s.add_argument("--sheet"); s.add_argument("--cols"); s.add_argument("--header-row", type=int); s.add_argument("--total", type=float); s.set_defaults(f=cmd_boq)
-    s = sub.add_parser("check"); s.add_argument("job"); s.set_defaults(f=cmd_check)
+    s = sub.add_parser("check"); s.add_argument("job"); s.add_argument("--gaps", action="store_true", help="list every protocol-2 gap"); s.set_defaults(f=cmd_check)
+    s = sub.add_parser("intake"); s.add_argument("job"); s.set_defaults(f=cmd_intake)
+    s = sub.add_parser("verify-pack"); s.add_argument("job"); s.add_argument("--ids"); s.set_defaults(f=cmd_verify_pack)
+    s = sub.add_parser("stale"); s.add_argument("job"); s.set_defaults(f=cmd_stale)
+    s = sub.add_parser("stamp"); s.add_argument("job"); s.set_defaults(f=cmd_stamp)
+    for name, fn in (("precision", cmd_precision), ("calibration", cmd_calibration)):
+        s = sub.add_parser(name); s.add_argument("job"); s.add_argument("--hub-dir", default=".tmp/ve-hub"); s.set_defaults(f=fn)
     s = sub.add_parser("coverage"); s.add_argument("job"); s.set_defaults(f=cmd_coverage)
     s = sub.add_parser("publish"); s.add_argument("job"); s.add_argument("--hub-dir", default=".tmp/ve-hub")
     s.add_argument("--head-exists", action="store_true"); s.set_defaults(f=cmd_publish)

@@ -123,8 +123,8 @@ workings:
 
 Every finding has four plain lines (owner's direction 09/12/2026), and `ve.py check` rejects an item without them:
 
-- `money`: "Saving about $1.45M (BOQ row 10566 deleted)", "Risk about $117k,
-  range $0–$234k", or "Not priced: needs <who/what>".
+- `money`: "Saving about $250k (BOQ row 1234 deleted)", "Risk about $80k,
+  range $0–$160k", or "Not priced: needs <who/what>".
 - `what`: shown as **Saving details** on an opportunity (what changes, where, and
   why it costs less) and **What's not covered** on a risk (what the pricing misses
   and why it matters). 1 to 3 short sentences, with BOQ rows and document pages
@@ -135,100 +135,154 @@ Every finding has four plain lines (owner's direction 09/12/2026), and `ve.py ch
 
 The `title` starts with the money: "Saving about $40k: balcony fabric is
 over-measured", "Risk not priced: acid sulfate soil treatment has no price",
-"Client option, saving about $6.1M: delete Building A", "Withdrawn: ...". Round
+"Client option, saving about $2.0M: delete one building", "Withdrawn: ...". Round
 under $100k to the nearest $1k, above that to two significant figures.
 
 ## Where things live (hub database)
 
 | Path | Written by | Holds |
 |---|---|---|
-| `ve/<job>` | page (`settings`: target, baseline, baseline_location, margin_pct, lump_sum, must_not_change, notes), session (`last_run`, `counts`, `maturity`, `package`) | inputs from Review inputs; last run summary |
-| `ve/<job>/findings/<id>` | session writes `ai`; page writes `user` | one finding. **A run never changes `user`** (decision, realisation, status_key, owner, notes, selected) |
+| `ve/<job>` | page (`settings`: target, baseline, baseline_location, margin_pct, prelims_week, lump_sum, must_not_change, notes), session (`last_run`, `counts`, `maturity`, `package`, `protocol`, `protocol2_gaps`, `shortlist`, `top_risks`, `alternatives`, `sources`) | inputs from Review inputs; last run summary |
+| `ve/<job>/findings/<id>` | session writes `ai`; page writes `user` | one finding. **A run never changes `user`** (decision, realisation, status_key, owner, notes, selected, grade, grade_reason, actual_net) |
 | `ve/<job>/ideas/<id>` | page (Add idea); session sets `status`, `finding_id` | the user's own ideas |
 | `ve/<job>/coverage/_summary` | session | `areas` [{area, status, note}], `trades` {BOQ trade: {status, note}}, `rule_outcomes` {outcome: n}, `gaps` [...], `sources` [{doc, revision, note}], `boq` {file, reconciles} |
 
 Working files: `projects/<job>/output/ve/` (`findings.json`, `boq.json`,
 `coverage.json`, `rules.json`), git-ignored.
 
+## Protocol 2 (owner's direction 09/12/2026, after the critical review)
+
+A run sets `run.protocol: 2` in `findings.json`. `ve.py check` then refuses to publish until
+everything below is in place. Registers made earlier (Kingy runs 1 and 2) are protocol 1: the
+same checks run and are reported as **gaps** (counts on the hub), not errors.
+
+| Gap it closes | What every item (or the run) must now carry |
+|---|---|
+| Overlaps counted twice | Totals count one item per `overlap_group` (the one marked `dependencies.lead`, else the largest). The others show as "alternatives", never added in |
+| Savings without the cost of making the change | `cost.implementation` on every opportunity: redesign, re-certification, approvals, re-testing. A genuine nil is one explicit zero line saying why |
+| Time ignored | `programme {effect_weeks (+ delay / - saving), critical_path, note}`. A critical-path change needs a line marked `programme: true` (weeks x time-related preliminaries per week) in `implementation` (delay) or `programme_benefit` (saving) |
+| Mixed cost bases | `cost.basis`: BOQ rate (as priced) / BOQ rate, adjusted / Subcontract quote / Market price, installed / Market price, supply only + labour added / Mixed. Supply prices need labour, delivery and GST treatment stated in `rate_source` |
+| BOQ rows never checked | Automatic: every cited row must exist; a line citing one row with no adjustment must match its rate (within 1%) and not exceed its quantity. Say the adjustment in `rate_source` ("row 9564 rate plus 20% for ...") |
+| Compliance asserted, never checked | `compliance_status`: Evidence supports / Technical verification pending / Does not satisfy / Not affected. "Evidence supports" needs `compliance_refs [{doc, clause or page, quote}]`, copied verbatim from `standards/` (`standards.py search`) or a report, never from memory. `meets_spec` is one of Yes / Yes, subject to approval / No - departure / Unknown - needs verification / Not applicable, with detail in `meets_spec_note` |
+| No constraints register | `projects/<job>/output/constraints.json` before any idea (see Constraints). Every item lists `constraints [{id, effect}]`, effect Not affected / Kept / Changes - approval needed / Breaks; changes or breaks force `contract_status: Departure required` |
+| Cost cutting, not value | `whole_of_life {effect Lower/Same/Higher/Unknown, note}` (maintenance, durability, replacement) and `end_user {effect None/Minor/Significant/Unknown, note}` (residents, operator, staff) |
+| Knock-on effects missed | `knock_on [{trade, effect, finding_id}]`, or `[]` with `knock_on_note` saying what was checked |
+| Scope risks are opinion | `exposure.probability` Low/Medium/High. A "Scope gap" needs `boq_search {terms, hits, note}` from `ve.py boq search`, which also finds Incl, N/A and zero lines |
+| BOQ quantities reused unchecked | Any item worth $50k or more: `qty_check {method: Printed dimension / Take-off (confirmed scale) / Schedule / BOQ quantity checked against drawings / Not possible, ref, note}`. "Not possible" caps confidence below High |
+| Self-checked items | `verification {date, result Confirmed/Corrected/Rejected, checks, note}` on every priced item and client option, from an independent verifier (see Verify). Rejected items are withdrawn or reworked |
+| 227 items, no order | `deadline {stage, note}` (the last stage the idea is still worth doing) on every opportunity; the hub's **Shortlist** shows the top 20 by net x likelihood (Probable 0.8, Possible 0.4), halved when a departure is needed |
+| "Possible" with no owner | Every Possible item names `consultant {who, question}` |
+| Confidence spelt seven ways | `confidence` is High / Moderate / Low (Medium is folded into Moderate) |
+| Whole-building ideas missed | The design-level pass (below), recorded in `coverage.json design_pass` |
+| Schedules missing, products guessed | `ve.py intake <job>` lists the 16 input types; ask for the missing ones before the scan, record each in `coverage.json inputs {key: {status Present/Requested/Not available, ref or note}}` |
+| One run misses what another finds | Trades making up the first 60% of BOQ value get two independent review passes (`coverage.json trades[t].passes = 2`), merged before verification |
+| Open-book runs reported as blind | `coverage.json benchmark: blind | open-book`; the check refuses "blind" when the library holds rules learnt from this job (`source_job`) |
+| Confidential data | `coverage.json data_handling {boq_used, approval}`: where the Approved AI Tools Register decision is recorded. A warning shows on every check until it is |
+| Stale findings | `ve.py stamp <job>` records the sha256 of every source and the BOQ in `run.sources`; `ve.py stale <job>` lists findings citing a changed source, which get `needs_review` |
+| No measure of usefulness | Team grade on each hub item (Accept / Accept with changes / Already known / Reject + reason); `ve.py precision <job>` reports it. Ask the team to grade at least 30 items per job |
+| Estimates never tested | The hub's "Quoted / actual net" field on each item; `ve.py calibration <job>` writes the % error by trade to `ve/calibration.json` (no prices). Adjust the next job's estimates by it and say so |
+
+### Constraints
+
+Before ideas, read the DA consent, the approved plans list, every consultant report and the brief,
+and write `projects/<job>/output/constraints.json` (no prices; commit it):
+
+```json
+{"constraints": [{"id": "C-01", "type": "DA condition", "source": {"doc": "DA consent", "page": 12, "clause": "Condition 34"},
+  "text": "<verbatim>", "applies_to": ["facade", "landscape"]}]}
+```
+
+Types: DA condition, Approved plans, Performance Solution, BASIX, NatHERS, Section J, Acoustic, Fire
+safety, Accessibility, Brief, Operator, Planning, Geotechnical, Structural, Other. Copy each
+Performance Solution's conditions from `performance-solutions.json`. Hand each review agent the
+constraints for its trades with the rules.
+
+### Design-level pass (before the trade passes)
+
+One agent, whole-building view, answering each question in `ve.py`'s `DESIGN_QUESTIONS`
+(D1 delete/defer/stage a building or basement; D2 basement extent and RL; D3 relocations; D4 grid,
+transfers, column sizes; D5 fold lines and set-downs; D6 cores and stairs; D7 precast vs in-situ;
+D8 facade ratio and articulation; D9 roof; D10 ground vs foundations; D11 unit-type count; D12
+staging and preliminaries). Each gets an outcome (Finding raised with ids / Reviewed, no finding /
+Not applicable / Blocked - missing evidence) and a note in `coverage.json design_pass`.
+
+### Verify
+
+After merging, run `ve.py verify-pack <job>` and give each pack to a verifier agent that did not
+write the item. Its brief: try to break the claim. Re-open every cited BOQ row (is the label right?
+check the build-up), the drawing or page, the quantity and the rate; check the constraints and
+compliance refs; check implementation and programme are realistic; check it isn't already credited
+(rows 10610 to 10611 on Kingy) or counted in another item. It returns Confirmed, Corrected (with
+the correction) or Rejected (with the reason). Record it in `verification`.
+
 ## Procedure
 
-1. **Intake.** Session-start steps from CLAUDE.md (restore drawings, progress).
-   Read project facts, consultant reports (DA conditions, Performance Solutions:
-   a VE change must not break one), and with ArtifactData: `ve/<job>` (settings:
-   target, baseline, `must_not_change`, notes), the `ideas` collection, and the
-   existing `findings` collection saved to `.tmp/ve-hub/ve/<job>/findings/` (for
-   `if_version` and the user parts). Reuse `takeoffs/<job>/items` and
-   `registers/<job>/items`.
-2. **Review rules.** If `ve/rules-library.json` exists (`ve.py rules import
-   "<checklist>.xlsx"`), turn each distinct record into a project question and
-   record an outcome for each in `rules.json` (`{"outcomes": [{rule_id, outcome,
-   note, evidence, finding_ids}]}`): `Applicable - finding raised` (with
-   `finding_ids`), `Applicable - reviewed, no finding` or `Not applicable` (each
-   with its own `evidence` and a `note` saying what was checked), `Blocked -
-   missing evidence` (neither drawings nor BOQ lines), `Incomplete source rule -
-   clarification required`, or `Not yet reviewed`. Never assign outcomes in bulk
-   by category. Hand each review agent the rules for its trades and have it
-   return an outcome per rule.
-3. **Pricing baseline (optional).** `python3 tools/ve.py boq import <job>
-   <file> --sheet <sheet> --cols code=A,desc=B,qty=E,unit=F,rate=G,amount=I
-   --header-row N [--total X]`, then read the reconciliation. Leaf rows only;
-   subtotals come from SUM formulas or "total" wording. Keep the statuses apart:
-   Priced, Included elsewhere ("Incl"), Composite allowance, Provisional sum,
-   Not applicable ("N/A"), Explicitly excluded, Unpriced, Zero-priced, Coverage
-   unresolved. Credits already in the BOQ are listed once and never claimed
-   again as savings. If it doesn't reconcile, say so in coverage and use the
-   BOQ as indicative only.
-4. **Find opportunities and scope risks**, trade by trade, from the drawings at
-   confirmed scales (CLAUDE.md measurement hierarchy), the take-offs and the
-   BOQ. Check each idea in `ideas`: it becomes a finding (`origin: "user"`,
-   `idea_id`) or gets `status` "Not taken forward: <reason>".
-5. **Write `findings.json`**: `{"run": {"id", "date", "scope"}, "findings":
-   [...], "shared_costs": [...]}`. Each finding:
-   - `id` (`VE-001`, risks `VE-R01`; keep ids stable across runs), `kind`
-     (`opportunity` | `risk`), `type` (Optimisation, Substitution, Quantity
-     correction, Contradiction, Scope gap, Method / programme, Commercial),
-     `title`, `trade`, `location`, `current_requirement`, `proposal` (for a
-     risk: what may be missing), `next_action`;
-   - for opportunities, the team's register fields (VE Output Register.xlsx):
-     `category` (A – Consequential to existing VM, B – Design / method VM,
-     C – Estimate allowance tightening, D – Preliminaries, E – Commercial lever,
-     F – Market retest) and `status_key`: Probable (evidence in our own documents
-     or price, low design risk), Possible (needs consultant, client or trade
-     partner input), or Check only / Rate only / Lever only / Upside only, which
-     are excluded from totals (e.g. a programme-week rate or the margin is a
-     lever, not a saving). `meets_spec` answers "Does VE still meet
-     specifications?";
-   - `evidence`: [{`doc`, `sheet` | `page` | `row` | `clause`, `note`}]. A file
-     name alone is not evidence;
-   - `cost`: {`baseline`, `alternative`, `implementation`, `programme_benefit`}:
-     lines of {`desc`, `qty`, `unit`, `rate`, `rate_source`, `qty_source`} or an
-     agreed `amount`; optional `range` {`low`, `high`}. Risks use `exposure`
-     {`low`, `base`, `high`} instead;
-   - `confidence` (High / Moderate / Low), `compliance_status` (Evidence
-     supports / Technical verification pending / Does not satisfy),
-     `contract_status` (Meets requirement / Departure required / Unresolved),
-     `assumptions`, `risks`, `programme`, `quote` (verbatim), `rule_ids`,
-     `dependencies` {`requires`, `excludes`, `overlap_group`}.
-   Money rules: net = baseline − alternative − implementation + evidenced
-   programme benefit; positive is a saving in `findings.json` and on the page.
-   The Excel export follows the team's register: net trade, negative = reduction,
-   contract value = net × (1 + margin) from Review inputs; escalation and DD
-   contingency are not re-run. A missing quantity, unit or rate
-   makes the finding **Unpriced, never zero**. Count each cost or credit once;
-   findings on the same scope share an `overlap_group`.
-   A change that needs a DA modification, departs from a Performance Solution
-   or the brief, or isn't in `must_not_change`'s spirit is `contract_status:
-   Departure required`, not hidden.
-6. **Check and publish.** `python3 tools/ve.py check <job>` (fix every error),
-   write `coverage.json`, then `python3 tools/ve.py publish <job> [--head-exists]`
-   and send the printed writes with ArtifactData in batches (each existing
-   finding is a `set` that copies the `user` part back, pinned with `if_version`).
-   Update `ideas` and the progress strip. Never delete a finding that has a user
-   decision: mark it `withdrawn_by_review: true` with a reason instead.
-7. **Summary.** `projects/<job>/output/ve-summary.md` (no prices if it will be
-   committed): scope, sources, coverage gaps, top opportunities and risks, what
-   needs a consultant. Commit only files without rates.
+1. **Intake.** Session-start steps from CLAUDE.md (restore drawings, progress). Run `ve.py intake
+   <job>` and ask the user for the missing inputs (finishes, lighting and services schedules, joinery
+   elevations, DA consent, brief, tender clarifications) before scanning; record `coverage.json
+   inputs`. Read project facts, consultant reports and with ArtifactData: `ve/<job>` (settings:
+   target, baseline, `must_not_change`, margin, time-related preliminaries per week, notes), the
+   `ideas` collection, and the existing `findings` saved to `.tmp/ve-hub/ve/<job>/findings/` (for
+   `if_version` and the user parts). Reuse `takeoffs/<job>/items` and `registers/<job>/items`.
+   Record `benchmark` and `data_handling` in coverage.
+2. **Constraints register** (above).
+3. **Pricing baseline (optional).** `python3 tools/ve.py boq import <job> <file> --sheet <sheet>
+   --cols code=A,desc=B,qty=E,unit=F,rate=G,amount=I --header-row N [--total X]`, then read the
+   reconciliation. Keep the statuses apart: Priced, Included elsewhere ("Incl"), Composite
+   allowance, Provisional sum, Not applicable ("N/A"), Explicitly excluded, Unpriced, Zero-priced,
+   Coverage unresolved. Credits already in the BOQ are listed once and never claimed again as
+   savings. If it doesn't reconcile, say so in coverage and use the BOQ as indicative only.
+4. **Design-level pass** (above).
+5. **Trade passes.** Give each agent a list of BOQ trades (not topics), the rules and constraints
+   for them, and the lessons above. Trades in the first 60% of value get two agents working
+   independently. Turn each rule into a project question and record an outcome for each in
+   `rules.json` (`{"outcomes": [{rule_id, outcome, note, evidence, finding_ids}]}`):
+   `Applicable - finding raised` (with `finding_ids`), `Applicable - reviewed, no finding` or `Not
+   applicable` (each with its own `evidence` and a `note`), `Blocked - missing evidence` (neither
+   drawings nor BOQ lines), `Incomplete source rule - clarification required`, or `Not yet
+   reviewed`. Never assign outcomes in bulk. Check each idea in `ideas`: it becomes a finding
+   (`origin: "user"`, `idea_id`) or gets `status` "Not taken forward: <reason>".
+6. **Merge** the passes: one item per idea, overlap groups (with a `lead`) where ideas share
+   scope, `knock_on` links between trades.
+7. **Write `findings.json`**: `{"run": {"id", "date", "scope", "protocol": 2}, "findings": [...],
+   "shared_costs": [...]}`. Each finding carries the protocol-2 fields above plus:
+   - `id` (`VE-001`, risks `VE-R01`; keep ids stable across runs), `kind` (`opportunity` | `risk`),
+     `type` (Optimisation, Substitution, Quantity correction, Contradiction, Scope gap, Method /
+     programme, Commercial), `title`, `trade`, `location`, `current_requirement`, `proposal` (for a
+     risk: what may be missing), `next_action`, and the four plain lines;
+   - for opportunities, `category` (A – Consequential to existing VM, B – Design / method VM,
+     C – Estimate allowance tightening, D – Preliminaries, E – Commercial lever, F – Market retest)
+     and `status_key`: Probable (evidence in our own documents or price, low design risk), Possible
+     (needs consultant, client or trade partner input), or Check only / Rate only / Lever only /
+     Upside only, which are excluded from totals;
+   - `evidence`: [{`doc`, `sheet` | `page` | `row` | `clause`, `note`}]. A file name alone is not evidence;
+   - `cost`: {`basis`, `baseline`, `alternative`, `implementation`, `programme_benefit`}: lines of
+     {`desc`, `qty`, `unit`, `rate`, `rate_source`, `qty_source`} or an agreed `amount`; optional
+     `range` {`low`, `high`}. Risks use `exposure` {`low`, `base`, `high`, `probability`};
+   - `confidence`, `compliance_status`, `contract_status` (Meets requirement / Departure required /
+     Unresolved), `assumptions`, `risks`, `quote` (verbatim), `rule_ids`, `dependencies`
+     {`requires`, `excludes`, `overlap_group`, `lead`}.
+   Money rules: net = baseline − alternative − implementation + evidenced programme benefit;
+   positive is a saving. The hub and the Excel export both show contract value = net × (1 +
+   margin) from Review inputs; escalation and DD contingency are not re-run. A missing quantity,
+   unit or rate makes the finding **Unpriced, never zero**. A change that needs a DA modification,
+   departs from a Performance Solution or the brief, or isn't in `must_not_change`'s spirit is
+   `contract_status: Departure required`, not hidden.
+8. **Verify** (above), then `ve.py stamp <job>`.
+9. **Check and publish.** `python3 tools/ve.py check <job>` (fix every error; `--gaps` lists
+   protocol-2 gaps on an older run), write `coverage.json`, then `python3 tools/ve.py publish <job>
+   [--head-exists]` and send the printed writes with ArtifactData in batches (each existing finding
+   is a `set` that copies the `user` part back, pinned with `if_version`). Update `ideas` and the
+   progress strip. Never delete a finding that has a user decision: mark it `withdrawn_by_review:
+   true` with a reason instead.
+10. **Summary.** `projects/<job>/output/ve-summary.md` (no prices if it will be committed): scope,
+    sources, inputs missing, coverage gaps, the shortlist and its deadlines, top risks, what needs a
+    consultant (from `consultant`), how many items the verifier corrected or rejected, and whether
+    the run was blind or open-book. Commit only files without rates.
+11. **After the team has used it.** Ask the team to grade at least 30 items on the hub; run `ve.py
+    precision`. When quotes come in, record them on the item; run `ve.py calibration`. When drawings
+    or the BOQ are revised, run `ve.py stale` before anything else.
 
 ## Tests
 
-`python3 -m pytest tests/test_ve.py` (synthetic fixtures only).
+`python3 -m pytest tests/test_ve.py` (synthetic fixtures only; one test per protocol-2 rule).

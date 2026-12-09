@@ -167,3 +167,24 @@ assumptions and sources. Values are on the hub only.
   - RAC wall panelling height may be over-measured.
   - The RAC curved precast is priced at the straight rate.
   - The flyscreen / security screen note also applies to the RAC.
+
+## Protocol 2 (09/12/2026)
+
+After a critical review of the VE method, protocol 2 was added (`docs/ve.md`). This register was made
+under protocol 1, so the new checks are reported on the hub as open gaps, not errors:
+
+- **Totals now count each overlap group once.** 41 items save on, or expose, scope that another item
+  already counts. They are shown as alternatives and no longer added to the totals.
+- **Every cited BOQ row was checked against the BOQ:** 970 distinct rows. All exist. One item
+  (VE-057) cited one row where the quantity came from three or four; the citation was corrected.
+  Confidence values were normalised (35 items).
+- **Constraints register:** `constraints.json` was seeded with 222 verbatim constraints from the FER,
+  the BCA report and the access report. The DA consent, BASIX/NatHERS, Section J, acoustic and brief
+  constraints are still to add; the DA consent and brief aren't in the pack.
+- **Still open on every item:** implementation cost, programme effect, compliance and constraints
+  check, whole-of-life and end-user effect, deadline, knock-on effects, quantity check (items of
+  $50k or more) and independent verification. The design-level pass hasn't been run, and the
+  finishes, lighting, services, civil and landscape schedules, DA consent and brief were never
+  requested.
+- **Benchmark:** runs 1 and 2 were blind. The library now holds 56 rules learnt from Kingy, so any
+  further Kingy run is open-book.
