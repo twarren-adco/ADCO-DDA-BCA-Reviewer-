@@ -430,7 +430,8 @@ def test_coverage_v2_design_pass_inputs_benchmark(tmp_path, monkeypatch):
     assert any("D1" in e for e in errs) and any("input 'boq'" in e for e in errs) and any("open-book" in e for e in errs)
     assert warns
     cov = {"benchmark": "open-book", "data_handling": {"boq_used": False},
-           "design_pass": [{"q": q, "outcome": "Not applicable", "note": "n"} for q in ve.DESIGN_QUESTIONS],
+           "design_pass": [{"q": q, "outcome": "Not applicable", "note": "n",
+                            "verification": {"result": "Confirmed", "checks": ["a", "b"]}} for q in ve.DESIGN_QUESTIONS],
            "inputs": {k: {"status": "Present"} for k in ve.INPUT_TYPES}}
     assert ve.validate_coverage_v2("J", cov, []) == ([], [])
 
@@ -463,3 +464,73 @@ def test_priced_row_mentioning_by_others_is_not_excluded():
     assert ve._status({"desc": "Fire hydrant booster - by others"}) == "Explicitly excluded"
     rows = ve.boq_classify([{"row": 1, "code": "1", "desc": priced["desc"], "qty": 10, "rate": 900, "amount": 9000}])
     assert rows[0].get("part_excluded") is True
+
+
+# --- lessons-learnt coverage (owner's direction 13/12/2026) -------------------------------------
+LIB_RULES = [{"rule_id": "R-1", "raw_text": "flat plate soffits"}, {"rule_id": "R-2", "raw_text": "x"}]
+VER = {"result": "Confirmed", "checks": ["opened S-2010", "searched the BOQ"], "note": "ok"}
+BOQ_ROWS = [{"row": 897, "role": "leaf", "desc": "For slab setdowns", "amount": 77914.0},
+            {"row": 898, "role": "leaf", "desc": "Edge forms", "amount": 100.0},
+            {"row": 899, "role": "leaf", "desc": "Slab setdown (Incl)", "amount": None}]
+
+
+def lcodes(outs, cov=None, findings=()):
+    return [c for c, _ in ve.validate_rules_v2(outs, LIB_RULES, list(findings), BOQ_ROWS, cov or {})]
+
+
+def test_every_lesson_needs_a_result():
+    assert lcodes([{"rule_id": "R-1", "outcome": "Applicable - finding raised", "finding_ids": ["VE-1"]}],
+                  findings=[{"id": "VE-1"}]) == ["lessons"]          # R-2 has no result
+
+
+def test_not_yet_reviewed_blocks_a_protocol_2_run():
+    outs = [{"rule_id": r, "outcome": "Not yet reviewed"} for r in ("R-1", "R-2")]
+    assert lcodes(outs).count("lessons") == 2
+
+
+def test_a_no_must_account_for_every_priced_boq_row_it_finds():
+    base = {"rule_id": "R-1", "outcome": "Applicable - reviewed, no finding", "note": "checked S-2010",
+            "evidence": [{"doc": "S", "sheet": "S-2010"}], "verification": VER}
+    other = {"rule_id": "R-2", "outcome": "Not applicable", "note": "no pool", "evidence": [{"doc": "A", "sheet": "1"}], "verification": VER}
+    assert "lesson_boq" in lcodes([base, other])                                     # no terms given
+    assert "lesson_boq" in lcodes([{**base, "boq_terms": ["set-?down"]}, other])     # row 897 unexplained (899 unpriced)
+    ok = {**base, "boq_terms": ["set-?down"], "boq_considered": [{"rows": "897", "why": "topside step, kept"}]}
+    assert lcodes([ok, other]) == []
+
+
+def test_a_no_that_admits_an_unfinished_check_is_rejected():
+    o = {"rule_id": "R-1", "outcome": "Not applicable", "note": "fold lines were not counted sheet by sheet",
+         "evidence": [{"doc": "S", "sheet": "1"}], "verification": VER}
+    assert "lessons" in lcodes([o, {**o, "rule_id": "R-2", "note": "no pool on site"}])
+
+
+def test_every_no_is_independently_verified():
+    o = {"rule_id": "R-1", "outcome": "Not applicable", "note": "no pool", "evidence": [{"doc": "A", "sheet": "1"}]}
+    assert lcodes([o, {**o, "rule_id": "R-2", "verification": VER}]) == ["lesson_verification"]
+    assert lcodes([{**o, "verification": {**VER, "result": "Rejected"}}, {**o, "rule_id": "R-2", "verification": VER}]) == ["lesson_verification"]
+
+
+def test_blocked_must_name_an_input_that_is_really_missing():
+    o = {"rule_id": "R-1", "outcome": "Blocked - missing evidence", "note": "no landscape set", "verification": VER}
+    two = lambda x: [x, {**x, "rule_id": "R-2", "needs_input": "landscape"}]
+    assert "lessons" in lcodes(two(o), cov={"inputs": {"landscape": {"status": "Not available"}}})
+    assert lcodes(two({**o, "needs_input": "landscape"}), cov={"inputs": {"landscape": {"status": "Not available"}}}) == []
+    assert "lessons" in lcodes(two({**o, "needs_input": "landscape"}), cov={"inputs": {"landscape": {"status": "Present"}}})
+
+
+def test_a_raised_lesson_whose_findings_are_all_withdrawn_is_reopened():
+    outs = [{"rule_id": r, "outcome": "Applicable - finding raised", "finding_ids": ["VE-1"]} for r in ("R-1", "R-2")]
+    assert lcodes(outs, findings=[{"id": "VE-1", "withdrawn_by_review": True}]).count("lessons") == 2
+
+
+def test_design_pass_no_needs_verification_and_a_finished_check():
+    cov = {"design_pass": [{"q": q, "outcome": "Not applicable", "note": "checked", "verification": VER} for q in ve.DESIGN_QUESTIONS]}
+    assert not [e for e in ve.validate_coverage_v2("J", cov, [])[0] if e.startswith("design pass")]
+    cov["design_pass"][4] = {"q": "D5", "outcome": "Reviewed, no finding", "note": "fold lines not counted"}
+    errs = [e for e in ve.validate_coverage_v2("J", cov, [])[0] if e.startswith("design pass D5")]
+    assert len(errs) == 2
+
+
+def test_lessons_summary_counts_every_library_lesson():
+    s = ve.lessons_summary([{"rule_id": "R-1", "outcome": "Not applicable", "verification": VER}], LIB_RULES)
+    assert (s["total"], s["answered"], s["no_result"], s["verified"]) == (2, 1, 1, 1)

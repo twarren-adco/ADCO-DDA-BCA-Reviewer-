@@ -215,6 +215,36 @@ compliance refs; check implementation and programme are realistic; check it isn'
 (rows 10610 to 10611 on Kingy) or counted in another item. It returns Confirmed, Corrected (with
 the correction) or Rejected (with the reason). Record it in `verification`.
 
+### Lessons coverage (owner's direction 13/12/2026, after the flat-plate soffit miss)
+
+Every lesson in `ve/rules-library.json` (workbook and team register) must get an answer, and
+`ve.py check` fails a protocol-2 run until it does:
+
+- **No lesson left untouched.** Every library rule needs an outcome in `rules.json`. `Not yet
+  reviewed` and a missing outcome are errors. A lesson marked `Applicable - finding raised` whose
+  findings are all withdrawn is re-opened.
+- **A "no" needs proof.** `Applicable - reviewed, no finding`, `Not applicable` and `Blocked`
+  answers carry `evidence` and a `note`. A note that admits the check wasn't finished ("not
+  counted", "not checked sheet by sheet", "partially reviewed", "did not read") is rejected: finish
+  it, or record `Blocked - missing evidence`. The same applies to design-pass answers.
+- **The BOQ cross-check.** A `reviewed, no finding` answer lists `boq_terms` (regexes for what the
+  lesson is about, e.g. `set-?down`, `downturn`). Every priced BOQ row that matches must be
+  explained in `boq_considered: [{"rows": "897, 913-951", "why": "..."}]`. If the BOQ prices the
+  thing the lesson says to remove, the answer is not "no".
+- **Blocked names what is missing.** `needs_input` is an `INPUT_TYPES` key (e.g. `structural`), and
+  it must not be marked Present in `coverage.json inputs`.
+- **Every "no" is verified.** `ve.py verify-pack <job> --rules` writes one pack per "no" answer to
+  `.tmp/ve/verify/<job>/rules/` (the lesson, the answer, the matching priced BOQ rows, the findings
+  named). A verifier that did not give the answer tries to break it and returns
+  `verification: {"result": "Confirmed"|"Corrected"|"Rejected", "checks": [...at least 2]}`.
+  Design-pass answers other than `Finding raised` need the same `verification`. A Rejected answer
+  is reviewed again.
+
+Publishing writes every library lesson to `ve/<job>/rules/_outcomes` with its workbook sheet and
+row, and the head's `lessons` block (total, answered, raised, no finding, not applicable, blocked,
+not reviewed, verified). The hub's **Lessons learnt** view lists them with counts ("220 of 220
+checked") and the Excel download has a Lessons learnt sheet that lines up with the workbook.
+
 ## Procedure
 
 1. **Intake.** Session-start steps from CLAUDE.md (restore drawings, progress). Run `ve.py intake

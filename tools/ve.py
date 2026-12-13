@@ -801,6 +801,11 @@ def validate_coverage_v2(job, cov, findings):
             errs.append(f"design pass {q}: 'Finding raised' must list existing finding_ids")
         elif x["outcome"] != "Finding raised" and not x.get("note"):
             errs.append(f"design pass {q}: say what was checked (note)")
+        elif x["outcome"] != "Finding raised":
+            if INCOMPLETE_RX.search(x.get("note") or ""):
+                errs.append(f"design pass {q}: the note says the check wasn't finished ('{INCOMPLETE_RX.search(x['note']).group(0)}'): "
+                            "finish it, or record 'Blocked - missing evidence' with the document needed")
+            errs += [f"design pass {q}: {m}" for m in _verification_errs(x.get("verification"))]
     inp = cov.get("inputs") or {}
     for k, text in INPUT_TYPES.items():
         x = inp.get(k) or {}
@@ -840,6 +845,96 @@ def validate_rules(rules, finding_ids=()):
             if not ids or (finding_ids and any(i not in finding_ids for i in ids)):
                 errs.append(f"{rid}: 'finding raised' must list existing finding_ids")
     return errs
+
+
+# A "no" whose own note says the check wasn't finished is not a "no" (Kingy D5, 13/12/2026:
+# "fold lines were not counted sheet by sheet" was recorded as "reviewed, no finding").
+INCOMPLETE_RX = re.compile(r"\bnot (?:been |yet )?(?:counted|checked|read|measured|taken off|reviewed|fully)\b|sheet by sheet|"
+                           r"\bpartial(?:ly)? (?:check|review)|\b(?:didn't|did not|couldn't|could not|wasn't|was not) (?:check|read|count|measure)", re.I)
+# Lesson results that say "nothing to raise": each is checked by an independent verifier, like a saving.
+RULE_VERIFIED = ("Applicable - reviewed, no finding", "Not applicable", "Blocked - missing evidence")
+
+
+def _verification_errs(v):
+    if not isinstance(v, dict) or v.get("result") not in VERIFY or len(v.get("checks") or []) < 2:
+        return ["needs an independent verification {result: Confirmed|Corrected|Rejected, checks [at least 2], note} "
+                "('ve.py verify-pack <job> --rules')"]
+    if v["result"] == "Rejected":
+        return ["the verifier rejected this answer: review it again"]
+    return []
+
+
+def _row_set(s):
+    out = set()
+    for lo, hi in re.findall(r"(\d{1,6})(?:\s*(?:-|–|to)\s*(\d{1,6}))?", str(s or "")):
+        lo = int(lo); hi = int(hi) if hi else lo
+        out |= set(range(lo, hi + 1)) if 0 <= hi - lo <= 5000 else {lo}
+    return out
+
+
+def boq_hits(rows, terms):
+    """Priced leaf rows whose description matches any of the terms (case-insensitive regexes)."""
+    rx = [re.compile(t, re.I) for t in terms if t]
+    return sorted(r["row"] for r in rows if r.get("role") == "leaf" and r.get("amount")
+                  and any(x.search(r.get("desc") or "") for x in rx))
+
+
+def lessons_summary(outcomes, lib_rules):
+    """Counts for the hub: every lesson in the library against its result for this job."""
+    by = {o.get("rule_id"): o for o in outcomes}
+    res = [by.get(r["rule_id"], {}).get("outcome") or "No result" for r in lib_rules]
+    n = lambda *ks: sum(1 for x in res if x in ks)
+    return {"total": len(lib_rules), "answered": len(res) - n("No result", "Not yet reviewed"),
+            "raised": n("Applicable - finding raised"), "no_finding": n("Applicable - reviewed, no finding"),
+            "not_applicable": n("Not applicable"), "blocked": n("Blocked - missing evidence"),
+            "unclear": n("Incomplete source rule - clarification required"),
+            "not_reviewed": n("Not yet reviewed"), "no_result": n("No result"),
+            "verified": sum(1 for r in lib_rules if (by.get(r["rule_id"], {}).get("verification") or {}).get("result") in ("Confirmed", "Corrected"))}
+
+
+def validate_rules_v2(outcomes, lib_rules, findings, boq_rows, cov):
+    """Protocol 2 for the lessons-learnt library (owner's direction 13/12/2026): every lesson gets a
+    result; a 'no' says what was searched in the BOQ and accounts for every priced row it finds; every
+    'no' is independently verified; 'blocked' names the missing input. Returns [(code, message)]."""
+    out = []
+    by = {o.get("rule_id"): o for o in outcomes}
+    live = {f.get("id") for f in findings if _live(f)}
+    inputs = (cov or {}).get("inputs") or {}
+    for r in lib_rules:
+        if r["rule_id"] not in by:
+            out.append(("lessons", f"{r['rule_id']}: no result recorded for this lesson: every lesson in the library needs one"))
+    for o in outcomes:
+        rid, oc, note = o.get("rule_id"), o.get("outcome"), o.get("note") or ""
+        if oc == "Not yet reviewed":
+            out.append(("lessons", f"{rid}: not yet reviewed: every lesson needs a result before the run is complete"))
+        if oc == "Applicable - finding raised" and o.get("finding_ids") and not any(i in live for i in o["finding_ids"]):
+            out.append(("lessons", f"{rid}: every finding it names is withdrawn ({', '.join(o['finding_ids'])}): review the lesson again"))
+        if oc in RULE_VERIFIED:
+            m = INCOMPLETE_RX.search(note)
+            if m:
+                out.append(("lessons", f"{rid}: the note says the check wasn't finished ('{m.group(0)}'): finish it, or record what is missing"))
+            out += [("lesson_verification", f"{rid}: {x}") for x in _verification_errs(o.get("verification"))]
+        if oc == "Applicable - reviewed, no finding" and boq_rows is not None:
+            terms = o.get("boq_terms") or []
+            if not terms:
+                out.append(("lesson_boq", f"{rid}: say which BOQ terms were searched (boq_terms, e.g. ['set-?down', 'downturn'])"))
+            else:
+                seen = set()
+                for c in o.get("boq_considered") or []:
+                    if isinstance(c, dict) and c.get("why"):
+                        seen |= _row_set(c.get("rows"))
+                miss = [x for x in boq_hits(boq_rows, terms) if x not in seen]
+                if miss:
+                    out.append(("lesson_boq", f"{rid}: the BOQ prices {len(miss)} rows matching {terms} that the answer doesn't account for "
+                                f"(rows {', '.join(map(str, miss[:8]))}{'…' if len(miss) > 8 else ''}): list them in boq_considered "
+                                "[{rows, why}] or raise a finding"))
+        if oc == "Blocked - missing evidence":
+            need = o.get("needs_input")
+            if need not in INPUT_TYPES:
+                out.append(("lessons", f"{rid}: 'blocked' must name the missing input (needs_input: one of {list(INPUT_TYPES)})"))
+            elif (inputs.get(need) or {}).get("status") == "Present":
+                out.append(("lessons", f"{rid}: blocked on '{need}', but that input is Present: review the lesson"))
+    return out
 
 
 def trade_coverage(job, findings, cov=None, share=TRADE_SHARE, protocol=1):
@@ -951,6 +1046,9 @@ def full_check(job, d):
         v2 += [(k, f"{f.get('id')}: {m}") for k, m in validate_v2(f, cids)]
     cerr, warns = validate_coverage_v2(job, cov, fs)
     v2 += [("coverage", x) for x in cerr]
+    if rp.exists() and LIB.exists():
+        brows = json.loads(bp.read_text())["rows"] if bp.exists() else None
+        v2 += validate_rules_v2(json.loads(rp.read_text()).get("outcomes", []), json.loads(LIB.read_text())["rules"], fs, brows, cov)
     soft = [x for x in v2 if x[0] in WARN_ONLY]
     v2 = [x for x in v2 if x[0] not in WARN_ONLY]
     if soft:
@@ -1034,8 +1132,23 @@ def cmd_publish(a):
             "alternatives": sorted(overlap_alternatives(fs)), "sources": source_fingerprints(a.job), **rank(fs)}
     hp = out / "_head.json"; hp.write_text(json.dumps(head))
     writes.append({"op": "update" if a.head_exists else "set", "collection": "ve", "doc_id": a.job, "file_path": str(hp)})
+    rp = vedir(a.job) / "rules.json"
+    if rp.exists() and LIB.exists():
+        lib = json.loads(LIB.read_text())["rules"]
+        rd = json.loads(rp.read_text())
+        by = {o.get("rule_id"): o for o in rd.get("outcomes", [])}
+        # every lesson in the library, in workbook order, with its result: the hub lists all of them
+        rd["outcomes"] = [{**{"rule_id": r["rule_id"], "outcome": "No result"}, **by.get(r["rule_id"], {}),
+                           "sheet": r.get("sheet"), "row": r.get("row"), "rule": r.get("raw_text"),
+                           "origin": r.get("origin") or "workbook", "source_job": r.get("source_job")} for r in lib]
+        rd["summary"] = lessons_summary(list(by.values()), lib)
+        head["lessons"] = rd["summary"]
+        hp.write_text(json.dumps(head))
+        (out / "_rules.json").write_text(json.dumps(rd))
     for name in ("coverage", "rules"):
         src = vedir(a.job) / f"{name}.json"
+        if name == "rules" and (out / "_rules.json").exists():
+            src = out / "_rules.json"
         if src.exists():
             writes.append({"op": "set", "collection": f"ve/{a.job}/{name}", "doc_id": "_summary" if name == "coverage" else "_outcomes", "file_path": str(src)})
     print(json.dumps(writes, indent=1))
@@ -1160,12 +1273,37 @@ def cmd_intake(a):
           "inputs {key: {status: Present|Requested|Not available, ref|note}}.")
 
 
+def _verify_pack_rules(job, d, rows, want=None):
+    """One file per lesson answered 'no' (no finding, not applicable, blocked) or not yet answered, for an
+    independent verifier: the lesson as written in the workbook, the answer, and every priced BOQ row
+    matching its search terms."""
+    lib = {r["rule_id"]: r for r in json.loads(LIB.read_text())["rules"]}
+    rp = vedir(job) / "rules.json"
+    outs = {o["rule_id"]: o for o in (json.loads(rp.read_text()).get("outcomes", []) if rp.exists() else [])}
+    od = ROOT / ".tmp" / "ve" / "verify" / job / "rules"; od.mkdir(parents=True, exist_ok=True)
+    fids = {f["id"]: f.get("ai", f).get("title") for f in d.get("findings", [])}
+    n = 0
+    for rid, lr in lib.items():
+        o = outs.get(rid) or {"rule_id": rid, "outcome": "No result"}
+        if want and rid not in want:
+            continue
+        if not want and o.get("outcome") not in RULE_VERIFIED:
+            continue
+        hits = boq_hits(list(rows.values()), o.get("boq_terms") or []) if rows else []
+        pack = {"lesson": lr, "answer": o, "boq_hits": [rows[r] for r in hits[:80]], "boq_hit_count": len(hits),
+                "findings_named": {i: fids.get(i) for i in o.get("finding_ids") or []}}
+        (od / f"{rid}.json").write_text(json.dumps(pack, indent=1, default=str)); n += 1
+    print(f"{n} lesson verification packs in {od} (git-ignored; Confidential). Brief: docs/ve.md, Verify.")
+
+
 def cmd_verify_pack(a):
     """One file per priced finding for an independent verifier: the finding and the text of every BOQ row it cites."""
     d = load_findings(a.job)
     bp = vedir(a.job) / "boq.json"
     rows = {r["row"]: r for r in json.loads(bp.read_text())["rows"]} if bp.exists() else {}
     want = set(a.ids.split(",")) if a.ids else None
+    if getattr(a, "rules", False):
+        return _verify_pack_rules(a.job, d, rows, want)
     od = ROOT / ".tmp" / "ve" / "verify" / a.job; od.mkdir(parents=True, exist_ok=True)
     n = 0
     for f in d.get("findings", []):
@@ -1275,7 +1413,8 @@ def main():
     s.add_argument("--sheet"); s.add_argument("--cols"); s.add_argument("--header-row", type=int); s.add_argument("--total", type=float); s.set_defaults(f=cmd_boq)
     s = sub.add_parser("check"); s.add_argument("job"); s.add_argument("--gaps", action="store_true", help="list every protocol-2 gap"); s.set_defaults(f=cmd_check)
     s = sub.add_parser("intake"); s.add_argument("job"); s.set_defaults(f=cmd_intake)
-    s = sub.add_parser("verify-pack"); s.add_argument("job"); s.add_argument("--ids"); s.set_defaults(f=cmd_verify_pack)
+    s = sub.add_parser("verify-pack"); s.add_argument("job"); s.add_argument("--ids")
+    s.add_argument("--rules", action="store_true", help="packs for lessons answered 'no' (or --ids R-001,...)"); s.set_defaults(f=cmd_verify_pack)
     s = sub.add_parser("stale"); s.add_argument("job"); s.set_defaults(f=cmd_stale)
     s = sub.add_parser("stamp"); s.add_argument("job"); s.set_defaults(f=cmd_stamp)
     for name, fn in (("precision", cmd_precision), ("calibration", cmd_calibration)):

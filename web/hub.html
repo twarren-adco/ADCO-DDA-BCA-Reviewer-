@@ -376,6 +376,18 @@ dialog.vedlg::backdrop { background: rgba(10,20,30,.55) }
 .vecov { display: grid; gap: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
 .vecov > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13.5px } .vecov > div:last-child { border-bottom: 0 }
 #ve-views { flex-wrap: wrap; width: auto; justify-self: start }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.veles { display: grid; gap: 12px } .veles .lbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.veles .lsum { font-size: 13.5px } .veles .toolbar select { width: auto } .veles .lsum b { font: 700 18px/1.1 var(--narrow) }
+.veles .llist { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+.veles details { border-bottom: 1px solid var(--line) } .veles details:last-child { border-bottom: 0 }
+.veles summary { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; padding: 10px 16px; cursor: pointer; font-size: 13.5px; list-style: none }
+.veles summary::-webkit-details-marker { display: none }
+.veles summary small { display: block; color: var(--ink-2); font-size: 12px }
+.veles .lres { font-size: 12.5px; font-weight: 600; white-space: nowrap } .veles .lres.raised { color: var(--ok) } .veles .lres.open { color: #C0262D } .veles .lres.no { color: var(--ink-2) }
+.veles .lbody { padding: 4px 16px 14px 92px; display: grid; gap: 6px; font-size: 13px } .veles .lbody .k { font-size: 11.5px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em }
+.veles .lbody a { cursor: pointer }
+@media (max-width: 760px) { .veles summary { grid-template-columns: minmax(0, 1fr) auto } .veles summary > .iid { grid-column: 1 / -1 } .veles .lbody { padding-left: 16px } }
 #tab-ve > * { min-width: 0 } #tab-ve .prompt { overflow-wrap: anywhere; min-width: 0; flex: 1 1 240px }
 .vepkg { font-size: 13.5px } .vepkg.err { color: #C0262D }
 @media (max-width: 760px) { .vehead { display: none } .verow { grid-template-columns: minmax(0, 1fr) auto } .verow .iid { grid-column: 1 / -1 } .verow .conf, .verow .dec { display: none } .verow .na { grid-column: 1 / -1 } }
@@ -889,11 +901,15 @@ td.acts { white-space: nowrap } td.acts .btn + .btn { margin-left: 6px }
         <label class="chip"><input type="radio" name="ve-view" value="opp" checked><span>Opportunities <b id="vv-opp"></b></span></label>
         <label class="chip"><input type="radio" name="ve-view" value="risk"><span>Scope risks <b id="vv-risk"></b></span></label>
         <label class="chip"><input type="radio" name="ve-view" value="ideas"><span>Your ideas <b id="vv-ideas"></b></span></label>
+        <label class="chip"><input type="radio" name="ve-view" value="les"><span>Lessons learnt <b id="vv-les"></b></span></label>
         <label class="chip"><input type="radio" name="ve-view" value="cov"><span>Review coverage</span></label>
       </div>
       <div class="idesk" id="ve-desk" hidden><div class="itable" id="ve-list"></div><aside class="ipane" id="ve-pane" aria-label="Selected item"></aside></div>
       <dialog class="vedlg" id="ve-dlg" aria-labelledby="ve-dlg-t"><div class="dlg-bar"><b id="ve-dlg-t">VE item</b><button type="button" class="btn btn-sm" id="ve-dlg-x">Close ✕</button></div><div class="ipane" id="ve-dlg-body"></div></dialog>
       <div class="vecov" id="ve-cov" hidden></div>
+      <div class="veles" id="ve-les" hidden><div class="lsum" id="ve-les-sum" role="status"></div><div class="toolbar">
+        <label for="ve-les-f" class="sr-only">Show lessons</label><select id="ve-les-f"><option value="">All lessons</option><option value="raised">Finding raised</option><option value="no">Checked, no finding</option><option value="na">Not applicable</option><option value="blocked">Blocked: missing input</option><option value="open">Not yet checked</option><option value="unver">“No” not yet verified</option></select>
+        <input type="search" id="ve-les-q" placeholder="Search lessons" aria-label="Search lessons"></div><div class="llist" id="ve-les-list"></div></div>
       <div class="empty" id="ve-empty">No VE review yet. Press Run VE review, or add your own ideas first.</div>
     </div>
 
@@ -2483,7 +2499,7 @@ $("mk-go").addEventListener("click", () => {
 $("mk-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("mk-prompt").textContent); $("mk-copy").textContent = "Copied"; setTimeout(() => $("mk-copy").textContent = "Copy", 1600); } catch {} });
 
 /* ---------- value engineering: findings, ideas, inputs, the selected package, Excel ---------- */
-const ve = { head: null, findings: [], ideas: [], cov: null, view: "opp", sel: null, unsub: [] };
+const ve = { head: null, findings: [], ideas: [], cov: null, les: null, view: "opp", sel: null, unsub: [] };
 const VE_DECISIONS = ["Identified", "Investigating", "Priced", "Submitted", "Approved", "Rejected", "Implemented", "Withdrawn"];
 const VE_REAL = ["Forecast", "Agreed quote", "Committed adjustment", "Realised and reconciled"];
 const VE_CATS = ["A – Consequential to existing VM", "B – Design / method VM", "C – Estimate allowance tightening", "D – Preliminaries", "E – Commercial lever", "F – Market retest"];
@@ -2497,7 +2513,7 @@ const vNet = (f) => vA(f).calc ? vA(f).calc.net : null;
 const vSel = (f) => vU(f).selected != null ? !!vU(f).selected : !!vA(f).selected;
 function watchVE() {
   ve.unsub.forEach((u) => { try { u(); } catch {} }); ve.unsub = [];
-  Object.assign(ve, { head: null, findings: [], ideas: [], cov: null, sel: null });
+  Object.assign(ve, { head: null, findings: [], ideas: [], cov: null, les: null, sel: null });
   renderVE();
   if (!db || !current) return;
   const j = current, ok = () => j === current;
@@ -2505,6 +2521,7 @@ function watchVE() {
   ve.unsub.push(db.collection(`ve/${j}/findings`).onSnapshot((s) => { if (ok()) { ve.findings = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderVE(); } }, () => {}));
   ve.unsub.push(db.collection(`ve/${j}/ideas`).onSnapshot((s) => { if (ok()) { ve.ideas = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderVE(); } }, () => {}));
   ve.unsub.push(db.doc(`ve/${j}/coverage/_summary`).onSnapshot((d) => { if (ok()) { ve.cov = d.exists ? d.data() : null; renderVE(); } }, () => {}));
+  ve.unsub.push(db.doc(`ve/${j}/rules/_outcomes`).onSnapshot((d) => { if (ok()) { ve.les = d.exists ? d.data() : null; renderVE(); } }, () => {}));
 }
 // The package the user has ticked: compatible, priced findings only (mirrors tools/ve.py package()).
 function vePackage() {
@@ -2598,11 +2615,14 @@ function renderVE() {
   $("vv-short").textContent = short.length || "";
   const altOf = veAlternatives();
   const v = ve.view, list = v === "short" ? short : v === "opp" ? opp : v === "risk" ? risk : v === "ideas" ? ve.ideas : [];
-  $("ve-cov").hidden = v !== "cov"; $("ve-desk").hidden = v === "cov" || !list.length;
+  const lesN = veLessons().length, lsum = (ve.les || {}).summary;
+  $("vv-les").textContent = lsum ? `${lsum.answered}/${lsum.total}` : lesN || "";
+  $("ve-cov").hidden = v !== "cov"; $("ve-les").hidden = v !== "les" || !lesN; $("ve-desk").hidden = v === "cov" || v === "les" || !list.length;
   const em = $("ve-empty");
-  em.hidden = v === "cov" ? !!ve.cov : !!list.length;
-  em.textContent = !current ? "Save the project facts first." : v === "short" ? "The shortlist appears after a review (top 20 by saving x likelihood)." : v === "ideas" ? "No ideas yet. Press Add idea to put one forward." : v === "cov" ? "Coverage appears after the first VE review." : ve.findings.length ? "Nothing here." : "No VE review yet. Press Run VE review, or add your own ideas first.";
+  em.hidden = v === "cov" ? !!ve.cov : v === "les" ? !!lesN : !!list.length;
+  em.textContent = !current ? "Save the project facts first." : v === "short" ? "The shortlist appears after a review (top 20 by saving x likelihood)." : v === "ideas" ? "No ideas yet. Press Add idea to put one forward." : v === "cov" ? "Coverage appears after the first VE review." : v === "les" ? "Every lesson in the lessons-learnt library is listed here with its result after the next VE review." : ve.findings.length ? "Nothing here." : "No VE review yet. Press Run VE review, or add your own ideas first.";
   if (v === "cov") return renderVECov();
+  if (v === "les") return renderVELes();
   if (!list.find((x) => x.id === ve.sel)) ve.sel = list[0] ? list[0].id : null;
   const box = $("ve-list"); box.textContent = "";
   const hd = el("div", "vehead"); ["Ref", v === "ideas" ? "Idea" : "Trade · location · item", v === "risk" ? "Exposure" : "VE saving", v === "opp" ? "Status" : v === "short" ? "Do it by" : "Confidence", "Decision"].forEach((h, i) => { const c = el("span", null, h); if (i === 2) c.style.textAlign = "right"; hd.append(c); }); box.append(hd);
@@ -2634,6 +2654,42 @@ function renderVECov() {
   for (const [t, x] of Object.entries(ve.cov.trades || {})) row(`BOQ trade: ${t}${x.note ? " — " + x.note : ""}`, x.status || "");
   if (ve.cov.boq) row(`Pricing baseline: ${ve.cov.boq.file || ""}`, ve.cov.boq.reconciles ? "Reconciled" : ve.cov.boq.reconciles === false ? "Doesn't reconcile" : "Not used");
 }
+// Lessons learnt: every lesson in the library with its result for this job (tools/ve.py publish).
+const LES_NO = ["Applicable - reviewed, no finding", "Not applicable", "Blocked - missing evidence"];
+const veLessons = () => ((ve.les || {}).outcomes || []);
+const lesGroup = (o) => ({ "Applicable - finding raised": "raised", "Applicable - reviewed, no finding": "no", "Not applicable": "na", "Blocked - missing evidence": "blocked" }[o.outcome] || "open");
+const lesVerified = (o) => ["Confirmed", "Corrected"].includes((o.verification || {}).result);
+const LES_LABEL = { raised: "Finding raised", no: "Checked, no finding", na: "Not applicable", blocked: "Blocked: missing input", open: "Not yet checked" };
+function renderVELes() {
+  const L = veLessons(), s = (ve.les || {}).summary || {}, f = $("ve-les-f").value, q = $("ve-les-q").value.trim().toLowerCase();
+  const sum = $("ve-les-sum"); sum.textContent = "";
+  const nNo = L.filter((o) => LES_NO.includes(o.outcome)).length, nVer = L.filter((o) => LES_NO.includes(o.outcome) && lesVerified(o)).length;
+  sum.append(el("b", null, `${s.answered ?? L.filter((o) => lesGroup(o) !== "open").length} of ${s.total ?? L.length}`), document.createTextNode(` lessons checked for this job. ${L.filter((o) => lesGroup(o) === "raised").length} raised a finding, ${L.filter((o) => lesGroup(o) === "no").length} checked with no finding, ${L.filter((o) => lesGroup(o) === "na").length} not applicable, ${L.filter((o) => lesGroup(o) === "blocked").length} blocked on a missing input, ${L.filter((o) => lesGroup(o) === "open").length} not yet checked. ${nVer} of ${nNo} “no” answers independently verified.`));
+  const box = $("ve-les-list"); box.textContent = "";
+  const show = L.filter((o) => (!f || (f === "unver" ? LES_NO.includes(o.outcome) && !lesVerified(o) : lesGroup(o) === f)) && (!q || [o.rule_id, o.rule, o.note, o.sheet].join(" ").toLowerCase().includes(q)));
+  if (!show.length) { box.append(el("p", "hint", "No lessons match.")); box.lastChild.style.padding = "12px 16px"; return; }
+  for (const o of show) {
+    const g = lesGroup(o), d = el("details"), sm = el("summary");
+    const t = el("span", null, o.rule || o.rule_id); t.append(el("small", null, [o.sheet, o.row && "row " + o.row, o.origin === "register" && "team register"].filter(Boolean).join(" · ")));
+    sm.append(el("span", "iid", o.rule_id), t, el("span", "lres " + (g === "raised" ? "raised" : g === "open" ? "open" : "no"), LES_LABEL[g] + (LES_NO.includes(o.outcome) ? (lesVerified(o) ? " ✓" : " (unverified)") : "")));
+    d.append(sm);
+    d.addEventListener("toggle", () => {
+      if (!d.open || d.dataset.f) return; d.dataset.f = "1";
+      const b = el("div", "lbody"), kv = (k, v) => { if (v == null || v === "" || (Array.isArray(v) && !v.length)) return; b.append(el("span", "k", k), el("div", null, Array.isArray(v) ? v.join("; ") : String(v))); };
+      kv("Result", o.outcome); kv("What was checked", o.note);
+      if ((o.finding_ids || []).length) { b.append(el("span", "k", "Findings")); const r = el("div"); o.finding_ids.forEach((id, i) => { const a = el("a", null, id); a.href = "#"; a.onclick = (e) => { e.preventDefault(); const fd = ve.findings.find((x) => x.id === id); if (fd) openVEDlg(id); }; if (i) r.append(document.createTextNode(", ")); r.append(a); }); b.append(r); }
+      if (o.needs_input) kv("Missing input", o.needs_input);
+      kv("Evidence", (o.evidence || []).map((e) => [e.doc, e.sheet && "sheet " + e.sheet, e.page && "p. " + e.page, e.row && "row " + e.row, e.clause, e.note].filter(Boolean).join(", ")));
+      if ((o.boq_terms || []).length) kv("BOQ searched for", o.boq_terms.join(", "));
+      kv("BOQ rows accounted for", (o.boq_considered || []).map((c) => `rows ${c.rows}: ${c.why}`));
+      const vf = o.verification; kv("Independent check", vf ? `${vf.result}${(vf.checks || []).length ? ": " + vf.checks.join("; ") : ""}${vf.note ? ". " + vf.note : ""}` : LES_NO.includes(o.outcome) ? "Not yet verified" : "");
+      d.append(b);
+    });
+    box.append(d);
+  }
+}
+$("ve-les-f").addEventListener("change", () => renderVELes());
+$("ve-les-q").addEventListener("input", () => renderVELes());
 function openVEDlg(id) {
   ve.sel = id; ve.exp = id; const d = $("ve-dlg");
   if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
@@ -2886,6 +2942,12 @@ $("ve-xlsx").addEventListener("click", async () => {
     const gl = ve.findings.filter((f) => /glaz|window|façade|facade|section j|thermal|curtain wall/i.test([vA(f).trade, vA(f).title, vA(f).type].join(" ")));
     sheet("Glazing & Section J", "Glazing and Section J items", [["Ref", 9], ["Item", 36], ["Proposal", 40], ["Net impact", 14], ["Compliance", 22], ["Next action", 34]],
       gl.map((f) => [f.id, vA(f).title, vA(f).proposal, vA(f).kind === "risk" ? null : (vA(f).calc || {}).net, vA(f).compliance_status, vA(f).next_action]), [3]);
+    const LL = veLessons();
+    if (LL.length) sheet("Lessons learnt", `Lessons learnt: ${LL.filter((o) => lesGroup(o) !== "open").length} of ${LL.length} checked`, [["Lesson", 9], ["Workbook sheet", 22], ["Row", 6], ["Lesson text", 50], ["Result", 22], ["What was checked", 50], ["Findings", 14], ["Evidence", 36], ["BOQ rows accounted for", 36], ["Missing input", 14], ["Independent check", 30]],
+      LL.map((o) => [o.rule_id, o.sheet || "", o.row ?? "", o.rule || "", o.outcome || "", o.note || "", (o.finding_ids || []).join(", "),
+        (o.evidence || []).map((e) => [e.doc, e.sheet && "sheet " + e.sheet, e.page && "p. " + e.page, e.row && "row " + e.row, e.clause, e.note].filter(Boolean).join(", ")).join("\n"),
+        (o.boq_considered || []).map((c) => `rows ${c.rows}: ${c.why}`).join("\n"), o.needs_input || "",
+        o.verification ? `${o.verification.result}: ${(o.verification.checks || []).join("; ")}` : LES_NO.includes(o.outcome) ? "Not yet verified" : ""]));
     const buf = await wb.xlsx.writeBuffer();
     await downloads.save({ filename: `${current}-VE-register-${new Date().toISOString().slice(0, 10)}.xlsx`, data: new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }) });
   } catch (e) {
