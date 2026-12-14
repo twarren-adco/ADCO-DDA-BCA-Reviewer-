@@ -1144,15 +1144,31 @@ def cmd_publish(a):
         rd["summary"] = lessons_summary(list(by.values()), lib)
         head["lessons"] = rd["summary"]
         hp.write_text(json.dumps(head))
+        # a hub document holds at most 256 KB: spill the outcomes into _outcomes-2, -3 ... (the hub joins them)
+        parts, cur = [], []
+        for o in rd["outcomes"]:
+            if cur and len(json.dumps(cur + [o])) > RULES_PART_BYTES:
+                parts.append(cur); cur = []
+            cur.append(o)
+        parts.append(cur)
+        rd["outcomes"], rd["parts"] = parts[0], len(parts)
         (out / "_rules.json").write_text(json.dumps(rd))
-    for name in ("coverage", "rules"):
-        src = vedir(a.job) / f"{name}.json"
-        if name == "rules" and (out / "_rules.json").exists():
-            src = out / "_rules.json"
-        if src.exists():
-            writes.append({"op": "set", "collection": f"ve/{a.job}/{name}", "doc_id": "_summary" if name == "coverage" else "_outcomes", "file_path": str(src)})
+        for i, part in enumerate(parts[1:], 2):
+            (out / f"_rules-{i}.json").write_text(json.dumps({"part": i, "outcomes": part}))
+    cp = vedir(a.job) / "coverage.json"
+    if cp.exists():
+        writes.append({"op": "set", "collection": f"ve/{a.job}/coverage", "doc_id": "_summary", "file_path": str(cp)})
+    if (out / "_rules.json").exists():
+        n = json.loads((out / "_rules.json").read_text()).get("parts", 1)
+        writes.append({"op": "set", "collection": f"ve/{a.job}/rules", "doc_id": "_outcomes", "file_path": str(out / "_rules.json")})
+        writes += [{"op": "set", "collection": f"ve/{a.job}/rules", "doc_id": f"_outcomes-{i}", "file_path": str(out / f"_rules-{i}.json")} for i in range(2, n + 1)]
+    elif (vedir(a.job) / "rules.json").exists():
+        writes.append({"op": "set", "collection": f"ve/{a.job}/rules", "doc_id": "_outcomes", "file_path": str(vedir(a.job) / "rules.json")})
     print(json.dumps(writes, indent=1))
     print(f"{len(writes)} writes. Send in ArtifactData batches of at most 50 (pin if_version on existing documents).")
+
+
+RULES_PART_BYTES = 200_000  # well under the hub's 256 KB per document
 
 
 def cmd_coverage(a):

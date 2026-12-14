@@ -316,3 +316,5 @@ checked") and the Excel download has a Lessons learnt sheet that lines up with t
 ## Tests
 
 `python3 -m pytest tests/test_ve.py` (synthetic fixtures only; one test per protocol-2 rule).
+
+The hub stores the lessons list in `ve/<job>/rules/_outcomes`, and spills it into `_outcomes-2`, `_outcomes-3` and so on when it passes 200 KB (a hub document holds at most 256 KB). `publish` prints the writes for every part; the hub joins them.

@@ -240,3 +240,28 @@ Values are on the hub only.
   - a decision on the Approved AI Tools Register for the BOQ;
   - the missing inputs: finishes, civil, landscape, electrical, mechanical and hydraulic drawings,
     the brief, ADCO's tender clarifications and the acoustic report requirements.
+
+## Lessons rerun (14/12/2026, after the flat-plate soffit miss)
+
+- **Every lesson answered.** All 220 lessons in the library (164 from the VE workbook, 56 from
+  the team register) now have a result, shown one by one on the hub's Lessons learnt view and in
+  the Excel download's "Lessons learnt" sheet.
+
+  | Result | Lessons |
+  |---|---|
+  | Finding raised | 141 |
+  | Reviewed, no finding | 27 |
+  | Not applicable | 20 |
+  | Blocked (input missing) | 31 |
+  | Unclear | 1 (R-079) |
+
+- **Every "no" checked twice.** All 78 "no" answers were re-checked by a separate reviewer.
+  One was overturned: R-013 is covered by VE-049. Each "reviewed, no finding" lists the BOQ rows
+  it looked at and why none of them is a saving.
+- **New items.** 37 items were added: VE-193 to VE-214 and VE-R52 to VE-R66. The checkers
+  withdrew two of them, VE-194 and VE-197.
+  - VE-206 is the flat-soffit item: a flat soffit under the wet-area set-downs in Buildings A,
+    B and C. It answers lessons R-006, R-185 and R-027.
+- **Leads to follow up:**
+  - the robe mirror at row 5821 may duplicate rows 5707 and 5708;
+  - VE-203 (delete the generator) must be checked against DA condition F23 (flood).

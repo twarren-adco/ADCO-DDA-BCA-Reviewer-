@@ -2521,7 +2521,14 @@ function watchVE() {
   ve.unsub.push(db.collection(`ve/${j}/findings`).onSnapshot((s) => { if (ok()) { ve.findings = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderVE(); } }, () => {}));
   ve.unsub.push(db.collection(`ve/${j}/ideas`).onSnapshot((s) => { if (ok()) { ve.ideas = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderVE(); } }, () => {}));
   ve.unsub.push(db.doc(`ve/${j}/coverage/_summary`).onSnapshot((d) => { if (ok()) { ve.cov = d.exists ? d.data() : null; renderVE(); } }, () => {}));
-  ve.unsub.push(db.doc(`ve/${j}/rules/_outcomes`).onSnapshot((d) => { if (ok()) { ve.les = d.exists ? d.data() : null; renderVE(); } }, () => {}));
+  // Lessons: _outcomes holds the summary and the first part; a large run spills into _outcomes-2, -3 ... (256 KB per document)
+  ve.unsub.push(db.collection(`ve/${j}/rules`).onSnapshot((s) => {
+    if (!ok()) return;
+    const docs = s.docs.filter((d) => /^_outcomes(-\d+)?$/.test(d.id)).map((d) => ({ n: +(d.id.split("-")[1] || 1), ...d.data() })).sort((a, b) => a.n - b.n);
+    const head = docs.find((d) => d.n === 1);
+    ve.les = head ? { ...head, outcomes: docs.filter((d) => d.n <= (head.parts || 1)).flatMap((d) => d.outcomes || []) } : null;
+    renderVE();
+  }, () => {}));
 }
 // The package the user has ticked: compatible, priced findings only (mirrors tools/ve.py package()).
 function vePackage() {
